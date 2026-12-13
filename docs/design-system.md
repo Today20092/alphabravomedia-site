@@ -30,6 +30,7 @@ Shared parts are classes in [`src/styles/rack/rack.css`](../src/styles/rack/rack
 | `page-head` | The title faceplate at the top of a page |
 | `key` | A button or a link that acts like one. Add `main` for the single most important action on the page |
 | `keys` | A row of keys |
+| `panel` | A recessed area for a small demo, with its note in `<small>` |
 | `fader` | A labelled slider with its value in words |
 | `lamp` | Status light with its status in words. Add `waiting` for an early tool |
 | `prose` | Long reading text: guides and legal pages |

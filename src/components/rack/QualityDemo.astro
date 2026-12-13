@@ -1,0 +1,39 @@
+---
+// Shows the idea only: files shrink faster than the picture gets worse. The shapes are made up, so no numbers are shown.
+---
+
+<div class="panel" data-quality>
+  <dl aria-hidden="true">
+    <div><dt>File size</dt><dd class="size"></dd></div>
+    <div><dt>Picture quality</dt><dd class="picture"></dd></div>
+  </dl>
+  <div class="fader">
+    <span><label for="quality-kept">How much quality to keep</label></span>
+    <input id="quality-kept" type="range" min="10" max="100" step="5" value="60" aria-valuetext="Much smaller file, picture close to the original" aria-describedby="quality-note" disabled />
+  </div>
+  <small id="quality-note">Illustration, not a benchmark. ArchiveBench measures your own clips.</small>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-quality]").forEach((demo) => {
+    const input = demo.querySelector("input")!;
+    const show = () => {
+      const kept = input.valueAsNumber;
+      demo.style.setProperty("--kept", String(kept / 100));
+      input.setAttribute("aria-valuetext", kept < 40 ? "Very small file, picture clearly worse" : kept < 80 ? "Much smaller file, picture close to the original" : "Large file, picture almost the same as the original");
+    };
+    input.disabled = false;
+    input.addEventListener("input", show);
+    show();
+  });
+</script>
+
+<style>
+  dl { width: 100%; margin: 0; display: grid; gap: 1rem; }
+  dt { font-weight: 600; margin-bottom: 0.35rem; }
+  dd { margin: 0; height: 1.7rem; border-radius: 3px; background: var(--well); overflow: hidden; }
+  dd::after { content: ""; display: block; height: 100%; transform-origin: 0; background: var(--plate-ink); scale: calc(0.06 + var(--kept, 0.6) * var(--kept, 0.6) * 0.94) 1; }
+  .picture::after { background: var(--amber); scale: calc(1 - (1 - var(--kept, 0.6)) * (1 - var(--kept, 0.6)) * 0.7) 1; }
+  .fader { width: 100%; }
+  @media (forced-colors: active) { dd { border: 1px solid; } dd::after { background: CanvasText; forced-color-adjust: none; } }
+</style>

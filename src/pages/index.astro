@@ -1,26 +1,111 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
-import { siteConfig } from "../site-config";
-import lutImage from "../content/blog/false-color-lut-generator/LUT Example.jpg";
-const base = import.meta.env.BASE_URL;
-const channel = siteConfig.socialLinks.find(link => link.platform === "youtube")!.href;
-const articles = (await getCollection("blog")).sort((a,b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).map(article => ({
-  title: article.data.title, description: article.data.description, href: `${base}blog/${article.id.replace(/\/index$/, "")}`,
-  date: article.data.pubDate.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }),
-}));
+import SiteLayout from "../layouts/SiteLayout.astro";
+import BleedDemo from "../components/rack/BleedDemo.astro";
+import ExposureDemo from "../components/rack/ExposureDemo.astro";
+import QualityDemo from "../components/rack/QualityDemo.astro";
+import Video from "../components/rack/Video.astro";
+import { featured, videoDate, videos } from "../lib/videos";
+
+const tools = (await getCollection("tools")).sort((a, b) => a.data.order - b.data.order);
+const tool = (id: string) => tools.find((item) => item.id === id)!;
+const lut = tool("false-color-lut-builder");
+const demos = [{ ...tool("cleanslate"), Demo: BleedDemo }, { ...tool("archivebench"), Demo: QualityDemo }];
+const smaller = tools.filter(({ data }) => data.level !== "headline");
+const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice(0, 5);
+const guides = (await getCollection("blog")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
-<BaseLayout title="Alpha Bravo Media | Video guides, tools and gear" description="Practical video guides, DaVinci Resolve workflows, exposure tools, and equipment notes from Ayoub at Alpha Bravo Media.">
-  <section class="proto-hero proto-editorial">
-    <div><p class="proto-byline">Video, editing &amp; the creative process</p><h1>Make something<br /><em>worth watching.</em></h1><p class="proto-intro">A journal for curious creators. Practical video guides, useful tools, and notes on the gear I use.</p><div class="proto-actions"><a class="channel-button channel-button-primary" href={channel}>Watch on YouTube ↗</a><a class="channel-button" href="#notes">Explore the guides ↓</a></div></div>
-    <a class="proto-hero-image" href={`${base}blog/false-color-lut-generator`}><img src={lutImage.src} width={lutImage.width} height={lutImage.height} alt="An exposure study from the False Color LUT Builder guide" fetchpriority="high" /><div><span>From the journal</span><h3>A better way to see exposure.</h3></div></a>
+
+<SiteLayout title="Free video tools, made by Ayoub | Alpha Bravo Media" description="Free tools for checking exposure, removing microphone bleed and archiving footage, with videos and guides that show how to use them. Made by a videographer.">
+  <ExposureDemo>
+    <h1>Free video tools, made by someone who needed them.</h1>
+    <p>I'm Ayoub, a videographer in Tampa. When a job needs a tool that doesn't exist, I build it, give it away and show you how to use it.</p>
+    <p class="keys" slot="action"><a class="key main" href={lut.data.action.href}>{lut.data.action.label}</a><a class="key" href={`/tools/${lut.id}/`}>How it works</a></p>
+  </ExposureDemo>
+
+  {demos.map(({ id, data, Demo }) => (
+    <section class:list={["unit tool", data.plate]}>
+      <div>
+        <h2><a href={`/tools/${id}/`}>{data.name}</a></h2>
+        <p>{data.summary}</p>
+        <p class="runs">{data.runs}</p>
+        <p class="keys"><a class="key" href={data.action.href}>{data.action.label}</a><a class="key" href={`/tools/${id}/`} aria-label={`How it works: ${data.name}`}>How it works</a></p>
+      </div>
+      <Demo />
+    </section>
+  ))}
+
+  <section class="unit">
+    <h2>Smaller tools</h2>
+    <ul class="slots">
+      {smaller.map(({ id, data }) => (
+        <li><a href={`/tools/${id}/`}>
+          <h3>{data.name}</h3>
+          <p>{data.summary}</p>
+          <span class:list={["lamp", { waiting: data.level === "early" }]}>{data.level === "early" && "Early. "}{data.runs}</span>
+        </a></li>
+      ))}
+    </ul>
   </section>
-  <section id="notes" class="proto-notes proto-section"><div class="proto-section-heading"><h2>Notes from<br />the edit.</h2><p>Workflows, experiments, and things worth sharing. Written by Ayoub.</p><a href={`${base}blog`}>All articles ↗</a></div><div class="proto-article-list">{articles.map(article => <a class="proto-article" href={article.href}><span>{article.date}</span><div><h3>{article.title}</h3><p>{article.description}</p></div><span aria-hidden="true">↗</span></a>)}</div></section>
-  <section class="proto-section"><div class="proto-resource-intro"><h2>Open the toolbox.</h2><p>Useful tools, practical guides, and the equipment behind the videos.</p></div><div class="proto-resource-grid">
-    <a class="proto-resource proto-lut" href={`${base}blog/false-color-lut-generator`}><img src={lutImage.src} width={lutImage.width} height={lutImage.height} alt="False color view used to evaluate exposure" loading="lazy" /><div><span>Exposure tool</span><h3>See your exposure<br />in a different light.</h3><p>The False Color LUT Builder and its instructions.</p></div></a>
-    <a class="proto-resource proto-guide" href={`${base}blog/davinci-resolve-media-management-archive-workflow`}><span>DaVinci Resolve</span><h3>Keep the project.<br />Lose the clutter.</h3><p>A practical guide to archiving your finished edits.</p></a>
-    <a class="proto-resource proto-gear" href={`${base}gear`}><span>Equipment notes</span><h3>What's in<br />the kit?</h3><p>Cameras, audio, and the small things that make a difference.</p></a>
-    <a class="proto-resource proto-video" href={`${base}tools/`}><span>Tools &amp; guides</span><h3>Find your<br />next workflow.</h3><p>Explore the resources behind the articles.</p></a>
-  </div><p class="proto-disclosure">Some gear links are affiliate links. I may earn a commission from qualifying purchases.</p></section>
-  <section class="proto-watch proto-section"><p>Keep exploring.</p><h2>See you in<br /><em>the next video.</em></h2><a class="channel-button channel-button-primary" href={channel}>Watch Alpha Bravo Media ↗</a></section>
-</BaseLayout>
+
+  <section class="unit dark-plate">
+    <div class="head"><h2>Watch how it works</h2><a class="key" href="/videos/">All videos</a></div>
+    <ul class="videos">
+      {watch.map(({ id, title, published }) => (
+        <li>
+          <Video {id} {title} />
+          <h3>{title}</h3>
+          <p><time datetime={published}>{videoDate(published)}</time></p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="unit">
+    <div class="head"><h2>Read the method</h2><a class="key" href="/blog/">All guides</a></div>
+    <ul class="guides">
+      {guides.slice(0, 4).map(({ id, data }) => (
+        <li><a href={`/blog/${id}/`}>
+          <h3>{data.title}</h3>
+          <p>{data.description}</p>
+          <time datetime={data.pubDate.toISOString().slice(0, 10)}>{data.pubDate.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })}</time>
+        </a></li>
+      ))}
+    </ul>
+  </section>
+</SiteLayout>
+
+<style>
+  .tool { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; }
+  .tool h2 { font-size: clamp(2.2rem, 4vw, 3.6rem); }
+  h2 a { text-decoration: none; }
+  h2 a:hover { text-decoration: underline; }
+  .tool p { margin-top: 0.8rem; font-size: 1.15rem; max-width: 32rem; }
+  .tool .runs { font-size: 1rem; color: var(--soft); }
+  .tool .keys { margin-top: 1.4rem; }
+  ul { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+  .slots { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr)); gap: 0.4rem; }
+  .slots a, .guides a { background: var(--metal-low); border-radius: var(--radius); text-decoration: none; }
+  :is(.slots, .guides) a:hover h3 { text-decoration: underline; }
+  :is(.slots, .guides, .videos) p, .guides time { color: var(--soft); }
+  .slots a { display: flex; flex-direction: column; gap: 0.5rem; height: 100%; padding: 1.3rem; }
+  .slots h3 { font-size: 1.45rem; }
+  .slots .lamp { margin-top: auto; padding-top: 0.6rem; }
+  .videos { grid-template-columns: 2fr 1fr 1fr; gap: 1.6rem 1.3rem; }
+  .videos li { min-width: 0; }
+  .videos li:first-child { grid-row: span 2; }
+  .videos h3 { font-size: 1.2rem; line-height: 1.25; margin-top: 0.7rem; overflow-wrap: anywhere; }
+  .videos li:first-child h3 { font-size: clamp(1.6rem, 2.5vw, 2.3rem); line-height: 1.15; }
+  .guides { gap: 0.35rem; }
+  .guides a { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.5fr) 5rem; gap: 0.4rem 2rem; align-items: center; padding: 1.1rem 1.3rem; }
+  .guides h3 { font-size: 1.4rem; line-height: 1.2; }
+  .guides time { text-align: right; }
+  @media (max-width: 900px) {
+    .tool, .guides a { grid-template-columns: minmax(0, 1fr); }
+    .guides time { text-align: left; }
+    .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .videos li:first-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 420px) { .videos { grid-template-columns: minmax(0, 1fr); } }
+</style>
