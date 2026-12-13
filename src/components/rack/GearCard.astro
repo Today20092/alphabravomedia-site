@@ -1,0 +1,21 @@
+---
+// A piece of gear that leads to its own page. The heading level depends on where it sits.
+import type { CollectionEntry } from "astro:content";
+import { gearPicture } from "../../lib/gear";
+interface Props { item: CollectionEntry<"gear">; heading?: "h3" | "h4"; specs?: boolean }
+const { item, heading: Heading = "h3", specs = true } = Astro.props;
+---
+
+<a href={`/gear/${item.id}/`}>
+  <img src={gearPicture(item.data.imageUrl)} alt="" width="600" height="600" loading="lazy" />
+  <Heading>{item.data.title}</Heading>
+  {specs && item.data.specs && <p>{item.data.specs}</p>}
+</a>
+
+<style>
+  a { display: block; text-decoration: none; }
+  a:hover :is(h3, h4) { text-decoration: underline; }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; padding: 1rem; background: var(--product); border-radius: var(--radius); }
+  h3, h4 { font-size: 1.15rem; line-height: 1.2; margin-top: 0.7rem; }
+  p { color: var(--soft); font-size: 1rem; margin-top: 0.3rem; }
+</style>

@@ -38,6 +38,8 @@
   --shade: #00000055;
   --shade-soft: #00000044;
   --well: #0b0f12;
+  --field: light-dark(#ffffff, #14181b);
+  --product: #ffffff; /* behind product photos, which have white backgrounds */
   --bezel: #14191c;
   --recess: #00000033;
   --scrim: #000000a0;
