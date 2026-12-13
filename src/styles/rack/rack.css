@@ -76,6 +76,13 @@ body { background: var(--room); color: var(--ink); font: 400 var(--text-body)/1.
 .prose ol { list-style: decimal; padding-left: 1.4em; }
 .prose li + li { margin-top: 0.35em; }
 .prose a { overflow-wrap: anywhere; }
+.prose :is(h2, h3, h4) { scroll-margin-top: 1.5rem; }
+.prose code { font-size: 0.9em; padding: 0.1em 0.35em; background: var(--metal-low); border-radius: 3px; overflow-wrap: anywhere; }
+.prose pre { padding: 1rem 1.2rem; background: var(--well); color: var(--plate-ink); border-radius: var(--radius); white-space: pre-wrap; }
+.prose pre code { padding: 0; background: none; }
+.prose table { width: 100%; border-collapse: separate; border-spacing: 0 3px; font-size: 1.05rem; }
+.prose :is(td, th) { text-align: left; padding: 0.6rem 1rem; background: var(--metal-low); overflow-wrap: anywhere; }
+.prose hr { border: 0; border-top: 2px solid var(--metal-low); margin-block: 2.5em; }
 
 @media (prefers-reduced-motion: no-preference) {
   .key { transition: translate 0.1s, box-shadow 0.1s; }

@@ -18,7 +18,7 @@ The first `pnpm check` on a computer also needs `pnpm exec playwright install ch
 
 | Content | Where | Fields |
 | --- | --- | --- |
-| Article | `src/content/blog/<name>/index.mdx` | `title`, `pubDate`, `description`; optional `youtubeId`, `tags`, `image` |
+| Article | `src/content/blog/<name>/index.mdx` | `title`, `pubDate`, `description`; optional `youtubeId`, `tool` (the name of a file in `src/content/tools/`), `tags`, `image` |
 | Tool | `src/content/tools/<name>.md` | `order`, `name`, `job`, `summary`, `level`, `runs`, `action`, `source`; optional `plate`, `license`, `steps` |
 | Gear | `src/content/gear/<name>.md` | `title`, `amazonLink`, `imageUrl`, `category`; optional `specs`, `status`, `note` |
 | Privacy and terms | `src/content/legal/` | `title` |

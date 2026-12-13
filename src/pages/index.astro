@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import BleedDemo from "../components/rack/BleedDemo.astro";
 import ExposureDemo from "../components/rack/ExposureDemo.astro";
+import GuideList from "../components/rack/GuideList.astro";
 import QualityDemo from "../components/rack/QualityDemo.astro";
 import Video from "../components/rack/Video.astro";
 import { featured, videoDate, videos } from "../lib/videos";
@@ -13,7 +14,6 @@ const lut = tool("false-color-lut-builder");
 const demos = [{ ...tool("cleanslate"), Demo: BleedDemo }, { ...tool("archivebench"), Demo: QualityDemo }];
 const smaller = tools.filter(({ data }) => data.level !== "headline");
 const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice(0, 5);
-const guides = (await getCollection("blog")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
 <SiteLayout title="Free video tools, made by Ayoub | Alpha Bravo Media" description="Free tools for checking exposure, removing microphone bleed and archiving footage, with videos and guides that show how to use them. Made by a videographer.">
@@ -63,15 +63,7 @@ const guides = (await getCollection("blog")).sort((a, b) => b.data.pubDate.value
 
   <section class="unit">
     <div class="head"><h2>Read the method</h2><a class="key" href="/blog/">All guides</a></div>
-    <ul class="guides">
-      {guides.slice(0, 4).map(({ id, data }) => (
-        <li><a href={`/blog/${id}/`}>
-          <h3>{data.title}</h3>
-          <p>{data.description}</p>
-          <time datetime={data.pubDate.toISOString().slice(0, 10)}>{data.pubDate.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })}</time>
-        </a></li>
-      ))}
-    </ul>
+    <div class="guides"><GuideList limit={4} /></div>
   </section>
 </SiteLayout>
 
@@ -86,9 +78,9 @@ const guides = (await getCollection("blog")).sort((a, b) => b.data.pubDate.value
   ul { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; }
   .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
   .slots { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr)); gap: 0.4rem; }
-  .slots a, .guides a { background: var(--metal-low); border-radius: var(--radius); text-decoration: none; }
-  :is(.slots, .guides) a:hover h3 { text-decoration: underline; }
-  :is(.slots, .guides, .videos) p, .guides time { color: var(--soft); }
+  .slots a { background: var(--metal-low); border-radius: var(--radius); text-decoration: none; }
+  .slots a:hover h3 { text-decoration: underline; }
+  :is(.slots, .videos) p { color: var(--soft); }
   .slots a { display: flex; flex-direction: column; gap: 0.5rem; height: 100%; padding: 1.3rem; }
   .slots h3 { font-size: 1.45rem; }
   .slots .lamp { margin-top: auto; padding-top: 0.6rem; }
@@ -97,14 +89,10 @@ const guides = (await getCollection("blog")).sort((a, b) => b.data.pubDate.value
   .videos li:first-child { grid-row: span 2; }
   .videos h3 { font-size: 1.2rem; line-height: 1.25; margin-top: 0.7rem; overflow-wrap: anywhere; }
   .videos li:first-child h3 { font-size: clamp(1.6rem, 2.5vw, 2.3rem); line-height: 1.15; }
-  .guides { gap: 0.35rem; }
-  .guides a { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.5fr) 5rem; gap: 0.4rem 2rem; align-items: center; padding: 1.1rem 1.3rem; }
-  .guides h3 { font-size: 1.4rem; line-height: 1.2; }
-  .guides time { text-align: right; }
+  .guides { margin-top: 1.6rem; }
   @media (max-width: 900px) {
-    .tool, .guides a { grid-template-columns: minmax(0, 1fr); }
-    .guides time { text-align: left; }
-    .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tool { grid-template-columns: minmax(0, 1fr); }
+      .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .videos li:first-child { grid-column: 1 / -1; }
   }
   @media (max-width: 420px) { .videos { grid-template-columns: minmax(0, 1fr); } }
