@@ -77,13 +77,7 @@ const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice
   .tool .keys { margin-top: 1.4rem; }
   ul { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; }
   .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
-  .slots { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr)); gap: 0.4rem; }
-  .slots a { background: var(--metal-low); border-radius: var(--radius); text-decoration: none; }
-  .slots a:hover h3 { text-decoration: underline; }
-  :is(.slots, .videos) p { color: var(--soft); }
-  .slots a { display: flex; flex-direction: column; gap: 0.5rem; height: 100%; padding: 1.3rem; }
-  .slots h3 { font-size: 1.45rem; }
-  .slots .lamp { margin-top: auto; padding-top: 0.6rem; }
+  .videos p { color: var(--soft); }
   .videos { grid-template-columns: 2fr 1fr 1fr; gap: 1.6rem 1.3rem; }
   .videos li { min-width: 0; }
   .videos li:first-child { grid-row: span 2; }

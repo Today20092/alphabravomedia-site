@@ -1,7 +1,33 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
 import { siteConfig } from "../site-config";
+
+const social = [...siteConfig.socialLinks, { label: "Matrix", href: `https://matrix.to/#/${siteConfig.elementUsername}` }];
+const lines = [
+  { name: "A tool isn't working", text: "Open an issue on its GitHub page, so others can see the fix.", href: "https://github.com/Today20092" },
+  { name: "A question about a video", text: "Comment on YouTube. Someone else probably has the same one.", href: social[0].href },
+  { name: "You need a videographer", text: "My paid work and quote form are on my personal site.", href: "https://ayoubabed.xyz" },
+];
 ---
-<BaseLayout title="Contact Alpha Bravo Media | Get in touch" description="Contact Ayoub at Alpha Bravo Media by email or connect through YouTube and Instagram.">
-  <section class="proto-hero channel-copy"><p class="proto-byline">Contact</p><h1>Keep the<br /><em>conversation going.</em></h1><p>Have a question about a guide, tool, or video? Reach out by email or connect through the links below.</p><p><a class="channel-button channel-button-primary" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></p><nav class="channel-contact" aria-label="Social links">{siteConfig.socialLinks.map(link => <a class="channel-button" href={link.href}>{link.label} ↗</a>)}<a class="channel-button" href={`https://matrix.to/#/${siteConfig.elementUsername}`}>Matrix ↗</a></nav></section>
-</BaseLayout>
+
+<SiteLayout title="Contact Ayoub about a tool or video | Alpha Bravo Media" description="Email Ayoub, report a problem with a tool, ask about a video or hire him for video work.">
+  <section class="unit blue page-head ask">
+    <div><h1>Ask me something</h1><p>Questions about a tool, a guide or a video are welcome.</p></div>
+    <p><a class="key main" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></p>
+  </section>
+
+  <section class="unit">
+    <h2>Pick the right line</h2>
+    <ul class="slots">{lines.map(({ name, text, href }) => <li><a {href}><h3>{name}</h3><p>{text}</p></a></li>)}</ul>
+  </section>
+
+  <section class="unit follow">
+    <h2>Find me elsewhere</h2>
+    <p class="keys">{social.map(({ label, href }) => <a class="key" {href}>{label}</a>)}</p>
+  </section>
+</SiteLayout>
+
+<style>
+  .ask, .follow { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.6rem 3rem; }
+  .ask .key { overflow-wrap: anywhere; }
+</style>
