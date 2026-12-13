@@ -38,7 +38,7 @@ test("pictures open large, zoom, and give the focus back", async ({ page }) => {
   await opener.focus();
   await page.keyboard.press("Enter");
   const viewer = page.getByRole("dialog", { name: "Enlarged image" });
-  const picture = viewer.getByAltText("Sample False Color output");
+  const picture = viewer.getByAltText("A man at a desk with false color bands over the picture");
   await expect(picture).toBeVisible();
   const width = (await picture.boundingBox())!.width;
   await viewer.getByRole("button", { name: "Zoom in" }).press("Enter");
