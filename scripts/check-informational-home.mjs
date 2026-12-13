@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { load } from 'cheerio';
 
-for (const path of ['', 'about/', 'contact/', 'resources/']) {
+for (const path of ['', 'about/', 'contact/']) {
   const $ = load(readFileSync(`dist/${path}index.html`, 'utf8'));
   assert.equal($('h1').length, 1, `${path}: expected one heading`);
-  assert.deepEqual($('nav[aria-label="Main navigation"] a').map((_, a) => $(a).text()).get(), ['Home', 'Blog', 'Resources', 'Gear', 'About']);
+  assert.deepEqual($('nav[aria-label="Main navigation"] a').map((_, a) => $(a).text()).get(), ['Home', 'Blog', 'Tools', 'Gear', 'About']);
   assert.equal($('.channel-header > a[href="https://youtube.com/@alphabravomedia"]').length, 1);
   assert.equal($('.proto-switcher, form, iframe[src*="tally"]').length, 0);
   assert.equal($('a.proto-skip').attr('href'), '#main-content');

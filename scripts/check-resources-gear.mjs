@@ -4,13 +4,6 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { load } from 'cheerio';
 
 const page = route => load(readFileSync(`dist/${route}/index.html`, 'utf8'));
-const resources = page('resources');
-assert.equal(resources('main a[href="https://github.com/Today20092/lut_builder"]').length, 1, 'Resources must link the tool repository');
-for (const slug of ['false-color-lut-generator', 'davinci-resolve-media-management-archive-workflow']) {
-  assert.equal(resources(`main a[href="/blog/${slug}"]`).length, 1);
-  assert.equal(page(`blog/${slug}`)('h1').length, 1);
-}
-assert.equal(resources('main a[download]').length, 0, 'No invented downloads');
 const gear = page('gear');
 assert.match(gear('main').text(), /As an Amazon Associate I earn from qualifying purchases/);
 assert.equal(gear('[data-gear-item]').length, readdirSync('src/content/gear').filter(file => file.endsWith('.md')).length);
@@ -32,4 +25,4 @@ for (const file of readdirSync('src/content/gear').filter(file => file.endsWith(
   assert.equal(detail('h1').length, 1);
   for (const anchor of detail('main a[href^="/gear/"]').toArray()) page(detail(anchor).attr('href').replace(/^\//, '').replace(/\/$/, ''));
 }
-console.log('Resource guides, repository, gear routes, and affiliate destinations passed.');
+console.log('Gear routes, and affiliate destinations passed.');

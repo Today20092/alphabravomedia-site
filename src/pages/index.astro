@@ -20,7 +20,7 @@ const articles = (await getCollection("blog")).sort((a,b) => b.data.pubDate.valu
     <a class="proto-resource proto-lut" href={`${base}blog/false-color-lut-generator`}><img src={lutImage.src} width={lutImage.width} height={lutImage.height} alt="False color view used to evaluate exposure" loading="lazy" /><div><span>Exposure tool</span><h3>See your exposure<br />in a different light.</h3><p>The False Color LUT Builder and its instructions.</p></div></a>
     <a class="proto-resource proto-guide" href={`${base}blog/davinci-resolve-media-management-archive-workflow`}><span>DaVinci Resolve</span><h3>Keep the project.<br />Lose the clutter.</h3><p>A practical guide to archiving your finished edits.</p></a>
     <a class="proto-resource proto-gear" href={`${base}gear`}><span>Equipment notes</span><h3>What's in<br />the kit?</h3><p>Cameras, audio, and the small things that make a difference.</p></a>
-    <a class="proto-resource proto-video" href={`${base}resources`}><span>Tools &amp; guides</span><h3>Find your<br />next workflow.</h3><p>Explore the resources behind the articles.</p></a>
+    <a class="proto-resource proto-video" href={`${base}tools/`}><span>Tools &amp; guides</span><h3>Find your<br />next workflow.</h3><p>Explore the resources behind the articles.</p></a>
   </div><p class="proto-disclosure">Some gear links are affiliate links. I may earn a commission from qualifying purchases.</p></section>
   <section class="proto-watch proto-section"><p>Keep exploring.</p><h2>See you in<br /><em>the next video.</em></h2><a class="channel-button channel-button-primary" href={channel}>Watch Alpha Bravo Media ↗</a></section>
 </BaseLayout>
