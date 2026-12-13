@@ -3,8 +3,7 @@ import { getCollection, render } from "astro:content";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import ExposureDemo from "../../components/rack/ExposureDemo.astro";
 import Video from "../../components/rack/Video.astro";
-import picks from "../../data/video-picks.json";
-import videos from "../../data/videos.json";
+import { toolVideo } from "../../lib/videos";
 
 export async function getStaticPaths() {
   return (await getCollection("tools")).map((tool) => ({ params: { tool: tool.id }, props: { tool } }));
@@ -14,7 +13,7 @@ const { tool } = Astro.props;
 const { name, job, summary, level, plate, runs, action, source, license, steps } = tool.data;
 const { Content } = await render(tool);
 const hasDemo = tool.id === "false-color-lut-builder";
-const video = videos.find(({ id }) => id === (picks.tools as Record<string, string>)[tool.id]);
+const video = toolVideo(tool.id);
 ---
 
 <SiteLayout title={`${name}: ${job.toLowerCase()} | Alpha Bravo Media`} description={`${summary} ${runs}. ${license ? "Free and open source" : "Free"}, made by Ayoub.`}>

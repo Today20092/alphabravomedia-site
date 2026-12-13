@@ -2,11 +2,12 @@
 // A picture that turns into the player when pressed, so YouTube loads nothing until then.
 interface Props { id: string; title: string; eager?: boolean }
 const { id, title, eager = false } = Astro.props;
+// Some videos have no large picture. YouTube then sends a gray one, 120 pixels wide, instead of an error.
 const small = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 ---
 
 <a class="video" href={`https://www.youtube.com/watch?v=${id}`} data-video={id} data-title={title} aria-label={`Play video: ${title}`}>
-  <img src={`https://i.ytimg.com/vi/${id}/hq720.jpg`} alt="" width="1280" height="720" loading={eager ? "eager" : "lazy"} onerror={`this.onerror=null;this.src='${small}'`} />
+  <img src={`https://i.ytimg.com/vi/${id}/hq720.jpg`} alt="" width="1280" height="720" loading={eager ? "eager" : "lazy"} onload={`if(this.naturalWidth===120){this.onload=null;this.src='${small}'}`} onerror={`this.onerror=null;this.src='${small}'`} />
   <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"></circle><path d="M26 20v24l20-12z"></path></svg>
 </a>
 

@@ -11,6 +11,7 @@ A page picks a layout and lists its sections. Read this before adding or moving 
 | `src/styles/rack/` | Tokens and shared parts. See [the design system](design-system.md) |
 | `src/content/` | Guides, gear and legal text |
 | `src/data/` | Lists that pages read, such as videos and tools |
+| `src/lib/` | Code several pages share, such as which video is featured |
 | `scripts/` | Checks and jobs run by hand or by GitHub |
 | `tests/` | Browser tests of the finished site |
 
