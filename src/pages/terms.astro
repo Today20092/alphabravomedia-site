@@ -1,77 +1,35 @@
 ---
 import { getEntry, render } from "astro:content";
-import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
 
-const termsEntry = await getEntry("legal", "terms");
-const { Content } = termsEntry ? await render(termsEntry) : { Content: null };
-
-export const prerender = true;
+const entry = (await getEntry("legal", "terms"))!;
+const { Content } = await render(entry);
 ---
 
-<BaseLayout
-  title={(termsEntry?.data?.title as string) || "Terms of Service | Alpha Bravo Media"}
+<SiteLayout
+  title={entry.data.title}
   description="Review Alpha Bravo Media booking terms, payment structure, revisions, delivery timelines, and event policies."
 >
-  <section class="site-section-hero min-h-screen">
-    <div class="site-shell">
-      <div class="site-page-header">
-        <span class="site-kicker">Terms</span>
-        <h1 class="site-page-title max-w-4xl">
-          {termsEntry?.data?.title || "Terms of Service & Booking Agreement"}
-        </h1>
-        <p class="site-page-copy text-lg">
-          Review the core policies, booking expectations, and delivery terms before
-          reserving a date.
-        </p>
-      </div>
-
-      <div class="site-panel mb-12 p-6 sm:p-8">
-        <div class="mb-6 flex items-center gap-3">
-          <span class="site-chip">Quick Summary</span>
-        </div>
-        <ul class="space-y-4">
-          <li class="flex items-start gap-3 text-site-text-muted">
-            <span class="mt-1 h-2 w-2 rounded-full bg-site-accent"></span>
-            <span>A <strong class="text-site-text">25% non-refundable retainer</strong> secures the booking date.</span>
-          </li>
-          <li class="flex items-start gap-3 text-site-text-muted">
-            <span class="mt-1 h-2 w-2 rounded-full bg-site-accent"></span>
-            <span>Shorter edits include up to <strong class="text-site-text">3 revision rounds</strong>; longer-form content includes <strong class="text-site-text">2 rounds</strong>.</span>
-          </li>
-          <li class="flex items-start gap-3 text-site-text-muted">
-            <span class="mt-1 h-2 w-2 rounded-full bg-site-accent"></span>
-            <span>Rescheduling or cancellations require at least <strong class="text-site-text">14 days' notice</strong>.</span>
-          </li>
-          <li class="flex items-start gap-3 text-site-text-muted">
-            <span class="mt-1 h-2 w-2 rounded-full bg-site-accent"></span>
-            <span>Videography is currently offered for the <strong class="text-site-text">men's section and general unsegregated events</strong>.</span>
-          </li>
-          <li class="flex items-start gap-3 text-site-text-muted">
-            <span class="mt-1 h-2 w-2 rounded-full bg-site-accent"></span>
-            <span>Raw footage is available for an additional fee when you provide a suitable hard drive.</span>
-          </li>
-          <li class="flex items-start gap-3 text-site-text-muted">
-            <span class="mt-1 h-2 w-2 rounded-full bg-site-accent"></span>
-            <span>Clients are responsible for any equipment damage or loss while on-site.</span>
-          </li>
-          <li class="flex items-start gap-3 text-site-text-muted">
-            <span class="mt-1 h-2 w-2 rounded-full bg-site-accent"></span>
-            <span>For A/V services, venue access is required at least <strong class="text-site-text">2 hours before</strong> event start.</span>
-          </li>
-        </ul>
-      </div>
-
-      {Content ? (
-        <article
-          class="site-prose prose prose-a:text-site-accent-strong max-w-none prose-h2:border-b prose-h2:border-site-border prose-h2:pb-3 prose-h2:text-2xl prose-h2:font-['Sora',sans-serif] prose-p:leading-7 prose-ul:space-y-2 prose-ul:pl-5"
-        >
-          <Content />
-        </article>
-      ) : (
-        <div class="py-12 text-center text-site-text-muted">
-          Unable to load terms of service content.
-        </div>
-      )}
+  <section class="unit dark-plate page-head">
+    <p>Terms</p>
+    <h1>{entry.data.title}</h1>
+    <p>Review the core policies, booking expectations, and delivery terms before reserving a date.</p>
+  </section>
+  <section class="unit">
+    <div class="prose">
+      <h2>Quick Summary</h2>
+      <ul>
+        <li>A <strong>25% non-refundable retainer</strong> secures the booking date.</li>
+        <li>Shorter edits include up to <strong>3 revision rounds</strong>; longer-form content includes <strong>2 rounds</strong>.</li>
+        <li>Rescheduling or cancellations require at least <strong>14 days' notice</strong>.</li>
+        <li>Videography is currently offered for the <strong>men's section and general unsegregated events</strong>.</li>
+        <li>Raw footage is available for an additional fee when you provide a suitable hard drive.</li>
+        <li>Clients are responsible for any equipment damage or loss while on-site.</li>
+        <li>For A/V services, venue access is required at least <strong>2 hours before</strong> event start.</li>
+      </ul>
     </div>
   </section>
-</BaseLayout>
+  <section class="unit">
+    <article class="prose"><Content /></article>
+  </section>
+</SiteLayout>

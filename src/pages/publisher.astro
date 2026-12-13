@@ -1,14 +1,16 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
 ---
-<BaseLayout
+<SiteLayout
   title="Alpha Bravo Publisher | Alpha Bravo Media"
   description="How Alpha Bravo Publisher uploads finished videos to our clients' YouTube, Facebook and Instagram accounts, and what access it asks for."
 >
-  <section class="proto-hero channel-copy">
+  <section class="unit dark-plate page-head">
     <h1>Alpha Bravo Publisher</h1>
     <p>Alpha Bravo Media makes videos for businesses and podcasts. Alpha Bravo Publisher is the app we use to put those finished videos on our clients' own YouTube channels, Facebook Pages and Instagram accounts, so clients don't have to upload them.</p>
-
+  </section>
+  <section class="unit">
+   <div class="prose">
     <h2>What it does</h2>
     <ul>
       <li>Uploads finished videos and Shorts to your YouTube channel</li>
@@ -31,5 +33,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <h2>How to stop</h2>
     <p>Remove Alpha Bravo Publisher in your <a href="https://myaccount.google.com/permissions">Google Account permissions</a> at any time. You can also email <a href="mailto:contact@alphabravomedia.co">contact@alphabravomedia.co</a>, and we will delete your stored sign-in within 7 days.</p>
     <p>Read the <a href="/privacy">privacy policy</a> and <a href="/terms">terms</a>.</p>
+   </div>
   </section>
-</BaseLayout>
+</SiteLayout>

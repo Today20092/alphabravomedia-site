@@ -36,6 +36,8 @@
     "/privacy/": {"key":"","locale":"en"},
     "/publisher/": {"key":"","locale":"en"},
     "/resources/": {"key":"","locale":"en"},
-    "/terms/": {"key":"","locale":"en"}
+    "/terms/": {"key":"","locale":"en"},
+    "/tools/": {"key":"","locale":"en"},
+    "/videos/": {"key":"","locale":"en"}
   }
 }

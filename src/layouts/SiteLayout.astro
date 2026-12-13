@@ -1,0 +1,42 @@
+---
+// The Control Rack page: metadata, theme, header, your faceplates, footer.
+import { Font } from "astro:assets";
+import Seo, { type Props } from "../components/Seo.astro";
+import SiteHeader from "../components/rack/SiteHeader.astro";
+import SiteFooter from "../components/rack/SiteFooter.astro";
+import SiteSearch from "../components/rack/SiteSearch.astro";
+import "../styles/rack/tokens.css";
+import "../styles/rack/rack.css";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <Seo {...Astro.props} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <script is:inline>
+      // Runs before the first paint, so a saved theme never flashes.
+      try {
+        const saved = localStorage.getItem("abm-theme");
+        if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
+    <Font cssVariable="--font-barlow" preload />
+    <Font cssVariable="--font-barlow-semi-condensed" preload />
+  </head>
+  <body>
+    <a class="key skip" href="#main">Skip to content</a>
+    <div class="rack">
+      <SiteHeader />
+      <main id="main" tabindex="-1"><slot /></main>
+      <SiteFooter />
+    </div>
+    <SiteSearch />
+  </body>
+</html>
+
+<style>
+  main:focus { outline: none; }
+</style>
