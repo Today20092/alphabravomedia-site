@@ -25,6 +25,7 @@
   --key-bottom: #d8dee1;
   --key-hover: #ffffff;
   --key-edge: #7c888e;
+  --fader-cap: linear-gradient(90deg, transparent 47%, var(--key-ink) 47% 53%, transparent 53%), linear-gradient(var(--key-hover), var(--key-bottom));
   --amber: #f2a71b;
   --amber-top: #ffc04a;
   --amber-bottom: #f09c08;
@@ -37,6 +38,8 @@
   --shade: #00000055;
   --shade-soft: #00000044;
   --well: #0b0f12;
+  --bezel: #14191c;
+  --recess: #00000033;
   --scrim: #000000a0;
 
   /* Status lights */
