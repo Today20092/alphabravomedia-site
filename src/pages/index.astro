@@ -50,9 +50,9 @@ const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice
 
   <section class="unit dark-plate">
     <div class="head"><h2>Watch how it works</h2><a class="key" href="/videos/">All videos</a></div>
-    <ul class="videos">
-      {watch.map(({ id, title, published }) => (
-        <li>
+    <ul class="videos video-rows">
+      {watch.map(({ id, title, published }, i) => (
+        <li class:list={{ lead: i === 0 }}>
           <Video {id} {title} />
           <h3>{title}</h3>
           <p><time datetime={published}>{videoDate(published)}</time></p>
@@ -81,7 +81,8 @@ const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice
   .videos { grid-template-columns: 2fr 1fr 1fr; gap: 1.6rem 1.3rem; }
   .videos li { min-width: 0; }
   .videos li:first-child { grid-row: span 2; }
-  .videos h3 { font-size: 1.2rem; line-height: 1.25; margin-top: 0.7rem; overflow-wrap: anywhere; }
+  /* :where lets the shared video-rows style win on phones. */
+  :where(.videos) h3 { font-size: 1.2rem; line-height: 1.25; margin-top: 0.7rem; overflow-wrap: anywhere; }
   .videos li:first-child h3 { font-size: clamp(1.6rem, 2.5vw, 2.3rem); line-height: 1.15; }
   .guides { margin-top: 1.6rem; }
   @media (max-width: 900px) {
@@ -89,5 +90,5 @@ const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice
       .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .videos li:first-child { grid-column: 1 / -1; }
   }
-  @media (max-width: 420px) { .videos { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 600px) { .videos { grid-template-columns: minmax(0, 1fr); } }
 </style>

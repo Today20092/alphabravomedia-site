@@ -63,3 +63,10 @@ test("text lines on a wide screen are 60 to 75 characters", async ({ page }) => 
   expect(average).toBeGreaterThanOrEqual(60);
   expect(average).toBeLessThanOrEqual(75);
 });
+
+test("a guide ends with other guides to read, not itself", async ({ page }) => {
+  await page.goto(guide);
+  const next = page.locator("section", { has: page.getByRole("heading", { name: "Read next" }) }).getByRole("link");
+  await expect(next).toHaveCount(3);
+  expect(await next.evaluateAll((links) => links.map((link) => link.getAttribute("href")))).not.toContain(guide);
+});

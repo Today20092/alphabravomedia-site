@@ -31,7 +31,7 @@ const youtube = siteConfig.socialLinks.find(({ platform }) => platform === "yout
         <a class="key main" href={`${youtube}?sub_confirmation=1`}><Icon name="mdi:youtube" size={24} />Subscribe on YouTube</a>
       </div>
       {rest.length > 0 && (
-        <ul>
+        <ul class="video-rows">
           {rest.map(({ id, title, published }) => (
             <li>
               <Video {id} {title} />
