@@ -1,3 +1,5 @@
+> **History.** Plans for the October 2026 revamp, replaced in December 2026 by the Control Rack design ([issue #10](https://github.com/Today20092/alphabravomedia-site/issues/10)). Don't build from this. See [the design system](../../../docs/design-system.md).
+
 # 03: Publish Resources and the gear toolbox
 
 **Working branch:** `codex/informational-site-revamp`

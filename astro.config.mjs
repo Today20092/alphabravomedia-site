@@ -2,12 +2,10 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import { readFileSync } from 'node:fs';
 
-import tailwindcss from '@tailwindcss/vite';
 import pagefind from 'astro-pagefind';
 import sitemap from '@astrojs/sitemap';
 import compress from '@playform/compress';
 import icon from 'astro-icon';
-import react from '@astrojs/react';
 import mdx from '@astrojs/mdx';
 import seo from 'brixon-seo';
 
@@ -29,7 +27,6 @@ export default defineConfig({
     { provider: fontProviders.fontsource(), name: 'Barlow Semi Condensed', cssVariable: '--font-barlow-semi-condensed', weights: [700], styles: ['normal'], subsets: ['latin'] },
   ],
   integrations: [
-    react(),
     mdx(),
     pagefind(),
     sitemap({ filter: (page) => !['/404', '/404/'].includes(new URL(page).pathname) }),
@@ -41,7 +38,7 @@ export default defineConfig({
       },
     }),
     seo()
-  ].filter(Boolean),
+  ],
   markdown: {
     syntaxHighlight: false,
   },
@@ -49,6 +46,5 @@ export default defineConfig({
     server: {
       allowedHosts: ['desktop-ayoub.cuttlefish-coho.ts.net'],
     },
-    plugins: [tailwindcss()]
   }
 });

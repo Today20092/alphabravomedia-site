@@ -63,7 +63,3 @@ Barlow (400, 600) for text and Barlow Semi Condensed (700) for headings. Astro d
 - Touch targets are at least 44 px high for main controls.
 - Animation goes inside `@media (prefers-reduced-motion: no-preference)`.
 - Anything that shows its state only with a background needs an outline in `@media (forced-colors: active)`.
-
-## Old look
-
-Pages that still use `BaseLayout` have the previous look (`src/styles/global.css`, `channel.css` and the files they import). Don't extend it. When a page moves to `SiteLayout`, add it to `check:colors` in `package.json`.

@@ -1,6 +1,6 @@
 # Alpha Bravo Media website
 
-The site at https://alphabravomedia.co: video guides, tools and equipment notes. Built with Astro, Tailwind CSS v4 and shadcn components.
+The site at https://alphabravomedia.co: Ayoub's free video tools, and the guides, videos and gear notes behind them. Built with Astro and plain CSS.
 
 ## Run it
 
