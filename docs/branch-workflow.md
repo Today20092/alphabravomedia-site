@@ -19,6 +19,9 @@ Fetch before choosing a base. Use `git pull --ff-only` to advance a local `maste
 | --- | --- |
 | Pull request | [Check](../.github/workflows/check.yml) builds the site and tests it |
 | Push or merge to `master` | Cloudflare Workers Builds builds and deploys alphabravomedia.co |
+| Every six hours, manual dispatch | [Refresh videos](../.github/workflows/refresh-videos.yml) commits new YouTube videos straight to `master`, which deploys |
+
+GitHub pauses scheduled jobs after 60 days without repository activity. If new videos stop appearing, re-enable Refresh videos on the Actions page.
 
 ## Repository controls
 
