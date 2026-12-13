@@ -4,8 +4,8 @@ import { SEO } from "astro-seo";
 import { siteConfig } from "../site-config";
 
 export interface Props {
-  title?: string;
-  description?: string;
+  title: string;
+  description: string;
   canonical?: string;
   ogImage?: string;
   ogImageAlt?: string;
@@ -16,8 +16,8 @@ export interface Props {
 }
 
 const {
-  title = `${siteConfig.siteName} | Video guides and equipment notes`,
-  description = "Video guides, editing workflows, practical tools, and equipment notes from Alpha Bravo Media.",
+  title,
+  description,
   canonical,
   ogImage = "/share.jpg",
   ogImageAlt = "Alpha Bravo Media: free video tools, made by someone who needed them.",

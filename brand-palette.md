@@ -1,3 +1,5 @@
+> **History.** Colors and fonts of the previous site, replaced in December 2026. See [the design system](docs/design-system.md).
+
 # Alpha Bravo Media — Brand Color Palette
 
 > Premium & Cinematic + Warm & Personal

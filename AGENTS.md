@@ -1,5 +1,5 @@
 - static site, pushes to github, deploys to cloudflare pages: alphabravomedia.co
-- uses astro, shadcn, tailwind.
+- uses astro and plain CSS (the Control Rack design system).
 
 ## Building pages
 

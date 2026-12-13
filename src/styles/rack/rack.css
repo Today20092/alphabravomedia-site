@@ -32,7 +32,7 @@ body { background: var(--room); color: var(--ink); font: 400 var(--text-body)/1.
 
 /* Page title faceplate */
 .page-head { padding-block: clamp(2.6rem, 6vw, 5.5rem); }
-.page-head h1 { max-width: 18ch; }
+.page-head h1 { max-width: 22ch; }
 .page-head h1 ~ p { margin-top: 1.2rem; font-size: var(--text-large); max-width: 40rem; color: var(--soft); }
 
 /* Push button. Add main for the one most important action on a page. */

@@ -7,6 +7,8 @@ parent: map.md
 blocked_by: [channel-and-content.md]
 ---
 
+> **History.** Plans for the October 2026 revamp, replaced in December 2026 by the Control Rack design ([issue #10](https://github.com/Today20092/alphabravomedia-site/issues/10)). Don't build from this. See [the design system](../../design-system.md).
+
 ## Question
 
 Which existing pages become informational content, which remain as an archive of creative work, and which retire with redirects?

@@ -7,7 +7,7 @@ const small = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 ---
 
 <a class="video" href={`https://www.youtube.com/watch?v=${id}`} data-video={id} data-title={title} aria-label={`Play video: ${title}`}>
-  <img src={`https://i.ytimg.com/vi/${id}/hq720.jpg`} alt="" width="1280" height="720" loading={eager ? "eager" : "lazy"} onload={`if(this.naturalWidth===120){this.onload=null;this.src='${small}'}`} onerror={`this.onerror=null;this.src='${small}'`} />
+  <img src={`https://i.ytimg.com/vi_webp/${id}/hq720.webp`} alt="" width="1280" height="720" loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} onload={`if(this.naturalWidth===120){this.onload=null;this.src='${small}'}`} onerror={`this.onerror=null;this.src='${small}'`} />
   <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"></circle><path d="M26 20v24l20-12z"></path></svg>
 </a>
 

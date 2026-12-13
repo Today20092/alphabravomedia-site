@@ -5,9 +5,9 @@ A page picks a layout and lists its sections. Read this before adding or moving 
 | Folder | What goes there |
 | --- | --- |
 | `src/pages/` | One file per address: metadata and the list of faceplates |
-| `src/layouts/` | `SiteLayout` is the page frame: metadata, theme, header, footer, search. `BaseLayout` is the old one, kept until every page has moved |
+| `src/layouts/` | `SiteLayout` is the page frame: metadata, theme, header, footer, search |
 | `src/components/rack/` | Control Rack pieces. `SiteHeader`, `SiteFooter` and `SiteSearch` belong to the layout; the rest are used by pages |
-| `src/components/` | `Seo` (search and sharing metadata) and pieces of the old look |
+| `src/components/` | `Seo`: search and sharing metadata |
 | `src/styles/rack/` | Tokens and shared parts. See [the design system](design-system.md) |
 | `src/content/` | Guides, gear and legal text |
 | `src/data/` | Lists that pages read, such as videos and tools |
