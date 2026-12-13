@@ -82,7 +82,7 @@ const buyClass = cn(buttonVariants({ size: "lg" }), "min-h-11 w-full rounded-sm"
               {item.data.specs && <p class="gear-product-specs">{item.data.specs}</p>}
               <p class="gear-product-note">{item.data.note ?? "Explore the specifications and product notes to see whether this fits your setup."}</p>
               <div class="gear-product-actions">
-                <a href={item.data.amazonLink} data-slot="button" data-variant="default" class={buyClass} target="_blank" rel="sponsored noopener noreferrer" aria-label={`View ${item.data.title} on Amazon (opens in a new tab)`}>View on Amazon <Icon name="mdi:arrow-top-right" data-icon="inline-end" /></a>
+                <a href={item.data.amazonLink} data-slot="button" data-variant="default" class={buyClass} target="_blank" rel="sponsored noopener noreferrer">View on Amazon <span class="sr-only">: {item.data.title} (opens in a new tab)</span><Icon name="mdi:arrow-top-right" data-icon="inline-end" /></a>
                 <div class="gear-product-links"><a href={`${base}gear/${item.id}`} class="gear-text-link">Read the notes <span class="sr-only">for {item.data.title}</span></a><span>Paid link</span></div>
               </div>
             </div>

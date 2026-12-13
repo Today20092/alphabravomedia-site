@@ -87,10 +87,9 @@ const statusLabels = { current: "In my kit", recommended: "Recommendation", cons
               target="_blank"
               rel="sponsored noopener noreferrer"
               class="site-button-primary min-h-11"
-              aria-label={`View ${item.data.title} on Amazon (opens in a new tab)`}
             >
               <Icon name="simple-icons:amazon" class="h-4 w-4" />
-              View on Amazon
+              View on Amazon <span class="sr-only">: {item.data.title} (opens in a new tab)</span>
             </a>
             <span class="site-chip site-chip-muted">
               Paid link
