@@ -5,7 +5,7 @@ import { mkdirSync, readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const { chromium } = await import(process.env.GEAR_PLAYWRIGHT_MODULE
-  ? pathToFileURL(process.env.GEAR_PLAYWRIGHT_MODULE).href : 'playwright');
+  ? pathToFileURL(process.env.GEAR_PLAYWRIGHT_MODULE).href : '@playwright/test');
 const browser = await chromium.launch({ headless: true, channel: process.env.GEAR_BROWSER_CHANNEL || undefined });
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });

@@ -40,3 +40,8 @@ CLAUDE.original.md
 *.swo
 *~
 *.bak
+
+# browser test output
+test-results/
+playwright-report/
+.scratch/gear-shop-*.png

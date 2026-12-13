@@ -12,7 +12,9 @@
     "audit:contrast": "node scripts/audit-contrast.mjs",
     "sync:google-business-profile": "node scripts/fetch-google-business-profile.mjs",
     "check:youtube-portfolio": "node scripts/check-youtube-portfolio-posts.mjs",
-    "new": "node scripts/new-content.js"
+    "new": "node scripts/new-content.js",
+    "check": "pnpm build && pnpm check:built",
+    "check:built": "node scripts/check-article-reader.mjs && node scripts/check-informational-home.mjs && node scripts/check-resources-gear.mjs && node scripts/check-route-retirement.mjs && playwright test"
   },
   "dependencies": {
     "@astro-community/astro-embed-youtube": "^0.5.10",
@@ -42,6 +44,9 @@
     "tw-animate-css": "^1.4.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "cheerio": "^1.2.0",
     "shadcn": "^4.11.0",
     "typescript": "^5.9.3"
   },

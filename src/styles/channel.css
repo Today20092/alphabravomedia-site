@@ -1,6 +1,8 @@
 /* Production treatment of the approved editorial prototype. */
 @import "./revamp-prototype.css";
 body.revamp-prototype { padding-bottom: 0; }
+/* The body is always dark, so text using the older site tokens must be light in both themes. */
+.variant-A { --site-text: var(--foreground); --site-text-muted: #c9c3b3; --site-text-soft: #b5af9f; --site-border: var(--border); --site-surface: #1c1c1c; --site-accent-strong: var(--primary); --site-link: var(--primary); --site-control-bg: #242424; }
 .channel-header { flex-wrap: wrap; position: relative; }
 .channel-header nav { order: 2; }
 .channel-header > .channel-button { order: 3; }
