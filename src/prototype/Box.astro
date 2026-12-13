@@ -1,0 +1,13 @@
+---
+import { Icon } from "astro-icon/components";
+import Cover from "./Cover.astro";
+const { t, big } = Astro.props;
+---
+<li class:list={["item", { hl: t.headline, big }]}>
+  <div class={`box b-${t.id}`} data-box>
+    <div class="spine" aria-hidden="true"></div>
+    <div class="face front"><strong>{t.name}</strong><Cover id={t.id} /><button type="button" aria-label={`Turn over the ${t.name} box`}><Icon name="mdi:rotate-3d-variant" width="20" />{t.headline ? "Turn over" : ""}</button></div>
+    <div class="face back"><strong>{t.name}</strong><p>{t.line}</p><p>{t.runs}{t.version && `. Version ${t.version}`}</p><a class="get" href={t.href}>{t.cta}</a><button type="button" aria-label={`Turn the ${t.name} box back`}><Icon name="mdi:rotate-3d-variant" width="20" />Back</button></div>
+  </div>
+  <p class="tag"><a href="/prototype/shelf/tool">{t.early ? "Early" : "Free"}<span class="vh">: {t.name}</span></a></p>
+</li>

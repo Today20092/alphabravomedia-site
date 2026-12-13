@@ -1,0 +1,130 @@
+---
+import { Icon } from "astro-icon/components";
+import Video from "./Video.astro";
+import Cover from "./Cover.astro";
+import { headline, small, early, videos, guides, steps, nav, youtube, promise, intro, tools } from "./data";
+import log from "../content/blog/false-color-lut-generator/VLOG example.jpg";
+import normal from "../content/blog/false-color-lut-generator/rec709.jpg";
+const { page, title, headings } = Astro.props;
+const zones = ["Black", "Deep shadow", "Shadow", "Dark", "Low tone", "Middle", "Skin", "Light", "Bright", "White", "Clipping"];
+const active = { home: "", tool: "Tools", guide: "Guides" }[page as "home"];
+const to = (n: string) => n === "Tools" ? "/prototype/chart/tool" : n === "Guides" ? "/prototype/chart/guide" : "#";
+const lut = tools[0];
+---
+<header class="top">
+  <a class="name" href="/prototype/chart/home">Alpha Bravo Media</a>
+  <nav aria-label="Main">{nav.map((n) => <a href={to(n)} aria-current={n === active ? "page" : undefined}>{n}</a>)}</nav>
+  <div class="end"><button type="button" data-theme-btn aria-label="Dark theme"><Icon name="mdi:theme-light-dark" width="22" /></button><a class="yt" href={youtube} aria-label="YouTube channel"><Icon name="mdi:youtube" width="22" />YouTube</a></div>
+</header>
+<main id="main">
+{page === "home" && <>
+  <section class="hero" data-exposure data-log={log.src} data-normal={normal.src}>
+    <div class="say"><h1>{promise}</h1><p>{intro}</p><a class="go" href={lut.href}>{lut.cta}</a><a class="text" href="#tools">See all tools</a></div>
+    <div class="look">
+      <canvas width="960" height="506" role="img" aria-label="Ayoub on camera. The left part is the normal picture, the right part is colored by exposure."></canvas>
+      <label class="wipe"><span class="vh">How much of the normal picture to show</span><input type="range" min="0" max="100" value="46" data-split /></label>
+      <p class="probe"><span data-probe>Touch or point at the picture</span></p>
+    </div>
+    <ul class="strip" aria-label="What each color means">{zones.map((z, i) => <li data-zone={i} class={`z${i}`}>{z}</li>)}</ul>
+  </section>
+  <section id="tools" aria-labelledby="t-h">
+    <h2 id="t-h">Pick a tool</h2>
+    <div class="chips">
+      {headline.map((t) => <article class={`chip big c-${t.id}`}><Cover id={t.id} fit="meet" /><div><h3><a href="/prototype/chart/tool">{t.name}</a></h3><p>{t.line}</p><p class="runs">{t.runs}</p></div></article>)}
+      {small.map((t) => <article class={`chip c-${t.id}`}><h3><a href={t.href}>{t.name}</a></h3><p>{t.line}</p></article>)}
+      {early.map((t) => <article class="chip wait"><h3><a href={t.href}>{t.name}</a></h3><p>{t.line}</p><p class="tag">Early. {t.runs}</p></article>)}
+    </div>
+  </section>
+  <section aria-labelledby="v-h"><div class="head"><h2 id="v-h">Watch how it works</h2><a href={youtube}>All videos</a></div>
+    <div class="vids">{videos.slice(0, 5).map((v, i) => <article class:list={{ lead: i === 0 }}><Video {...v} /><h3>{v.title}</h3><p>{v.date}</p></article>)}</div>
+  </section>
+  <section aria-labelledby="g-h"><h2 id="g-h">Read the method</h2>
+    <ul class="ramp">{guides.map((g) => <li><a href="/prototype/chart/guide"><strong>{g.title}</strong><span>{g.about}</span></a></li>)}</ul>
+  </section>
+</>}
+{page === "tool" && <>
+  <section class="tool-hero c-lut"><div><h1>{lut.name}</h1><p>{lut.line} Choose your camera's log, set the bands, download a .cube file.</p><a class="go" href={lut.href}>{lut.cta}</a><p class="runs">Free and open source. No account or install.</p></div></section>
+  <section class="split"><div><h2>See it work</h2><p>Make a false color LUT for free, in the browser.</p></div><Video {...videos[1]} /></section>
+  <section data-exposure data-log={log.src} data-normal={normal.src} class="demo"><h2>One frame, two ways to read it</h2><p>Drag to compare the picture with its exposure map.</p>
+    <div class="look"><canvas width="960" height="506" role="img" aria-label="Ayoub on camera, half normal and half false color."></canvas><label class="wipe"><span class="vh">How much of the normal picture to show</span><input type="range" min="0" max="100" value="50" data-split /></label><p class="probe"><span data-probe>Touch or point at the picture</span></p></div>
+    <ul class="strip" aria-label="What each color means">{zones.map((z, i) => <li data-zone={i} class={`z${i}`}>{z}</li>)}</ul></section>
+  <section><h2>Make your first LUT</h2><ol class="steps">{steps.map(([h, p]) => <li><h3>{h}</h3><p>{p}</p></li>)}</ol></section>
+  <section><h2>More tools</h2><div class="chips">{headline.slice(1).map((t) => <article class={`chip c-${t.id}`}><h3><a href={t.href}>{t.name}</a></h3><p>{t.line}</p></article>)}{small.slice(0, 1).map((t) => <article class={`chip c-${t.id}`}><h3><a href={t.href}>{t.name}</a></h3><p>{t.line}</p></article>)}</div></section>
+</>}
+{page === "guide" && <>
+  <header class="g-head"><h1>{title}</h1><p>October 2026, by Ayoub</p></header>
+  <div class="g-body"><aside><h2>On this page</h2><ul>{headings.map((h: any) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></aside>
+    <article class="prose"><Video {...videos[3]} /><slot /></article></div>
+  <section><h2>Next, check your exposure</h2><div class="chips"><article class="chip big c-lut one"><Cover id="lut" /><div><h3><a href="/prototype/chart/tool">{lut.name}</a></h3><p>{lut.line}</p></div></article></div></section>
+</>}
+</main>
+<footer><p class="name">Alpha Bravo Media</p><p>Made by Ayoub in Tampa.</p><ul><li><a href="#">Contact</a></li><li><a href="https://ayoubabed.xyz">Hire me</a></li><li><a href="https://github.com/Today20092">GitHub</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></footer>
+
+<style is:global>
+.chart{
+  --ground:light-dark(#e4e6e7,#242628);--patch:light-dark(#fafbfb,#303336);--ink:light-dark(#17181a,#f1f2f3);--soft:light-dark(#4b4f54,#b9bdc2);
+  background:var(--ground);color:var(--ink);font:400 1.0625rem/1.55 Archivo,sans-serif;
+  ::selection{background:#a0e22e;color:#17181a}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  h1,h2,h3,.name{font-stretch:118%;font-weight:700;letter-spacing:-.025em;line-height:1.04}
+  h2{font-size:clamp(1.9rem,3.6vw,3.1rem);margin-bottom:1.6rem}
+  main>section:not(.hero,.tool-hero){padding:clamp(3.5rem,8vw,7rem) clamp(1rem,4vw,4rem) 0}
+  .top{display:flex;align-items:center;gap:1rem 2rem;flex-wrap:wrap;padding:.9rem clamp(1rem,4vw,4rem);background:var(--patch)}
+  .name{font-size:1.2rem;text-decoration:none}
+  .top nav{display:flex;margin-inline:auto;gap:.25rem}
+  .top nav a{padding:.65rem .85rem;text-decoration:none;font-weight:500}.top nav a:hover,.top nav a[aria-current]{background:var(--ink);color:var(--patch)}
+  .end{display:flex;gap:.5rem;align-items:center}.end button{width:2.75rem;height:2.75rem;display:grid;place-items:center;border:0;background:none}
+  .yt,.go{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.6rem 1.1rem;font-weight:650;text-decoration:none}
+  .yt{background:var(--ink);color:var(--patch)}
+  .go{background:#17181a;color:#fff;font-size:1.1rem;padding:.95rem 1.5rem;transition:background .2s}.go:hover{background:#342cbe}
+  .hero{display:grid;grid-template-columns:1fr 1.15fr}
+  .say{background:#a0e22e;color:#17181a;padding:clamp(2rem,4.5vw,4.5rem) clamp(1rem,4vw,4rem);display:flex;flex-wrap:wrap;gap:1.4rem;align-content:center;align-items:center}
+  .say h1{font-size:clamp(2.5rem,5vw,4.9rem);width:100%}.say p{width:100%;max-width:34rem;font-size:1.15rem}
+  .say :focus-visible{outline-color:#17181a}
+  .text{font-weight:650;padding:.8rem .2rem}
+  .look{position:relative;min-height:min(62vh,38rem);background:#17181a;overflow:hidden}
+  .look canvas{width:100%;height:100%;position:absolute;object-fit:cover;object-position:42% 50%;cursor:crosshair}
+  .wipe{position:absolute;left:clamp(1rem,3vw,2rem);right:clamp(1rem,3vw,2rem);bottom:4rem}
+  .wipe input{width:100%;height:2.75rem;appearance:none;background:none;cursor:ew-resize}
+  .wipe input::-webkit-slider-runnable-track{height:6px;background:#fff}.wipe input::-moz-range-track{height:6px;background:#fff}
+  .wipe input::-webkit-slider-thumb{appearance:none;width:2.2rem;height:2.2rem;margin-top:calc(-1.1rem + 3px);background:#a0e22e;border:5px solid #17181a}
+  .wipe input::-moz-range-thumb{width:2.2rem;height:2.2rem;background:#a0e22e;border:5px solid #17181a;border-radius:0;box-sizing:border-box}
+  .probe{position:absolute;left:0;bottom:0;background:#17181a;color:#fff;padding:.75rem 1.2rem;font-weight:550}
+  .strip{grid-column:1/-1;display:grid;grid-template-columns:repeat(11,1fr)}
+  .strip li{padding:.7rem .7rem 1rem;font-size:.875rem;font-weight:600;line-height:1.2;min-height:4.4rem;transition:padding .25s cubic-bezier(.16,1,.3,1)}
+  .strip li[data-on]{padding-top:1.9rem;box-shadow:inset 0 .6rem 0 var(--ink)}
+  .z0{background:#0a0a10;color:#fff}.z1{background:#342cbe;color:#fff}.z2{background:#8330b5;color:#fff}.z3{background:#3a3b3d;color:#fff}.z4{background:#e28c94;color:#17181a}.z5{background:#6a6c6e;color:#fff}.z6{background:#a0e22e;color:#17181a}.z7{background:#b8babc;color:#17181a}.z8{background:#1d6b3b;color:#fff}.z9{background:#fff;color:#17181a}.z10{background:#cf3322;color:#fff}
+  .chips{display:grid;grid-template-columns:repeat(6,1fr)}
+  .chip{position:relative;grid-column:span 2;padding:1.6rem;min-height:13rem;display:flex;flex-direction:column;justify-content:flex-end;gap:.5rem;overflow:hidden}
+  .chip.big{padding:0;justify-content:flex-start}.chip.big>div{padding:1.6rem;display:grid;gap:.6rem}.chip.one{grid-column:1/-1}
+  .chip .cover{width:100%;aspect-ratio:16/8;transition:scale .6s cubic-bezier(.16,1,.3,1);transform-origin:0 0}.chip:hover .cover{scale:1.06}.chip.one .cover{aspect-ratio:16/3}
+  .chip h3{font-size:clamp(1.35rem,2vw,1.8rem)}.chip.big h3{font-size:clamp(1.6rem,2.5vw,2.3rem)}
+  .chip h3 a{text-decoration:none}.chip h3 a::after{content:"";position:absolute;inset:0}.chip:hover h3 a{text-decoration:underline;text-decoration-thickness:.09em}
+  .chip:has(a:focus-visible){outline:3px solid var(--ink);outline-offset:-6px}.chip a:focus-visible{outline:0}
+  .runs,.tag{font-weight:650;font-size:.95rem}
+  .c-lut{background:#a0e22e;color:#17181a}.c-clean{background:#342cbe;color:#fff}.c-archive{background:#e28c94;color:#17181a;--ink:#e28c94}.c-bitrate{background:#1d6b3b;color:#fff}.c-rate{background:#8330b5;color:#fff}.c-waft{background:#cf3322;color:#fff}
+  .wait{grid-column:span 3;background:var(--patch);min-height:9rem}
+  .head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}.head a{font-weight:650}
+  .vids{display:grid;grid-template-columns:2fr 1fr 1fr;gap:1.8rem 1.4rem}.vids .lead{grid-row:span 2}.vids h3{font-size:1.1rem;line-height:1.25;font-stretch:105%;letter-spacing:-.01em;margin-top:.8rem}.vids .lead h3{font-size:clamp(1.5rem,2.4vw,2.2rem)}.vids p{color:var(--soft);margin-top:.25rem}
+  .ramp{display:grid;grid-template-columns:repeat(4,1fr)}.ramp a{display:flex;flex-direction:column;justify-content:space-between;gap:2rem;height:100%;min-height:17rem;padding:1.5rem;text-decoration:none}.ramp strong{font-size:1.4rem;line-height:1.15;font-stretch:110%;letter-spacing:-.015em}.ramp a:hover strong{text-decoration:underline;text-decoration-thickness:.08em}
+  .ramp li:nth-child(1){background:#fff;color:#17181a}.ramp li:nth-child(2){background:#c2c4c6;color:#17181a}.ramp li:nth-child(3){background:#64676a;color:#fff}.ramp li:nth-child(4){background:#17181a;color:#fff}
+  .tool-hero{padding:clamp(3rem,9vw,8rem) clamp(1rem,4vw,4rem)}.tool-hero h1{font-size:clamp(2.7rem,8vw,6rem);max-width:13ch}.tool-hero p{font-size:1.25rem;max-width:36rem;margin:1.3rem 0}.tool-hero .runs{font-size:1rem;margin-bottom:0}
+  .split{display:grid;grid-template-columns:1fr 2fr;gap:2rem 4rem;align-items:end}.split h2{margin-bottom:1rem}
+  .demo>p{margin:-.8rem 0 1.4rem}.demo .look{min-height:min(70vh,42rem)}
+  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(5,1fr)}.steps li{counter-increment:s;padding:1.4rem;background:var(--patch);border-right:2px solid var(--ground)}.steps li::before{content:counter(s);display:block;font-size:2.6rem;font-weight:700;font-stretch:118%;line-height:1;margin-bottom:2.4rem}.steps h3{font-size:1.25rem;margin-bottom:.6rem}
+  .g-head{background:#342cbe;color:#fff;padding:clamp(3rem,8vw,7rem) clamp(1rem,4vw,4rem)}.g-head h1{font-size:clamp(2.3rem,6vw,5rem);max-width:16ch}.g-head p{margin-top:1.4rem;font-size:1.1rem}
+  .g-body{display:grid;grid-template-columns:16rem minmax(0,44rem);gap:3rem clamp(2rem,7vw,7rem);padding:clamp(2rem,5vw,4.5rem) clamp(1rem,4vw,4rem) 0}
+  aside{position:sticky;top:1.5rem;align-self:start}aside h2{font-size:1.1rem;margin-bottom:.8rem;letter-spacing:-.01em}aside a{display:block;padding:.4rem 0;color:var(--soft);text-decoration:none;line-height:1.3}aside a:hover{color:var(--ink);text-decoration:underline}
+  .prose{font-size:1.15rem;line-height:1.7}.prose>*+*{margin-top:1.25em}.prose h2{font-size:clamp(1.6rem,2.8vw,2.2rem);margin:2.2em 0 -.3em}.prose h3{font-size:1.35rem;margin-top:1.9em}.prose ul{list-style:square;padding-left:1.3em}.prose ol{list-style:decimal;padding-left:1.4em}.prose table{width:100%;border-collapse:collapse;background:var(--patch);font-size:1.05rem}.prose :is(td,th){text-align:left;padding:.7rem 1rem;border-bottom:2px solid var(--ground)}
+  footer{margin-top:clamp(4rem,9vw,8rem);background:#17181a;color:#fff;padding:3rem clamp(1rem,4vw,4rem);display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:baseline}footer ul{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-left:auto}footer ul a{display:inline-block;padding:.5rem 0}
+  @media(max-width:900px){
+    .top nav{order:3;width:100%;margin:0;overflow-x:auto;margin-inline:-.5rem}.top nav a{padding:.65rem .6rem}.end{margin-left:auto}
+    .hero,.split,.g-body{grid-template-columns:minmax(0,1fr)}.look{min-height:100vw}.look canvas{touch-action:pan-y}.demo .look{min-height:75vw}
+    .strip{grid-template-columns:repeat(4,1fr)}.strip li:last-child{grid-column:span 2}.strip li{font-size:.8125rem;padding-inline:.5rem;min-height:3.8rem}
+    .chips{grid-template-columns:repeat(2,1fr)}.chip,.wait{grid-column:span 2;min-height:9rem}
+    .vids{grid-template-columns:1fr 1fr}.vids .lead{grid-column:1/-1}.ramp{grid-template-columns:1fr}.ramp a{min-height:8.5rem}.steps{grid-template-columns:1fr}.steps li{display:grid;grid-template-columns:3rem 1fr}.steps li::before{grid-row:span 2;margin:0}
+    aside{position:static}footer ul{margin-left:0}
+  }
+  @media(max-width:430px){.top nav a{padding:.65rem .45rem}.yt{font-size:0;gap:0;padding:.6rem .8rem}}
+}
+</style>

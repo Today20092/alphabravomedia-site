@@ -1,0 +1,122 @@
+---
+import { Icon } from "astro-icon/components";
+import Video from "./Video.astro";
+import { small, early, videos, guides, steps, nav, youtube, promise, intro, tools } from "./data";
+import log from "../content/blog/false-color-lut-generator/VLOG example.jpg";
+import normal from "../content/blog/false-color-lut-generator/rec709.jpg";
+const { page, title, headings } = Astro.props;
+const active = { home: "", tool: "Tools", guide: "Guides" }[page as "home"];
+const to = (n: string) => n === "Tools" ? "/prototype/rack/tool" : n === "Guides" ? "/prototype/rack/guide" : "#";
+const [lut, clean, archive] = tools;
+// Two mics, people taking turns. "on" marks the bars where this mic's own speaker talks.
+const mic = (who: number) => Array.from({ length: 56 }, (_, i) => { const on = Math.floor(i / 14) % 2 === who; const n = Math.abs(Math.sin(i * 2.3 + who) * Math.cos(i * 0.9)); return { on, h: on ? 30 + n * 66 : 12 + n * 26 }; });
+---
+<div class="rack">
+<header class="unit top">
+  <a class="name" href="/prototype/rack/home">Alpha Bravo Media</a>
+  <nav aria-label="Main">{nav.map((n) => <a href={to(n)} aria-current={n === active ? "page" : undefined}>{n}</a>)}</nav>
+  <div class="end"><button type="button" data-theme-btn aria-label="Dark theme" class="rocker"><Icon name="mdi:white-balance-sunny" width="18" /><Icon name="mdi:moon-waning-crescent" width="18" /></button><a class="key" href={youtube} aria-label="YouTube channel"><Icon name="mdi:youtube" width="22" />YouTube</a></div>
+</header>
+<main id="main">
+{page !== "guide" && <section class="unit blue hero" data-exposure data-log={log.src} data-normal={normal.src}>
+  <div class="screen"><canvas width="960" height="506" role="img" aria-label="Ayoub on camera, shown as a normal picture, a log picture or a false color exposure map."></canvas><p aria-live="polite"><span data-skin>Skin is in a good place</span></p></div>
+  <div class="say">
+    {page === "home" ? <><h1>{promise}</h1><p>{intro}</p></> : <><h1>{lut.name}</h1><p>{lut.line} Set the bands for your camera, then download a .cube file. Free, with no account or install.</p></>}
+  </div>
+  <div class="desk">
+    <fieldset class="modes"><legend>Picture</legend>{[["normal", "Normal"], ["log", "Log"], ["false", "False color"]].map(([v, l]) => <label><input type="radio" name="mode" value={v} data-mode checked={v === "false"} /><span>{l}</span></label>)}</fieldset>
+    <label class="fader"><span>Exposure <output data-ev-out>As shot</output></span><input type="range" min="-3" max="3" step="0.5" value="0" data-ev /><i aria-hidden="true">{[-3, -2, -1, 0, 1, 2, 3].map((n) => <b>{n > 0 ? `+${n}` : n}</b>)}</i></label>
+    <a class="key main" href={lut.href}>{lut.cta}</a>
+  </div>
+</section>}
+{page === "home" && <>
+  <section class="unit green two">
+    <div><h2><a href="/prototype/rack/tool">{clean.name}</a></h2><p>{clean.line} You still get volume curves you can adjust.</p><p class="spec">{clean.runs}. Version {clean.version}.</p><a class="key" href={clean.href}>{clean.cta}</a></div>
+    <div class="panel" data-gate>
+      <div class="mics" role="img" aria-label="Two microphone tracks. With CleanSlate on, each track goes quiet while the other person talks.">{[0, 1].map((w) => <div>{mic(w).map((b) => <i class:list={{ bleed: !b.on }} style={`--h:${b.h}%`} />)}</div>)}</div>
+      <label class="toggle"><input type="checkbox" role="switch" checked /><span class="sw"></span>Remove the bleed</label><small>Illustration of two mics</small>
+    </div>
+  </section>
+  <section class="unit red two">
+    <div><h2><a href="/prototype/rack/tool">{archive.name}</a></h2><p>{archive.line}</p><p class="spec">{archive.runs}. Version {archive.version}.</p><a class="key" href={archive.href}>{archive.cta}</a></div>
+    <div class="panel" data-archive>
+      <dl class="meters"><div><dt>File size</dt><dd class="size"></dd></div><div><dt>Picture quality</dt><dd class="qual"></dd></div></dl>
+      <label class="fader"><span>How much quality to keep</span><input type="range" min="10" max="100" value="60" /></label><small>Illustration, not a benchmark. ArchiveBench measures your own clips.</small>
+    </div>
+  </section>
+  <section class="unit plain"><h2>Smaller tools</h2><ul class="slots">{[...small, ...early].map((t) => <li><a href={t.href}><h3>{t.name}</h3><p>{t.line}</p><span class:list={["lamp", { amber: t.early }]}>{t.early ? `Early. ${t.runs}` : t.runs}</span></a></li>)}</ul></section>
+  <section class="unit dark"><div class="head"><h2>Watch how it works</h2><a class="key" href={youtube}>All videos</a></div><div class="vids">{videos.slice(0, 5).map((v, i) => <article class:list={{ lead: i === 0 }}><Video {...v} /><h3>{v.title}</h3><p>{v.date}</p></article>)}</div></section>
+  <section class="unit plain"><h2>Guides</h2><ul class="log">{guides.map((g) => <li><a href="/prototype/rack/guide"><strong>{g.title}</strong><span>{g.about}</span><time>{g.date}</time></a></li>)}</ul></section>
+</>}
+{page === "tool" && <>
+  <section class="unit dark two wide"><div><h2>See it work</h2><p>Make a false color LUT for free, in the browser.</p></div><Video {...videos[1]} /></section>
+  <section class="unit plain"><h2>Make your first LUT</h2><ol class="steps">{steps.map(([h, p]) => <li><h3>{h}</h3><p>{p}</p></li>)}</ol></section>
+  <section class="unit plain"><h2>Before you rely on it</h2><div class="notes"><p>A LUT can only be right if the log and gamut match your recording settings. Check it against a gray card first.</p><p>Palettes are saved in the browser you made them in. Export JSON to keep a copy.</p><p>The code is open under the MIT license. <a href="https://github.com/Today20092/lut_builder">Read it on GitHub</a>.</p></div></section>
+  <section class="unit plain"><h2>More tools</h2><ul class="slots">{[clean, archive, small[0]].map((t) => <li><a href={t.href}><h3>{t.name}</h3><p>{t.line}</p><span class="lamp">{t.runs}</span></a></li>)}</ul></section>
+</>}
+{page === "guide" && <>
+  <header class="unit green g-head"><h1>{title}</h1><p>October 2026, by Ayoub</p></header>
+  <div class="unit plain g-body"><aside><h2>On this page</h2><ul>{headings.map((h: any) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></aside><article class="prose"><Video {...videos[3]} /><slot /></article></div>
+  <section class="unit blue two"><div><h2>Next, check your exposure</h2><p>{lut.line}</p></div><p><a class="key main" href="/prototype/rack/tool">Try {lut.name}</a></p></section>
+</>}
+</main>
+<footer class="unit plain"><p class="name">Alpha Bravo Media</p><p>Made by Ayoub in Tampa.</p><ul><li><a href="#">Contact</a></li><li><a href="https://ayoubabed.xyz">Hire me</a></li><li><a href="https://github.com/Today20092">GitHub</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></footer>
+</div>
+
+<style is:global>
+body.rack{
+  --room:light-dark(#aeb8bd,#14181b);--metal:light-dark(#dfe4e6,#2b3237);--metal2:light-dark(#cdd4d7,#20262a);--ink:light-dark(#182024,#eef2f3);--soft:light-dark(#47545b,#b4c0c6);--lip:light-dark(#ffffffb0,#ffffff1f);--key:#f2a71b;
+  background:var(--room);color:var(--ink);font:400 1.0625rem/1.55 Barlow,sans-serif;
+  ::selection{background:var(--key);color:#182024}
+  :focus-visible{outline:3px solid var(--key);outline-offset:3px}
+  .plain :focus-visible,.top :focus-visible{outline-color:var(--ink)}
+  h1,h2,h3,.name{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em}
+  h2{font-size:clamp(1.9rem,3.4vw,3rem)}h2 a{text-decoration:none}h2 a:hover{text-decoration:underline;text-decoration-thickness:.07em}
+  .rack{max-width:96rem;margin:auto;padding:clamp(.4rem,1.2vw,1rem)}
+  .unit{position:relative;border-radius:5px;margin-bottom:.4rem;padding:clamp(1.6rem,3.6vw,3.4rem) clamp(1.1rem,4vw,4rem);box-shadow:inset 0 1px 0 var(--lip),0 2px 3px #0005;background:var(--metal)}
+  .unit::before,.unit::after{content:"";position:absolute;width:.8rem;height:.8rem;border-radius:50%;top:.75rem;background:linear-gradient(35deg,#0000 44%,#0009 44% 56%,#0000 56%),linear-gradient(#e6eaec,#8d989e);box-shadow:0 1px 1px #0006}.unit::before{left:.75rem}.unit::after{right:.75rem}
+  .blue{--p:#1f5a94}.green{--p:#1f6350}.red{--p:#96352b}.dark{--p:#1d2428}
+  :is(.blue,.green,.red,.dark){background:var(--p);color:#fff;--ink:#fff;--soft:#dbe5ea;--lip:#ffffff3d}
+  .top{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:center;padding-block:.8rem}.top::before,.top::after{display:none}
+  .top .name{font-size:1.5rem;text-decoration:none}.top nav{display:flex;margin-inline:auto;background:var(--metal2);border-radius:6px;padding:.25rem;box-shadow:inset 0 1px 3px #0004}
+  .top nav a{padding:.55rem 1rem;border-radius:4px;text-decoration:none;font-weight:600}.top nav a:hover{background:var(--lip)}.top nav a[aria-current]{background:var(--ink);color:var(--metal)}
+  .end{display:flex;gap:.8rem;align-items:center}
+  .rocker{display:grid;grid-template-columns:1fr 1fr;height:2.75rem;width:5rem;padding:.25rem;border:0;border-radius:6px;background:var(--metal2);box-shadow:inset 0 1px 3px #0004;place-items:center}.rocker svg{padding:.45rem;width:100%;height:100%;border-radius:4px}.rocker[aria-pressed=false] svg:first-child,.rocker[aria-pressed=true] svg:last-child{background:var(--key);color:#182024}
+  .key{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.9rem;padding:.6rem 1.2rem;border-radius:5px;background:linear-gradient(#f7f9f9,#d8dee1);color:#182024;font-weight:600;text-decoration:none;box-shadow:0 3px 0 #7c888e,0 5px 8px #0005;transition:translate .1s,box-shadow .1s}
+  .key:hover{background:#fff}.key:active{translate:0 3px;box-shadow:0 0 0 #7c888e,0 1px 2px #0006}
+  .key.main{background:linear-gradient(#ffc04a,#f09c08);box-shadow:0 3px 0 #9a5f00,0 5px 8px #0005;font-size:1.15rem;min-height:3.4rem;padding-inline:1.6rem}.key.main:hover{background:#ffc04a}.key.main:active{box-shadow:0 0 0 #9a5f00}
+  .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.4rem,2.6vw,2.6rem) clamp(1.5rem,3.5vw,3.6rem);align-items:center}
+  .screen{position:relative;border-radius:10px;overflow:hidden;background:#0b0d0f;border:clamp(.5rem,1vw,.9rem) solid #14191c;box-shadow:0 1px 0 #ffffff45,inset 0 0 0 1px #000}.screen canvas{width:100%;border-radius:3px}.screen p{position:absolute;left:0;bottom:0;background:#14191c;color:#fff;font-weight:600;padding:.5rem 1rem;border-radius:0 6px 0 0}
+  .hero h1{font-size:clamp(2.5rem,4.6vw,4.6rem)}.say p{font-size:1.15rem;margin-top:1.1rem;max-width:34rem;color:var(--soft)}
+  .desk{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(12rem,1fr) auto;gap:1.2rem clamp(1.5rem,4vw,4rem);align-items:center;background:#0003;border-radius:8px;padding:1.2rem clamp(1rem,2vw,1.8rem);box-shadow:inset 0 1px 4px #0006}
+  fieldset{border:0;padding:0;margin:0;display:flex}legend{float:left;font-weight:600;margin:.65rem 1rem 0 0}
+  .modes label{position:relative}.modes input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.modes span{display:block;padding:.65rem 1.1rem;background:linear-gradient(#f7f9f9,#d3dadd);color:#182024;font-weight:600;border-right:1px solid #8b979d;box-shadow:0 3px 0 #7c888e}.modes label:first-of-type span{border-radius:5px 0 0 5px}.modes label:last-of-type span{border-radius:0 5px 5px 0;border:0}
+  .modes :checked+span{background:var(--key);box-shadow:inset 0 2px 4px #0006;translate:0 3px}.modes :focus-visible+span{outline:3px solid #fff;outline-offset:3px;z-index:1;position:relative}
+  .fader{display:grid;gap:.2rem;font-weight:600}.fader>span{display:flex;justify-content:space-between;gap:1rem}
+  .fader input{appearance:none;width:100%;height:2.75rem;background:none;margin:0;cursor:grab}.fader input::-webkit-slider-runnable-track{height:.6rem;border-radius:9px;background:#0b0f12;box-shadow:inset 0 1px 2px #000,0 1px 0 #ffffff40}.fader input::-moz-range-track{height:.6rem;border-radius:9px;background:#0b0f12}
+  .fader input::-webkit-slider-thumb{appearance:none;width:3.2rem;height:1.9rem;margin-top:-.65rem;border-radius:4px;background:linear-gradient(90deg,#0000 47%,#182024 47% 53%,#0000 53%),linear-gradient(#fff,#c3ccd0);box-shadow:0 3px 5px #0009}.fader input::-moz-range-thumb{border:0;width:3.2rem;height:1.9rem;border-radius:4px;background:linear-gradient(90deg,#0000 47%,#182024 47% 53%,#0000 53%),linear-gradient(#fff,#c3ccd0)}
+  .fader i{display:flex;justify-content:space-between;font-style:normal;font-size:.875rem;padding-inline:1rem;margin-top:-.4rem}.fader b{width:1.4rem;text-align:center;font-weight:600}
+  .two{display:grid;grid-template-columns:1fr 1.25fr;gap:2rem clamp(2rem,6vw,6rem);align-items:center}.two h2{font-size:clamp(2.2rem,4vw,3.6rem)}.two p{margin-top:.8rem;font-size:1.15rem;max-width:32rem}.two .spec{font-size:1rem;color:var(--soft)}.two .key{margin-top:1.4rem}.wide{grid-template-columns:1fr 2fr}
+  .panel{background:#0000003d;border-radius:8px;padding:clamp(1rem,2vw,1.6rem);box-shadow:inset 0 1px 4px #0007;display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem}.panel small{font-size:.9rem;color:var(--soft);margin-left:auto}
+  .mics{width:100%;display:grid;gap:.8rem}.mics div{display:flex;align-items:center;gap:3px;height:5.2rem}.mics i{flex:1;height:var(--h);border-radius:2px;background:#fff;transition:height .45s cubic-bezier(.16,1,.3,1),background .3s}.mics .bleed{background:var(--key)}[data-gate][data-on] .bleed{height:3%;background:#ffffff80}
+  .toggle{display:flex;align-items:center;gap:.9rem;font-weight:600;font-size:1.1rem;min-height:2.75rem;cursor:pointer;position:relative}.toggle input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.sw{width:4rem;height:2.2rem;border-radius:5px;background:#0b0f12;padding:.25rem;box-shadow:0 1px 0 #ffffff40}.sw::before{content:"";display:block;width:50%;height:100%;border-radius:3px;background:linear-gradient(#fff,#c3ccd0);transition:translate .2s cubic-bezier(.16,1,.3,1),background .2s}.toggle :checked+.sw::before{translate:100%;background:var(--key)}.toggle :focus-visible+.sw{outline:3px solid #fff;outline-offset:3px}
+  .meters{width:100%;margin:0;display:grid;gap:1rem}.meters dt{font-weight:600;margin-bottom:.35rem}.meters dd{margin:0;height:1.7rem;border-radius:3px;background:#0b0f12;overflow:hidden}.meters dd::after{content:"";display:block;height:100%;transform-origin:0;background:#fff;scale:calc(.06 + var(--q,.6)*var(--q,.6)*.94) 1}.meters .qual::after{background:var(--key);scale:calc(1 - (1 - var(--q,.6))*(1 - var(--q,.6))*.7) 1}.panel .fader{width:100%}
+  .plain h2,.dark h2{margin-bottom:1.6rem}
+  .slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(14.5rem,1fr));gap:.4rem}.slots a{display:flex;flex-direction:column;gap:.5rem;height:100%;padding:1.3rem;background:var(--metal2);border-radius:5px;text-decoration:none;box-shadow:inset 0 1px 0 var(--lip);transition:background .15s}.slots a:hover{background:var(--lip)}.slots h3{font-size:1.45rem}.slots a:hover h3{text-decoration:underline}.lamp{margin-top:auto;padding-top:.6rem;font-weight:600;font-size:.95rem;display:flex;align-items:center;gap:.55rem}.lamp::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:#2f9e5b;box-shadow:inset 0 1px 1px #fff8}.lamp.amber::before{background:#d97f00;border-radius:2px}
+  .head{display:flex;justify-content:space-between;align-items:start;gap:1rem}
+  .vids{display:grid;grid-template-columns:2fr 1fr 1fr;gap:1.6rem 1.3rem}.vids .lead{grid-row:span 2}.vids .video,.two>.video,.prose .video{border-radius:6px}.vids h3{font-size:1.2rem;line-height:1.2;margin-top:.7rem}.vids .lead h3{font-size:clamp(1.6rem,2.5vw,2.3rem)}.vids p{color:var(--soft);margin-top:.2rem}
+  .log a{display:grid;grid-template-columns:1.6fr 1fr auto;gap:.3rem 2rem;align-items:center;padding:1.1rem 1.2rem;text-decoration:none;background:var(--metal2);margin-bottom:.3rem;border-radius:5px}.log a:hover{background:var(--lip)}.log strong{font:700 1.4rem/1.15 "Barlow Semi Condensed"}.log :is(span,time){color:var(--soft)}
+  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem}.steps li{counter-increment:s;background:var(--metal2);border-radius:5px;padding:1.3rem}.steps li::before{content:counter(s);display:grid;place-items:center;width:2.8rem;height:2.8rem;border-radius:50%;background:#182024;color:#fff;font:700 1.3rem "Barlow Semi Condensed";margin-bottom:1.6rem;box-shadow:inset 0 -2px 0 #0008,0 2px 3px #0005}.steps h3{font-size:1.35rem;margin-bottom:.4rem}
+  .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.4rem 3rem;font-size:1.1rem}
+  .g-head{padding-block:clamp(2.6rem,6vw,5.5rem)}.g-head h1{font-size:clamp(2.5rem,6vw,5.2rem);max-width:18ch}.g-head p{margin-top:1.2rem;font-size:1.1rem}
+  .g-body{display:grid;grid-template-columns:15rem minmax(0,44rem);gap:2.5rem clamp(2rem,7vw,7rem)}aside{position:sticky;top:1.5rem;align-self:start}aside h2{font-size:1.25rem!important;margin-bottom:.6rem!important}aside a{display:block;padding:.4rem 0;color:var(--soft);text-decoration:none;line-height:1.3}aside a:hover{color:var(--ink);text-decoration:underline}
+  .prose{font-size:1.175rem;line-height:1.7}.prose>*+*{margin-top:1.2em}.prose h2{font-size:clamp(1.8rem,3vw,2.4rem);margin:2em 0 -.35em}.prose h3{font-size:1.5rem;margin-top:1.7em}.prose ul{list-style:disc;padding-left:1.3em}.prose ol{list-style:decimal;padding-left:1.4em}.prose table{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:1.05rem}.prose :is(td,th){text-align:left;padding:.6rem 1rem;background:var(--metal2)}
+  footer{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:baseline}footer .name{font-size:1.4rem}footer ul{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;margin-left:auto}footer ul a{display:inline-block;padding:.5rem 0}
+  @media(max-width:900px){
+    .top nav{order:3;width:100%;margin:0;justify-content:space-between}.top nav a{padding:.6rem .55rem}.top .name{font-size:1.25rem}.end{margin-left:auto}.top .key{padding-inline:.8rem}
+    .hero,.two,.g-body,.desk{grid-template-columns:minmax(0,1fr)}.screen{margin-inline:-.4rem}.modes{flex-wrap:wrap}.modes legend{width:100%;margin:0 0 .5rem}.modes label{flex:1;text-align:center}.modes span{padding-inline:.4rem}
+    .vids{grid-template-columns:1fr 1fr}.vids .lead{grid-column:1/-1}.log a{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.steps li{display:grid;grid-template-columns:3.8rem 1fr}.steps li::before{grid-row:span 2;margin:0}aside{position:static}.mics div{gap:2px}footer ul{margin-left:0}.panel small{margin-left:0}
+  }
+  @media(max-width:430px){.top nav a{padding:.6rem .35rem}.top .key{font-size:0;gap:0}.top .name{font-size:1.1rem}}
+}
+</style>

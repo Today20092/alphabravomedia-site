@@ -1,0 +1,15 @@
+---
+// Flat geometric cover art, one idea per tool. Two tones: currentColor and --ink.
+const { id, fit = "slice" } = Astro.props;
+const wave = (n: number, seed: number) => Array.from({ length: n }, (_, i) => 10 + Math.abs(Math.sin(i * 1.7 + seed) * Math.cos(i * 0.6 + seed)) * 62);
+---
+<svg class="cover" viewBox="0 0 200 200" preserveAspectRatio={id === "lut" ? "none" : `xMinYMid ${fit}`} aria-hidden="true">
+  {id === "lut" && [["#342cbe",0],["#8c3abe",29],["#e28c94",58],["#707070",87],["#a0e22e",116],["#227a44",145],["#e83c2c",174]].map(([c, x]) => <rect x={x} y="0" width="30" height="200" fill={c as string} />)}
+  {id === "clean" && <g fill="currentColor">{wave(14, 1).map((h, i) => <rect x={8 + i * 13.4} y={56 - h / 2} width="8" height={i > 6 ? 5 : h} transform={i > 6 ? `translate(0 ${h / 2 - 2.5})` : undefined} />)}{wave(14, 4).map((h, i) => <rect x={8 + i * 13.4} y={144 - h / 2} width="8" height={i < 7 ? 5 : h} transform={i < 7 ? `translate(0 ${h / 2 - 2.5})` : undefined} />)}</g>}
+  {id === "archive" && <g fill="currentColor"><rect x="14" y="14" width="172" height="172" /><rect x="14" y="72" width="114" height="114" fill="var(--ink)" /><rect x="14" y="116" width="70" height="70" /><rect x="14" y="148" width="38" height="38" fill="var(--ink)" /></g>}
+  {id === "bitrate" && <g fill="currentColor">{[30, 54, 84, 122, 170].map((h, i) => <rect x={16 + i * 34} y={186 - h} width="28" height={h} />)}</g>}
+  {id === "rate" && <g fill="none" stroke="currentColor" stroke-width="12"><path d="M0 150C40 150 46 46 82 46s30 92 62 92 24-62 56-62" /><path d="M0 100h200" stroke-dasharray="14 12" stroke-width="5" /></g>}
+  {id === "waft" && <g fill="currentColor"><path d="M18 104 182 24l-46 152-38-52z" /><path d="m98 124 84-100-110 88z" fill="var(--ink)" /></g>}
+  {id === "time" && <g><circle cx="100" cy="100" r="80" fill="currentColor" /><path d="M100 100V20a80 80 0 0 1 69 120z" fill="var(--ink)" /></g>}
+  {id === "cut" && <g fill="currentColor"><path d="M16 30h168v104H92l-38 36v-36H16z" /><circle cx="62" cy="82" r="11" fill="var(--ink)" /><rect x="84" y="76" width="74" height="12" fill="var(--ink)" /></g>}
+</svg>

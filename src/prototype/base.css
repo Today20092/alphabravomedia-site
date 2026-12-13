@@ -1,0 +1,23 @@
+/* PROTOTYPE base: reset and the preview switcher only. Each design owns its look. */
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:light dark;-webkit-text-size-adjust:100%;scroll-padding-top:1.5rem}
+html[data-theme=light]{color-scheme:light} html[data-theme=dark]{color-scheme:dark}
+body,h1,h2,h3,p,ul,ol,figure{margin:0} ul,ol{padding:0;list-style:none}
+img,svg,canvas{display:block;max-width:100%} img{height:auto}
+button,input{font:inherit;color:inherit} button{cursor:pointer}
+a{color:inherit;text-underline-offset:.18em} h1,h2,h3{text-wrap:balance} p{text-wrap:pretty}
+body{padding-bottom:4.5rem;font-variant-numeric:tabular-nums}
+.skip{position:absolute;left:1rem;top:-5rem;z-index:20;background:Canvas;color:CanvasText;padding:.75rem 1rem}.skip:focus{top:1rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.video{position:relative;display:block;width:100%;padding:0;border:0;background:#000;aspect-ratio:16/9;overflow:hidden}
+.video img{width:100%;height:100%;object-fit:cover;transition:scale .5s cubic-bezier(.16,1,.3,1)}.video:hover img{scale:1.03}
+.play{position:absolute;inset:0;margin:auto;width:4rem}.play circle{fill:#fff}.play path{fill:#111}
+.video-frame{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.switcher{position:fixed;inset:auto 0 0;z-index:30;display:flex;justify-content:center;gap:1rem;padding:.4rem;background:#111;color:#fff;font:500 .875rem/1 system-ui,sans-serif}
+.switcher div{display:flex;gap:.25rem}.switcher a{display:flex;align-items:center;gap:.4rem;min-height:2.75rem;padding:0 .8rem;border-radius:6px;text-decoration:none;color:#fff}
+@media(max-width:430px){.switcher a{padding:0 .55rem!important}}
+.switcher a[aria-current]{background:#fff;color:#111}.switcher a:hover:not([aria-current]){background:#333}.switcher a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:760px){.switcher{justify-content:space-between;gap:.25rem}.switcher span{display:none}.switcher a{padding:0 .75rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
+astro-dev-toolbar{display:none}
+:is(.yt,.key,.end button) svg{width:1.4rem;height:1.4rem;flex:none}.rack .rocker svg{width:100%;height:100%}
