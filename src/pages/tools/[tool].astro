@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import ExposureDemo from "../../components/rack/ExposureDemo.astro";
 import Video from "../../components/rack/Video.astro";
 import picks from "../../data/video-picks.json";
 import videos from "../../data/videos.json";
@@ -12,12 +13,22 @@ export async function getStaticPaths() {
 const { tool } = Astro.props;
 const { name, job, summary, level, plate, runs, action, source, license, steps } = tool.data;
 const { Content } = await render(tool);
+const hasDemo = tool.id === "false-color-lut-builder";
 const video = videos.find(({ id }) => id === (picks.tools as Record<string, string>)[tool.id]);
 ---
 
 <SiteLayout title={`${name}: ${job.toLowerCase()} | Alpha Bravo Media`} description={`${summary} ${runs}. ${license ? "Free and open source" : "Free"}, made by Ayoub.`}>
   <article data-pagefind-body>
-    <section class:list={["unit hero", plate ?? "dark-plate", { split: video }]}>
+    {hasDemo && (
+      <ExposureDemo>
+        <h1>{name}</h1>
+        <p>{summary} Set the bands for your camera, then download a .cube file. The picture here is only a demo of the idea.</p>
+        <p>Free and open source, {license} license. No account, nothing to install.</p>
+        <p class="keys" slot="action"><a class="key main" href={action.href}>{action.label}</a><a class="key" href={source}>Source code</a></p>
+      </ExposureDemo>
+    )}
+
+    {!hasDemo && <section class:list={["unit hero", plate ?? "dark-plate", { split: video }]}>
       <div>
         <h1>{name}</h1>
         <p class="summary">{summary}</p>
@@ -29,13 +40,17 @@ const video = videos.find(({ id }) => id === (picks.tools as Record<string, stri
         <p class="license">{license ? `Free and open source, ${license} license.` : "Free to use."}</p>
       </div>
       {video && <figure><Video {...video} eager /><figcaption>{video.title}</figcaption></figure>}
-    </section>
+    </section>}
 
     {steps.length > 0 && (
       <section class="unit">
         <h2>First steps</h2>
         <ol class="steps">{steps.map(({ title, text }) => <li><h3>{title}</h3><p>{text}</p></li>)}</ol>
       </section>
+    )}
+
+    {hasDemo && video && (
+      <section class="unit dark-plate hero split"><div><h2>See it work</h2><p class="summary">{video.title}</p></div><Video {...video} /></section>
     )}
 
     <section class="unit"><div class="prose"><Content /></div></section>
@@ -49,7 +64,7 @@ const video = videos.find(({ id }) => id === (picks.tools as Record<string, stri
   .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
   .hero h1 { font-size: clamp(2.5rem, 4.6vw, 4.6rem); }
   .summary { font-size: var(--text-large); margin-top: 1.1rem; max-width: 34rem; color: var(--soft); }
-  .keys { margin-block: 1.6rem; }
+  .hero .keys { margin-block: 1.6rem; }
   .license { margin-top: 0.3rem; color: var(--soft); }
   figcaption { margin-top: 0.6rem; color: var(--soft); }
   .steps { counter-reset: step; display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--gap-rack); margin-top: 1.6rem; }
