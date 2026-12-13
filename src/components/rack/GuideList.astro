@@ -1,9 +1,10 @@
 ---
-// Guides, newest first. Pass a number to show only the newest few.
+// Guides, newest first. `limit` shows only the newest few; `except` leaves out the guide being read.
 import { getCollection } from "astro:content";
-interface Props { limit?: number }
-const guides = (await getCollection("blog")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, Astro.props.limit);
-const Title = Astro.props.limit ? "h3" : "h2"; // the Guides page has no heading between its title and the list
+interface Props { limit?: number; except?: string }
+const { limit, except } = Astro.props;
+const guides = (await getCollection("blog", ({ id }) => id !== except)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, limit);
+const Title = limit ? "h3" : "h2"; // the Guides page has no heading between its title and the list
 ---
 
 <ul>

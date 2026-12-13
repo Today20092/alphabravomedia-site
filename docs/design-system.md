@@ -36,6 +36,7 @@ Shared parts are classes in [`src/styles/rack/rack.css`](../src/styles/rack/rack
 | `modes` | A choice between a few options, as joined keys. Add `loose` if they need more than one row on a phone |
 | `fader` | A labelled slider with its value in words |
 | `lamp` | Status light with its status in words. Add `waiting` for an early tool |
+| `video-rows` | A list of videos. On phones each is a row: small picture, then title. Add `lead` to an item that stays large |
 | `prose` | Long reading text: guides and legal pages |
 | `visually-hidden` | Text only for screen readers |
 
@@ -43,7 +44,7 @@ Shared parts are classes in [`src/styles/rack/rack.css`](../src/styles/rack/rack
 
 `<GearCard item />` is a piece of gear that links to its page.
 
-`<GuideList limit />` lists the guides, newest first. `GuideContents`, `SectionLinks` and `ImageViewer` add the reading tools to a guide; `<Gallery images />` is for pictures inside one.
+`<GuideList limit except />` lists the guides, newest first. `GuideContents`, `SectionLinks` and `ImageViewer` add the reading tools to a guide; `<Gallery images />` is for pictures inside one.
 
 `<Video id title />` from `src/components/rack/Video.astro` shows a YouTube video that loads only when pressed.
 

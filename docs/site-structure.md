@@ -8,6 +8,7 @@ A page picks a layout and lists its sections. Read this before adding or moving 
 | `src/layouts/` | `SiteLayout` is the page frame: metadata, theme, header, footer, search |
 | `src/components/rack/` | Control Rack pieces. `SiteHeader`, `SiteFooter` and `SiteSearch` belong to the layout; the rest are used by pages |
 | `src/components/` | `Seo`: search and sharing metadata |
+| `src/icons/` | Our own SVG icons, used as `<Icon name="logo" />` |
 | `src/styles/rack/` | Tokens and shared parts. See [the design system](design-system.md) |
 | `src/content/` | Guides, gear and legal text |
 | `src/data/` | Lists that pages read, such as videos and tools |

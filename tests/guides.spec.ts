@@ -38,7 +38,7 @@ test("pictures open large, zoom, and give the focus back", async ({ page }) => {
   await opener.focus();
   await page.keyboard.press("Enter");
   const viewer = page.getByRole("dialog", { name: "Enlarged image" });
-  const picture = viewer.getByAltText("Sample False Color output");
+  const picture = viewer.getByAltText("A man at a desk with false color bands over the picture");
   await expect(picture).toBeVisible();
   const width = (await picture.boundingBox())!.width;
   await viewer.getByRole("button", { name: "Zoom in" }).press("Enter");
@@ -62,4 +62,11 @@ test("text lines on a wide screen are 60 to 75 characters", async ({ page }) => 
   });
   expect(average).toBeGreaterThanOrEqual(60);
   expect(average).toBeLessThanOrEqual(75);
+});
+
+test("a guide ends with other guides to read, not itself", async ({ page }) => {
+  await page.goto(guide);
+  const next = page.locator("section", { has: page.getByRole("heading", { name: "Read next" }) }).getByRole("link");
+  await expect(next).toHaveCount(3);
+  expect(await next.evaluateAll((links) => links.map((link) => link.getAttribute("href")))).not.toContain(guide);
 });

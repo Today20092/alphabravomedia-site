@@ -93,6 +93,17 @@ body { background: var(--room); color: var(--ink); font: 400 var(--text-body)/1.
 .lamp::before { content: ""; flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--lamp-ready); }
 .lamp.waiting::before { background: var(--lamp-waiting); border-radius: 2px; }
 
+/* Videos in a list. The play mark sits in the corner, clear of the words on the picture. */
+.video-rows > li:not(.lead) .video svg { inset: auto 0.5rem 0.5rem auto; width: 2.6rem; }
+@media (max-width: 600px) {
+  .video-rows { row-gap: 1.2rem; }
+  /* A playing video takes the full width again. */
+  .video-rows > li:not(.lead, :has(.video-player)) { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 1rem; }
+  .video-rows > li:not(.lead, :has(.video-player)) .video { grid-row: span 2; align-self: start; }
+  .video-rows > li:not(.lead, :has(.video-player)) h3 { font-size: 1.1rem; margin-top: 0; }
+  .video-rows > li:not(.lead) .video svg { inset: auto 0.3rem 0.3rem auto; width: 2rem; }
+}
+
 /* Long reading text: guides and legal pages */
 .prose { max-width: var(--width-prose); font-size: 1.175rem; line-height: 1.7; }
 .prose > * + * { margin-top: 1.2em; }

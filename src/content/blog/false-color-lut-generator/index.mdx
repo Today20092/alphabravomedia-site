@@ -1,13 +1,11 @@
 ---
-title: False Color LUT Builder
+title: "How to Make a False Color LUT for Your Camera"
 pubDate: 2026-03-02
-description:
-  A free, open-source Python tool that generates scientifically accurate false color LUTs
-  for any log profile — with a unique hybrid mode that lets you monitor exposure and
-  white balance at the same time.
+description: "Use the free LUT Builder in your browser to mark exposure on your camera or monitor, and still see skin tones and white balance."
 tags:
   - color grading
-youtubeId: "fwnOEfC48HU"
+  - exposure
+youtubeId: "oFnxlYZ92qg"
 tool: false-color-lut-builder
 ---
 
@@ -16,113 +14,87 @@ import imgSample01 from "./LUT Example.jpg";
 import imgSample02 from "./VLOG example.jpg";
 import imgSample03 from "./rec709.jpg";
 
-## Why I Built a Custom False Color LUT Builder (and Why You Need One)
-
 If you shoot on Sony, Panasonic, Canon, or any camera with a log profile, you've probably hit this wall: **How do I accurately monitor exposure without losing the ability to see the actual scene?**
 
-Standard false color LUTs paint your entire image in a neon rainbow — great for a quick exposure check, terrible for everything else. You can't judge white balance, skin tones, or focus when your subject's face is covered in green and yellow gradients. But relying on a Rec.709 LUT alone is a guessing game for highlights and noise floors.
+Standard false color LUTs paint your entire image in a neon rainbow. That's great for a quick exposure check and terrible for everything else. You can't judge white balance, skin tones, or focus when your subject's face is covered in green and yellow. But relying on a Rec.709 LUT alone is a guessing game for highlights and noise floors.
 
-I wanted a better way. So, I built [lut-builder](https://github.com/Today20092/lut_builder).
+I wanted a better way, so I built [LUT Builder](https://today20092.github.io/lut_builder/). It's free, it runs in your browser, and there's nothing to install and no account.
 
-## The Problem: The "All-or-Nothing" Monitoring Trap
+_Updated December 2026. LUT Builder started as a Python command-line tool. If you came from my older video, you don't need Python anymore._
 
-Most cameras don't have customizable false color built in. To get it, you either buy an external monitor or load a static `.cube` file. But static LUTs have three fundamental flaws:
+## The problem with static false color LUTs
+
+Most cameras don't have customizable false color built in. To get it, you either buy an external monitor or load a static `.cube` file. But static LUTs have three problems:
 
 1. **They are rigid:** You can't move the exposure bands.
 2. **They are distracting:** They paint over the entire image.
 3. **They kill white balance monitoring:** When your subject's face is covered by an exposure band, you have no idea if your color temperature is off.
 
-This last point is what really broke my workflow. I do a lot of **run-and-gun recording** — there's no time to pull up a waveform. I needed to glance at my monitor and immediately know if I'm exposed correctly *and* if my white balance is drifting. Traditional false color forces you to choose one or the other.
-
-## The Solution: Two Modes, One Tool
+This last point is what really broke my workflow. I do a lot of **run-and-gun recording**, and there's no time to pull up a waveform. I needed to glance at my monitor and immediately know if I'm exposed correctly *and* if my white balance is drifting.
 
 <Gallery
   images={[
-    { src: imgSample01, alt: "Sample False Color output", caption: "False Color output" },
-    { src: imgSample02, alt: "Sample vlog image", caption: "VLOG base image" },
-    { src: imgSample03, alt: "Sample rec709 image", caption: "Rec.709 conversion" },
+    { src: imgSample01, alt: "A man at a desk with false color bands over the picture", caption: "False color output" },
+    { src: imgSample02, alt: "The same frame in flat V-Log", caption: "V-Log base image" },
+    { src: imgSample03, alt: "The same frame with normal Rec.709 color", caption: "Rec.709 conversion" },
   ]}
 />
 
-lut-builder is a free, open-source Python CLI tool that generates professional `.cube` files. It supports two distinct monitoring modes:
+## Pick how you want to measure
 
-### Fill Mode
-Covers the full image with exposure-banded false color — similar to what you'd get from a traditional false color LUT or an external monitor. Every stop gets its own color across the entire frame. Great when you just need a fast, full-frame exposure read.
+LUT Builder gives you three ways to mark exposure:
 
-### Band (Stops) Mode — The Hybrid Advantage
-This is the mode that changes everything. Instead of painting over your whole image, it overlays **thin bands of false color only at the exact stops you define**, on top of a full Rec.709 base image.
+- **Stops** puts separate bands at stops above or below 18% gray. Pick it when you want to see the picture and check a few exposure levels.
+- **IRE** puts separate bands at your camera's log signal levels. Pick it if you already think in IRE.
+- **Fill** gives every exposure zone a color. Pick it for a fast read of the whole frame.
 
-The result: you can see your actual colors, skin tones, and white balance — with just a subtle color marker showing exactly where your exposure sits. You can leave this on your camera monitor all day and still direct, focus, and check color at the same time.
+**Stops is the mode that changes everything.** It only colors the levels you pick. Between the bands you still see the normal picture, so you can check skin tones and white balance at the same time. IRE works the same way with a different scale. Fill is closer to traditional false color.
 
-### What makes it accurate?
+If you only want exposure and no color distraction, turn on **Monochrome base** and the rest of the picture goes gray.
 
-- **Proper color science:** Under the hood, the tool uses the **colour-science library** — a dedicated, well-tested library for color space conversions. It decodes your log profile to linear light, derives **CIE Y luminance** using your camera's specific gamut matrix (S-Gamut3.Cine, V-Gamut, etc.), calculates the stop values from that, then converts back to Rec.709 or Rec.2020. The stops you see are what the sensor actually captured — not a BT.709 approximation.
-- **Tailwind color palette:** Pick band colors by name (`emerald-500`, `yellow-400`) or enter any hex code. The suggested defaults look clean on a monitor.
-- **Band width control:** From razor-thin (±0.25 stops) to wide fill (±2 stops). Thin bands let you see the image; wide bands work like traditional false color.
-- **Crushed blacks & clipped whites markers:** Optional indicators at the floor and ceiling of your log profile.
-- **Monochrome base option:** Strip the base image to grayscale if you only need exposure data with no color distraction.
-- **IRE mode:** For advanced users who prefer to set bands by IRE value instead of stops.
-- **Terminal preview:** Before you export, the CLI shows you a visual preview of what the LUT looks like so you can tweak before loading it to your camera.
-- **Save your config:** After building, you can save your settings as a reusable config file — reload and modify anytime without starting over.
+## Make your LUT
 
-## Getting Started
+1. **Open [LUT Builder](https://today20092.github.io/lut_builder/)** on your computer or phone.
+2. **Choose your camera / log profile.** You can pick Sony S-Log3, Panasonic V-Log, Canon Log 3, ARRI LogC3, RED Log3G10, or Blackmagic Film Gen 5. The gamut has to match too. For example, the Sony profile is for S-Log3 with S-Gamut3.Cine, not S-Log2 or S-Gamut3.
+3. **Choose your display color space.** Use Rec.709 for a normal SDR monitor.
+4. **Choose an exposure preset.** **Three-band Exposure** is an easy one to start with: blue at −2 stops, green at 0, and orange at +2.
+5. **Press Start editing and adjust the bands.** Drag a band to move it, or type its position and total width. A total width of 0.6 means 0.3 stops on each side.
+6. **Change the colors if you want.** Click a band's color, or try a palette and press **Use palette** to keep it.
+7. **Press Export LUT, then Download LUT.** Check that your camera or monitor accepts the cube size. The default is 33.
+8. **Press Export setup file too.** That's the file you open later to change your bands. You can't edit the `.cube` in LUT Builder.
 
-### Installation
+## Load it on a Panasonic S5IIX
 
-You need [uv](https://github.com/astral-sh/uv) — a fast Python package and version manager. Install it once, and you never have to touch Python manually.
+1. In **Export LUT**, choose **Lumix S5IIX**, then **Use V-Log, 33³ and full range**. It also gives the file a name short enough for the camera.
+2. Copy the `.cube` file to the main folder of your SD card, not inside another folder.
+3. In the camera's **LUT Library**, pick a slot, choose **Load**, then your card and the file. A slot that's already in use gets overwritten.
+4. Record in V-Log. Under **V-Log View Assist**, choose the LUT in **LUT Select** and turn on **LUT View Assist (Monitor)**.
 
-**Windows:**
-1. Install `uv`
-2. Download or clone the repo from GitHub
-3. Double-click `build.bat`
+**Don't load it as a Real Time LUT.** That bakes the false colors into your recording. View Assist is only for monitoring. It can also show up on your HDMI output, so check that if you use an external recorder.
 
-**Mac:**
-1. Install `uv`
-2. Download or clone the repo from GitHub
-3. Run `build.command`
+On another camera or monitor, check its manual for the cube size and file name it accepts. The [LUT Builder manual](https://today20092.github.io/lut_builder/docs/save-and-apply/) has more on loading and file formats.
 
-**Advanced (any platform):**
-```bash
-uv run lut-builder
-```
+## Try it in DaVinci Resolve first
 
-### Building Your LUT
+1. On the **Color** page, open the **LUTs** panel.
+2. Right-click a LUT folder and open its file location.
+3. Copy your `.cube` file into that folder.
+4. Go back to Resolve, right-click in the LUTs panel and choose **Refresh**.
+5. Apply the LUT to a log clip, before any other conversion or grade.
 
-The CLI walks you through every step interactively:
+Take it off before you export. It's for checking exposure, not for the finished picture.
 
-1. **Choose your log profile** — S-Log3, V-Log, Canon Log C3, RED, ARRI, and more
-2. **Set your display target** — Rec.709 (most cameras) or Rec.2020
-3. **Choose LUT size** — 33 works for most cameras including Sony and Panasonic; use 65 if your camera supports it
-4. **Pick your mode** — Fill or Band/Stops
-5. **Define your exposure bands** — e.g., `-2, -1, 0, 1, 2` as comma-separated values
-6. **Choose colors** — accept suggested Tailwind defaults or pick your own
-7. **Set band width** — razor, standard, or wide
-8. **Add optional markers** — crushed blacks, clipped whites
-9. **Export your `.cube` file**
+## Before you trust the colors
 
-### Decoding Your LUT Later
+- **Test it with a gray card.** Check that your reference band shows up where you expect on the actual camera or monitor you'll use.
+- **Zero isn't a rule.** The green band at 0 marks 18% gray. It doesn't mean every face should be green.
+- **Purple and red are warnings, not proof.** They tell you the recorded signal is near its low or high limit. They don't prove your sensor is clipping.
+- **Back up your setups.** Saved setups stay in the browser you made them in. They don't sync, and clearing your browser data can remove them.
 
-If you ever forget which color means which stop, just open the `.cube` file in any text editor (VS Code works great). The tool writes the full band legend as comments at the top of the file — stop values, color names, and band widths are all documented right there.
+If you forget which color means what, open the `.cube` file in any text editor. Your settings are written at the top.
 
-## Loading into DaVinci Resolve
+## Free and open source
 
-1. In DaVinci Resolve, go to **Color** → **LUTs** panel
-2. Right-click → **Open File Location**
-3. Drop your `.cube` file into the folder (no spaces in the filename if you plan to use it on a camera)
-4. Right-click the LUTs panel → **Refresh**
-5. Find your LUT under **Imported LUTs** and apply it to a node
+I built this with AI coding tools, and I made it open source because proper exposure monitoring shouldn't require an expensive external monitor. The math runs on your own device, and you can read [how it works on GitHub](https://github.com/Today20092/lut_builder).
 
-From there you can preview exactly how your camera monitor will look before you ever put the LUT on the camera.
-
-## Built with AI, For the Community
-
-This project was built using Claude Code to bridge the gap between complex color math and a tool anyone can actually use. The colour-science library handles the hard part — proper gamut matrix decoding, linear light transforms, and display conversion — so the output is correct, not just close enough.
-
-I made it open-source because proper exposure monitoring shouldn't require an expensive external monitor. If you want to contribute or add a profile, pull requests are welcome.
-
-**Download or contribute on GitHub:**
-[https://github.com/Today20092/lut_builder](https://github.com/Today20092/lut_builder)
-
----
-
-_Ayoub is a creator focused on merging AI with cinematography tools to streamline the filmmaking process._
+If something is confusing, or your camera's profile is missing, [open an issue](https://github.com/Today20092/lut_builder/issues). That feedback is how the tool gets better.
