@@ -18,9 +18,7 @@ Fetch before choosing a base. Use `git pull --ff-only` to advance a local `maste
 | Event | Effect |
 | --- | --- |
 | Pull request | [Check](../.github/workflows/check.yml) builds the site and tests it |
-| Push or merge to `master` | [Deploy workflow](../.github/workflows/deploy.yml) builds and deploys |
-| Daily schedule, manual dispatch | Rebuilds and deploys `master` |
-| Twice-weekly schedule | [YouTube portfolio check](../.github/workflows/check-youtube-portfolio-posts.yml) |
+| Push or merge to `master` | Cloudflare Workers Builds builds and deploys alphabravomedia.co |
 
 ## Repository controls
 

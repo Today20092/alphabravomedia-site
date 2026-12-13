@@ -27,7 +27,7 @@ export default defineConfig({
     react(),
     mdx(),
     pagefind(),
-    sitemap({ filter: (page) => !['/404', '/404/', '/gallery/amira-muhammad/'].includes(new URL(page).pathname) }),
+    sitemap({ filter: (page) => !['/404', '/404/'].includes(new URL(page).pathname) }),
     compress(),
     icon({
       include: {

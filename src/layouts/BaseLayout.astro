@@ -3,12 +3,8 @@ import SearchModal from "../components/SearchModal.astro";
 import ChannelHeader from "../components/ChannelHeader.astro";
 import ChannelFooter from "../components/ChannelFooter.astro";
 import "../styles/channel.css";
-import LinkButton from "../components/ui/LinkButton.astro";
-import { buttonVariants } from "../components/ui/button";
 import { SEO } from "astro-seo";
-import { Icon } from "astro-icon/components";
 import { ClientRouter } from "astro:transitions";
-import { cn } from "../lib/utils";
 import { siteConfig } from "../site-config";
 
 interface Props {
@@ -23,10 +19,6 @@ interface Props {
   noIndex?: boolean;
 }
 
-const youtubeLink = siteConfig.socialLinks.find(
-  (s) => s.platform === "youtube",
-);
-
 const {
   title = `${siteConfig.siteName} | Video guides and equipment notes`,
   description = "Video guides, editing workflows, practical tools, and equipment notes from Alpha Bravo Media.",
@@ -39,9 +31,7 @@ const {
   noIndex = false,
 } = Astro.props;
 
-// Base URL for GitHub Pages (or '/' for custom domain)
-const rawBase = import.meta.env.BASE_URL;
-const base = rawBase.endsWith("/") ? rawBase : rawBase + "/";
+const base = import.meta.env.BASE_URL;
 const siteOrigin = Astro.site ?? new URL(siteConfig.siteUrl);
 
 function toAbsoluteUrl(value: string) {
@@ -52,17 +42,6 @@ function toAbsoluteUrl(value: string) {
   }
 }
 
-const navLinks = [
-  { href: base, label: "Home" },
-  { href: `${base}services`, label: "Services" },
-  { href: `${base}portfolio`, label: "Work" },
-  { href: `${base}blog`, label: "Blog" },
-  { href: `${base}gallery`, label: "Gallery" },
-  { href: `${base}gear`, label: "Gear" },
-  { href: `${base}contact`, label: "Contact" },
-];
-
-const currentPath = Astro.url.pathname;
 const canonicalUrl = toAbsoluteUrl(canonical ?? Astro.url.pathname);
 const ogImageUrl = toAbsoluteUrl(ogImage);
 const seoMeta = [
@@ -70,19 +49,6 @@ const seoMeta = [
   { name: "author", content: author },
   { name: "theme-color", content: "#110f0d" },
 ];
-const iconButtonClass = cn(buttonVariants({ variant: "outline", size: "icon-lg" }), "rounded-full");
-const searchButtonClass = cn(
-  buttonVariants({ variant: "outline", size: "lg" }),
-  "hidden rounded-full md:inline-flex",
-);
-const themeButtonClass = cn(
-  buttonVariants({ variant: "secondary", size: "lg" }),
-  "site-theme-toggle hidden rounded-full md:inline-flex",
-);
-const mobileThemeButtonClass = cn(
-  buttonVariants({ variant: "secondary", size: "lg" }),
-  "site-theme-toggle flex w-full justify-start rounded-full",
-);
 ---
 
 <!doctype html>
