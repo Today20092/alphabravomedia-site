@@ -1,8 +1,57 @@
 ---
-// Placeholder on the redesign branch, so the menu link works.
+import { Icon } from "astro-icon/components";
 import SiteLayout from "../layouts/SiteLayout.astro";
+import Video from "../components/rack/Video.astro";
+import { featured, matchFor, videoDate, videos } from "../lib/videos";
+import { siteConfig } from "../site-config";
+
+const match = await matchFor(featured.id);
+const rest = videos.filter(({ id }) => id !== featured.id);
+const youtube = siteConfig.socialLinks.find(({ platform }) => platform === "youtube")!.href;
 ---
 
-<SiteLayout title="Videos | Alpha Bravo Media" description="Videos from the Alpha Bravo Media channel about filming, editing, audio and the tools on this site.">
-  <section class="unit dark-plate page-head"><h1>Videos</h1><p>The videos page is being built.</p></section>
+<SiteLayout title="Videos on filming, editing and audio | Alpha Bravo Media" description="Watch the free tools in use, plus what I've learned about DaVinci Resolve, cameras, exposure and live sound while shooting for clients.">
+  <div data-pagefind-body>
+    <section class="unit dark-plate page-head">
+      <h1>Videos</h1>
+      <p>How the tools work, and what I've learned shooting and editing for clients.</p>
+      <article class="feature">
+        <Video id={featured.id} title={featured.title} eager />
+        <div>
+          <h2>{featured.title}</h2>
+          <p><time datetime={featured.published}>{videoDate(featured.published)}</time></p>
+          {match && <a class="key" href={match.href}>{match.label}</a>}
+        </div>
+      </article>
+    </section>
+
+    <section class="unit dark-plate">
+      <div class="head">
+        <h2>{rest.length ? "More videos" : "More on YouTube"}</h2>
+        <a class="key main" href={`${youtube}?sub_confirmation=1`}><Icon name="mdi:youtube" size={24} />Subscribe on YouTube</a>
+      </div>
+      {rest.length > 0 && (
+        <ul>
+          {rest.map(({ id, title, published }) => (
+            <li>
+              <Video {id} {title} />
+              <h3>{title}</h3>
+              <p><time datetime={published}>{videoDate(published)}</time></p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  </div>
 </SiteLayout>
+
+<style>
+  .feature { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 1.4rem clamp(1.4rem, 3.5vw, 3.5rem); align-items: center; margin-top: 2.2rem; }
+  .feature h2 { font-size: clamp(1.7rem, 2.9vw, 2.7rem); overflow-wrap: anywhere; }
+  .feature p, li p { color: var(--soft); margin-top: 0.5rem; }
+  .feature .key { margin-top: 1.4rem; }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+  ul { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 2.2rem 1.4rem; }
+  h3 { font-size: 1.2rem; line-height: 1.25; margin-top: 0.8rem; overflow-wrap: anywhere; }
+  @media (max-width: 900px) { .feature { grid-template-columns: minmax(0, 1fr); } }
+</style>
