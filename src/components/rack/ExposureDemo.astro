@@ -138,19 +138,10 @@ const modes = [["normal", "Normal"], ["log", "Log"], ["false", "False color"]];
   .say :global(p) { font-size: var(--text-large); margin-top: 1.1rem; max-width: 34rem; color: var(--soft); }
   .desk { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 1.2rem clamp(1.5rem, 4vw, 4rem); align-items: center; background: var(--recess); border-radius: var(--radius-large); padding: 1.2rem clamp(1rem, 2vw, 1.8rem); box-shadow: inset 0 1px 4px var(--shade); }
   fieldset { flex: 1 1 30rem; min-width: 0; border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: auto minmax(12rem, 1fr); gap: 1.2rem clamp(1.5rem, 4vw, 4rem); align-items: center; }
-  .modes { display: flex; }
-  .modes label { position: relative; text-align: center; }
-  .modes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-  .modes span { display: block; padding: 0.65rem 1.1rem; background: linear-gradient(var(--key-top), var(--key-bottom)); color: var(--key-ink); font-weight: 600; border-right: 1px solid var(--key-edge); box-shadow: 0 3px 0 var(--key-edge); }
-  .modes label:first-child span { border-radius: var(--radius) 0 0 var(--radius); }
-  .modes label:last-child span { border-radius: 0 var(--radius) var(--radius) 0; border: 0; }
-  .modes :checked + span { background: var(--amber); box-shadow: inset 0 2px 4px var(--shade); translate: 0 3px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
-  .modes :focus-visible + span { outline: 3px solid var(--plate-ink); outline-offset: 3px; position: relative; z-index: 1; }
   @media (max-width: 900px) {
     section, fieldset { grid-template-columns: minmax(0, 1fr); }
     fieldset { flex-basis: 100%; }
     .modes label { flex: 1; }
     .modes span { padding-inline: 0.4rem; }
   }
-  @media (forced-colors: active) { .modes :checked + span { outline: 2px solid Highlight; } }
 </style>

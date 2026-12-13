@@ -31,12 +31,15 @@ Shared parts are classes in [`src/styles/rack/rack.css`](../src/styles/rack/rack
 | `key` | A button or a link that acts like one. Add `main` for the single most important action on the page |
 | `keys` | A row of keys |
 | `panel` | A recessed area for a small demo, with its note in `<small>` |
+| `modes` | A choice between a few options, as joined keys. Add `loose` if they need more than one row on a phone |
 | `fader` | A labelled slider with its value in words |
 | `lamp` | Status light with its status in words. Add `waiting` for an early tool |
 | `prose` | Long reading text: guides and legal pages |
 | `visually-hidden` | Text only for screen readers |
 
 `<ExposureDemo>` is the false color demo: a whole faceplate, with a slot for the text and one for the action.
+
+`<GearCard item />` is a piece of gear that links to its page.
 
 `<GuideList limit />` lists the guides, newest first. `GuideContents`, `SectionLinks` and `ImageViewer` add the reading tools to a guide; `<Gallery images />` is for pictures inside one.
 

@@ -46,6 +46,21 @@ body { background: var(--room); color: var(--ink); font: 400 var(--text-body)/1.
 /* A row of push buttons */
 .keys { display: flex; flex-wrap: wrap; gap: 0.9rem; }
 
+/* Row of radio buttons that look like joined keys: <div class="modes"><label><input type="radio"><span>Name</span></label></div>
+   Add loose when there are too many for one row on a phone. */
+.modes { display: flex; }
+.modes label { position: relative; text-align: center; }
+.modes input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.modes span { display: block; padding: 0.65rem 1.1rem; background: linear-gradient(var(--key-top), var(--key-bottom)); color: var(--key-ink); font-weight: 600; border-right: 1px solid var(--key-edge); box-shadow: 0 3px 0 var(--key-edge); }
+.modes label:first-child span { border-radius: var(--radius) 0 0 var(--radius); }
+.modes label:last-child span { border-radius: 0 var(--radius) var(--radius) 0; border: 0; }
+.modes :checked + span { background: var(--amber); box-shadow: inset 0 2px 4px var(--shade); translate: 0 3px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.modes :focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; position: relative; z-index: 1; }
+@media (max-width: 900px) {
+  .modes.loose { flex-wrap: wrap; gap: 0.5rem 0.3rem; }
+  .modes.loose label span { border: 0; border-radius: var(--radius); }
+}
+
 /* Recessed panel that holds a small demo, with an optional note. */
 .panel { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; padding: clamp(1rem, 2vw, 1.6rem); border-radius: var(--radius-large); background: var(--recess); box-shadow: inset 0 1px 4px var(--shade); }
 .panel small { margin-left: auto; font-size: var(--text-small); color: var(--soft); }
@@ -90,4 +105,5 @@ body { background: var(--room); color: var(--ink); font: 400 var(--text-body)/1.
 @media (forced-colors: active) {
   .unit, .key { border: 1px solid; }
   .fader input { appearance: auto; }
+  .modes :checked + span { outline: 2px solid Highlight; }
 }
