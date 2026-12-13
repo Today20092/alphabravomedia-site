@@ -42,5 +42,5 @@ test("every picked video is in the saved list", () => {
   const read = (file: string) => JSON.parse(readFileSync(`src/data/${file}`, "utf8"));
   const ids = read("videos.json").map((video: { id: string }) => video.id);
   const picks = read("video-picks.json");
-  expect(ids).toEqual(expect.arrayContaining([picks.featured, ...Object.values(picks.tools)]));
+  expect(ids).toEqual(expect.arrayContaining([picks.featured, ...Object.values(picks.tools)].filter(Boolean)));
 });

@@ -37,11 +37,10 @@ async function main() {
 title: "${title}"
 pubDate: ${dateStr}
 description: ""
-youtubeId: ""
 tags: []
 ---
 
-Write your blog post here...
+Write your guide here...
 `;
     } else if (choice === '2' || choice.toLowerCase() === 'gear') {
         folder = 'gear';

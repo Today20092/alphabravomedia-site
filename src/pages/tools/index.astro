@@ -1,0 +1,59 @@
+---
+import { getCollection } from "astro:content";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+
+const tools = (await getCollection("tools")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<SiteLayout
+  title="Free video tools by job | Alpha Bravo Media"
+  description="Free tools for checking exposure, removing microphone bleed, archiving projects, planning file sizes and more. Find yours by the job you need done."
+>
+  <section class="unit page-head">
+    <h1>What do you need to do?</h1>
+    <p>Every tool is free. The ones marked Early aren't finished yet.</p>
+  </section>
+
+  <section class="unit list" aria-label="Tools by job">
+    <ul>
+      {tools.map(({ id, data }) => (
+        <li class={data.plate}>
+          <h2>{data.job}</h2>
+          <div>
+            <h3><a href={`/tools/${id}/`}>{data.name}</a></h3>
+            <p>{data.summary}</p>
+          </div>
+          <span class:list={["lamp", { waiting: data.level === "early" }]}>{data.level === "early" && "Early. "}{data.runs}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="unit dark-plate help">
+    <div>
+      <h2>Something broken?</h2>
+      <p>Report it on the tool's GitHub page, or email me if you don't use GitHub.</p>
+    </div>
+    <p class="keys"><a class="key" href="https://github.com/Today20092">Find it on GitHub</a><a class="key" href="/contact/">Email me</a></p>
+  </section>
+</SiteLayout>
+
+<style>
+  .list { padding: 2.3rem clamp(0.6rem, 1.4vw, 1.2rem) clamp(0.6rem, 1.4vw, 1.2rem); }
+  li { position: relative; display: grid; grid-template-columns: 1.1fr 1.5fr 15rem; gap: 0.4rem 2.5rem; align-items: center; padding: 1.3rem clamp(1rem, 2.6vw, 2.4rem); background: var(--metal-low); color: var(--ink); border-radius: var(--radius); }
+  li + li { margin-top: 0.35rem; }
+  li:is(.blue, .green, .red) { background: var(--metal); padding-block: 2rem; }
+  h2 { font-size: clamp(1.4rem, 2.1vw, 1.9rem); }
+  li:is(.blue, .green, .red) h2 { font-size: clamp(1.7rem, 2.9vw, 2.6rem); }
+  li p { color: var(--soft); }
+  h3 { font-size: 1.25rem; }
+  h3 a { text-decoration: none; }
+  /* The whole row is the link. */
+  h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+  li:hover h3 a { text-decoration: underline; }
+  h3 a:focus-visible { outline: 0; }
+  li:has(a:focus-visible) { outline: 3px solid var(--ink); outline-offset: -6px; }
+  .help { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem 3rem; }
+  .help h2 { margin-bottom: 0.6rem; }
+  @media (max-width: 900px) { li { grid-template-columns: minmax(0, 1fr); } }
+</style>

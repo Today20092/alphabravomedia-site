@@ -1,5 +1,9 @@
 - static site, pushes to github, deploys to cloudflare pages: alphabravomedia.co
-- uses astro, shadcn, tailwind.
+- uses astro and plain CSS (the Control Rack design system).
+
+## Building pages
+
+Before changing anything visitors see, read [the design system](docs/design-system.md). Before adding or moving files, read [the site structure](docs/site-structure.md).
 
 ## Git workflow
 

@@ -1,0 +1,146 @@
+---
+// One real frame, switched between Normal, Log and False color, with an exposure fader.
+// It shows what the LUT Builder is for. It is an illustration, not the tool's own math.
+// Slots: the default slot is the text beside the picture, "action" is the key beside the controls.
+import { getImage, Image } from "astro:assets";
+import falseColor from "../../content/blog/false-color-lut-generator/LUT Example.jpg";
+import logFrame from "../../content/blog/false-color-lut-generator/VLOG example.jpg";
+import normalFrame from "../../content/blog/false-color-lut-generator/rec709.jpg";
+
+const [log, normal] = await Promise.all([logFrame, normalFrame].map((src) => getImage({ src, width: 960, format: "webp", quality: 90 })));
+const modes = [["normal", "Normal"], ["log", "Log"], ["false", "False color"]];
+---
+
+<section class="unit blue" data-exposure data-log={log.src} data-normal={normal.src}>
+  <div class="screen">
+    <Image src={falseColor} width={960} alt="Ayoub on camera in false color: green marks well exposed skin, purple and blue mark deep shadow." loading="eager" fetchpriority="high" />
+    <canvas width="960" height="506" hidden role="img" aria-label="Ayoub on camera. The controls change this picture."></canvas>
+    <p aria-live="polite" data-skin>Skin is in a good place</p>
+  </div>
+  <div class="say"><slot /></div>
+  <div class="desk">
+    <fieldset disabled data-controls>
+      <div class="modes" role="radiogroup" aria-label="Picture">
+        {modes.map(([value, label]) => <label><input type="radio" name="exposure-picture" value={value} checked={value === "false"} /><span>{label}</span></label>)}
+      </div>
+      <div class="fader">
+        <span><label for="exposure-stops">Exposure</label><b aria-hidden="true" data-stops>As shot</b></span>
+        <input id="exposure-stops" type="range" min="-3" max="3" step="0.5" value="0" aria-valuetext="As shot" />
+        <span class="marks" aria-hidden="true">{[-3, -2, -1, 0, 1, 2, 3].map((stop) => <b>{stop > 0 ? `+${stop}` : stop}</b>)}</span>
+      </div>
+    </fieldset>
+    <slot name="action" />
+  </div>
+</section>
+<noscript><style is:inline>[data-controls] { display: none !important; }</style></noscript>
+
+<script>
+  // Brightness of the V-Log frame → red, green, blue, measured from the real LUT's picture of the same frame.
+  // Too little of that frame is near black or clipped to measure, so the first two rows and the last are estimates.
+  const curve = [
+    [20, 0, 0, 0], [30, 52, 44, 190], // deep shadow
+    [37, 33, 26, 72], [44, 17, 16, 30], [50, 18, 18, 20], [85, 59, 57, 58], [88, 83, 71, 73],
+    [93, 190, 131, 139], [96, 225, 151, 161], // low tone
+    [103, 103, 92, 93], [105, 92, 88, 88], [115, 148, 148, 148], [125, 126, 126, 125], [130, 141, 157, 116],
+    [136, 162, 214, 73], // skin
+    [144, 172, 173, 167], [151, 189, 189, 189],
+    [159, 36, 109, 64], [160, 38, 111, 66], // bright
+    [167, 238, 241, 239], [200, 255, 255, 255],
+    [206, 250, 100, 102], // clipping
+  ];
+  const oneStop = 18.5;
+
+  function falseColorOf(level: number) {
+    const above = curve.findIndex(([at]) => at >= level);
+    if (above < 1) return curve.at(above)!.slice(1); // before the first point, or past the last
+    const [from, to] = [curve[above - 1], curve[above]];
+    const part = (level - from[0]) / (to[0] - from[0]);
+    return from.slice(1).map((value, i) => Math.round(value + part * (to[i + 1] - value)));
+  }
+
+  const loadPicture = async (src: string) => {
+    const picture = new Image();
+    picture.src = src;
+    await picture.decode();
+    return picture;
+  };
+
+  async function start(demo: HTMLElement) {
+    const canvas = demo.querySelector("canvas")!;
+    const context = canvas.getContext("2d", { willReadFrequently: true })!;
+    const { width, height } = canvas;
+    const pixels = (picture: HTMLImageElement) => {
+      context.drawImage(picture, 0, 0, width, height);
+      return new Uint32Array(context.getImageData(0, 0, width, height).data.buffer);
+    };
+    const [log, normal] = (await Promise.all([demo.dataset.log!, demo.dataset.normal!].map(loadPicture))).map(pixels);
+    const brightness = Uint8Array.from(log, (p) => 0.2126 * (p & 255) + 0.7152 * ((p >> 8) & 255) + 0.0722 * ((p >> 16) & 255));
+
+    const fader = demo.querySelector<HTMLInputElement>("input[type=range]")!;
+    const readout = demo.querySelector<HTMLElement>("[data-stops]")!;
+    const skin = demo.querySelector<HTMLElement>("[data-skin]")!;
+    const frame = context.createImageData(width, height);
+    const target = new Uint32Array(frame.data.buffer);
+    const opaque = 0xff000000;
+
+    const draw = () => {
+      const stops = fader.valueAsNumber;
+      const mode = demo.querySelector<HTMLInputElement>("input[type=radio]:checked")!.value;
+      // Work out the 256 possible results once, then only look them up for each pixel.
+      const levels = Array.from({ length: 256 }, (_, level) => level);
+      if (mode === "false") {
+        const colors = Uint32Array.from(levels, (level) => {
+          const [r, g, b] = falseColorOf(level + stops * oneStop);
+          return opaque | (b << 16) | (g << 8) | r;
+        });
+        for (let i = 0; i < target.length; i++) target[i] = colors[brightness[i]];
+      } else {
+        const source = mode === "log" ? log : normal;
+        const tone = Uint8ClampedArray.from(levels, (level) => mode === "log" ? level + stops * oneStop : 255 * ((level / 255) ** 2.2 * 2 ** stops) ** (1 / 2.2));
+        for (let i = 0; i < target.length; i++) {
+          const p = source[i];
+          target[i] = opaque | (tone[(p >> 16) & 255] << 16) | (tone[(p >> 8) & 255] << 8) | tone[p & 255];
+        }
+      }
+      context.putImageData(frame, 0, 0);
+
+      const amount = Math.abs(stops);
+      const words = stops === 0 ? "As shot" : `${amount} ${amount === 1 ? "stop" : "stops"} ${stops > 0 ? "brighter" : "darker"}`;
+      readout.textContent = words;
+      fader.setAttribute("aria-valuetext", words);
+      const verdict = stops > 1 ? "Skin is running hot" : stops < -1 ? "Skin is too dark" : "Skin is in a good place";
+      // Only a changed verdict is written, so screen readers aren't flooded.
+      if (skin.textContent !== verdict) skin.textContent = verdict;
+    };
+
+    let waiting = 0;
+    demo.addEventListener("input", () => {
+      cancelAnimationFrame(waiting);
+      waiting = requestAnimationFrame(draw);
+    });
+    demo.querySelector<HTMLFieldSetElement>("[data-controls]")!.disabled = false;
+    draw();
+    canvas.hidden = false;
+    demo.querySelector<HTMLElement>(".screen img")!.hidden = true;
+  }
+
+  // If a picture fails to load, the finished false color picture stays and the controls go away.
+  document.querySelectorAll<HTMLElement>("[data-exposure]").forEach((demo) => start(demo).catch(() => demo.querySelector("[data-controls]")!.remove()));
+</script>
+
+<style>
+  section { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.4rem, 2.6vw, 2.6rem) clamp(1.5rem, 3.5vw, 3.6rem); align-items: center; }
+  .screen :is(img, canvas) { aspect-ratio: 960 / 506; }
+  .screen [hidden] { display: none; }
+  .screen p { position: absolute; left: 0; bottom: 0; background: var(--bezel); color: var(--plate-ink); font-weight: 600; padding: 0.5rem 1rem; border-radius: 0 6px 0 0; }
+  .say :global(h1) { font-size: clamp(2.5rem, 4.6vw, 4.6rem); }
+  .say :global(p) { font-size: var(--text-large); margin-top: 1.1rem; max-width: 34rem; color: var(--soft); }
+  .desk { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 1.2rem clamp(1.5rem, 4vw, 4rem); align-items: center; background: var(--recess); border-radius: var(--radius-large); padding: 1.2rem clamp(1rem, 2vw, 1.8rem); box-shadow: inset 0 1px 4px var(--shade); }
+  fieldset { flex: 1 1 30rem; min-width: 0; border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: auto minmax(12rem, 1fr); gap: 1.2rem clamp(1.5rem, 4vw, 4rem); align-items: center; }
+  @media (max-width: 900px) {
+    section, fieldset { grid-template-columns: minmax(0, 1fr); }
+    fieldset { flex-basis: 100%; }
+    .modes label { flex: 1; }
+    .modes span { padding-inline: 0.4rem; }
+  }
+</style>

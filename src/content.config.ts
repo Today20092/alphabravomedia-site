@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -10,6 +10,7 @@ const blog = defineCollection({
     pubDate: z.coerce.date(),
     description: z.string(),
     youtubeId: z.string().optional(),
+    tool: reference('tools').optional(),
     tags: z.array(z.string()).default([]),
     image: image().optional(),
   }),
@@ -29,6 +30,24 @@ const gear = defineCollection({
   }),
 });
 
+// Tools - one file per tool. The file name is its address under /tools/.
+const tools = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/tools' }),
+  schema: z.object({
+    order: z.number(),
+    name: z.string(),
+    job: z.string(), // What the visitor wants to do, such as "Check my exposure"
+    summary: z.string(),
+    level: z.enum(['headline', 'smaller', 'early']),
+    plate: z.enum(['blue', 'green', 'red']).optional(),
+    runs: z.string(),
+    action: z.object({ label: z.string(), href: z.string().url() }),
+    source: z.string().url(),
+    license: z.string().optional(),
+    steps: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
+  }),
+});
+
 // Legal collection - Terms of Service, Privacy Policy, etc.
 const legal = defineCollection({
   loader: glob({ pattern: '*.mdx', base: './src/content/legal' }),
@@ -37,4 +56,4 @@ const legal = defineCollection({
   }),
 });
 
-export const collections = { blog, gear, legal };
+export const collections = { blog, gear, tools, legal };

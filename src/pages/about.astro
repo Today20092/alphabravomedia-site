@@ -1,8 +1,46 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import { siteConfig } from "../site-config";
-const channel = siteConfig.socialLinks.find(link => link.platform === "youtube")!.href;
+import { Image } from "astro:assets";
+import portrait from "../content/blog/false-color-lut-generator/rec709.jpg";
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const parts = [
+  { name: "Tools", text: "Free software for exposure, podcast audio, archiving and export.", href: "/tools/" },
+  { name: "Videos", text: "Each tool in use, plus DaVinci Resolve, cameras and live sound.", href: "/videos/" },
+  { name: "Guides", text: "Written steps, with the settings I use.", href: "/blog/" },
+  { name: "Gear", text: "What I own, what each piece is for, and kits to start from.", href: "/gear/" },
+];
 ---
-<BaseLayout title="About Alpha Bravo Media | Meet Ayoub" description="Meet Ayoub, the creator behind Alpha Bravo Media's video guides, DaVinci Resolve workflows, tools, and equipment notes.">
-  <section class="proto-hero channel-copy"><p class="proto-byline">About Alpha Bravo Media</p><h1>Behind the frame,<br /><em>meet Ayoub.</em></h1><p>I'm Ayoub, based in {siteConfig.locationLabel}. Alpha Bravo Media is where I share video guides, editing workflows, tools, and equipment notes.</p><p>The articles cover practical questions from the creative process, including exposure, false color, and managing finished projects in DaVinci Resolve.</p><div class="proto-actions"><a class="channel-button channel-button-primary" href={channel}>Watch on YouTube ↗</a><a class="channel-button" href="/blog">Read the articles</a></div></section>
-</BaseLayout>
+
+<SiteLayout title="About Ayoub and his free video tools | Alpha Bravo Media" description="I'm Ayoub, a videographer in Tampa. I build the software my own video work needs, give it away here and explain how I use it.">
+  <section class="unit green me">
+    <div class="screen"><Image src={portrait} alt="Ayoub on camera at home" width={960} loading="eager" fetchpriority="high" /></div>
+    <div>
+      <h1>I'm Ayoub.</h1>
+      <p>I'm a videographer in Tampa. I film, record and edit, and I build the software my own work needs.</p>
+      <p>Alpha Bravo Media is where I give those tools away and explain how I use them.</p>
+    </div>
+  </section>
+
+  <section class="unit">
+    <h2>What you'll find here</h2>
+    <ul class="slots">{parts.map(({ name, text, href }) => <li><a {href}><h3>{name}</h3><p>{text}</p></a></li>)}</ul>
+  </section>
+
+  <section class="unit dark-plate made">
+    <div>
+      <h2>How the tools get made</h2>
+      <p>I write them with AI coding agents, then review and ship them myself. The code is public, so you can check it or change it.</p>
+      <p>For clients, I also have <a href="/publisher/">Alpha Bravo Publisher</a>, the app that uploads their finished videos to their own channels.</p>
+    </div>
+    <p class="keys"><a class="key" href="https://github.com/Today20092">See the code</a><a class="key" href="https://ayoubabed.xyz">Hire me for video work</a></p>
+  </section>
+</SiteLayout>
+
+<style>
+  .me { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; }
+  .me p { font-size: 1.25rem; margin-top: 1rem; max-width: 34rem; }
+  .made { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem 3rem; }
+  .made > div { flex: 1 1 24rem; }
+  .made div p { margin-top: 0.8rem; max-width: 36rem; }
+  @media (max-width: 900px) { .me { grid-template-columns: minmax(0, 1fr); } }
+</style>

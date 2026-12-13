@@ -1,0 +1,38 @@
+---
+// A picture that turns into the player when pressed, so YouTube loads nothing until then.
+interface Props { id: string; title: string; eager?: boolean }
+const { id, title, eager = false } = Astro.props;
+// Some videos have no large picture. YouTube then sends a gray one, 120 pixels wide, instead of an error.
+const small = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+---
+
+<a class="video" href={`https://www.youtube.com/watch?v=${id}`} data-video={id} data-title={title} aria-label={`Play video: ${title}`}>
+  <img src={`https://i.ytimg.com/vi_webp/${id}/hq720.webp`} alt="" width="1280" height="720" loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} onload={`if(this.naturalWidth===120){this.onload=null;this.src='${small}'}`} onerror={`this.onerror=null;this.src='${small}'`} />
+  <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"></circle><path d="M26 20v24l20-12z"></path></svg>
+</a>
+
+<script>
+  document.addEventListener("click", (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>("[data-video]");
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    const player = Object.assign(document.createElement("iframe"), {
+      className: "video-player",
+      src: `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1`,
+      title: link.dataset.title,
+      allow: "autoplay; encrypted-media; picture-in-picture; fullscreen",
+    });
+    link.replaceWith(player);
+    player.focus();
+  });
+</script>
+
+<style is:global>
+  .video, .video-player { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius-large); background: var(--well); }
+  .video { position: relative; overflow: hidden; }
+  .video img { width: 100%; height: 100%; object-fit: cover; }
+  .video svg { position: absolute; inset: 0; margin: auto; width: 4rem; }
+  .video circle { fill: var(--key-hover); }
+  .video path { fill: var(--key-ink); }
+  .video:hover circle { fill: var(--amber); }
+</style>

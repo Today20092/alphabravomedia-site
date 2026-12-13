@@ -1,3 +1,5 @@
+> **History.** Notes for an earlier version of the site. See [the design system](../design-system.md).
+
 # Site Ideas
 
 Reference notes for Alpha Bravo Media site direction.

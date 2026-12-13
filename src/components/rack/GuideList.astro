@@ -1,0 +1,27 @@
+---
+// Guides, newest first. Pass a number to show only the newest few.
+import { getCollection } from "astro:content";
+interface Props { limit?: number }
+const guides = (await getCollection("blog")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, Astro.props.limit);
+const Title = Astro.props.limit ? "h3" : "h2"; // the Guides page has no heading between its title and the list
+---
+
+<ul>
+  {guides.map(({ id, data }) => (
+    <li><a href={`/blog/${id}/`}>
+      <Title>{data.title}</Title>
+      <p>{data.description}</p>
+      <time datetime={data.pubDate.toISOString().slice(0, 10)}>{data.pubDate.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })}</time>
+    </a></li>
+  ))}
+</ul>
+
+<style>
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35rem; }
+  a { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.5fr) 5rem; gap: 0.4rem 2rem; align-items: center; padding: 1.1rem 1.3rem; background: var(--metal-low); border-radius: var(--radius); text-decoration: none; }
+  h2, h3 { font-size: 1.4rem; line-height: 1.2; }
+  a:hover :is(h2, h3) { text-decoration: underline; }
+  p, time { color: var(--soft); }
+  time { text-align: right; }
+  @media (max-width: 900px) { a { grid-template-columns: minmax(0, 1fr); } time { text-align: left; } }
+</style>

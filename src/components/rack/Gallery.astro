@@ -1,0 +1,15 @@
+---
+// A row of pictures with captions, for use inside a guide. ImageViewer makes them enlargeable.
+import { Image } from "astro:assets";
+interface Props { images: { src: ImageMetadata; alt: string; caption: string }[] }
+---
+
+<div class="gallery">
+  {Astro.props.images.map(({ src, alt, caption }) => <figure><Image {src} {alt} /><figcaption>{caption}</figcaption></figure>)}
+</div>
+
+<style>
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem; }
+  figure { margin: 0; }
+  figcaption { font-size: 1rem; color: var(--soft); margin-top: 0.3rem; }
+</style>

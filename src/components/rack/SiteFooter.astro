@@ -1,0 +1,23 @@
+---
+import { siteConfig } from "../../site-config";
+---
+
+<footer class="unit">
+  <p class="name">{siteConfig.siteName}</p>
+  <p>Made by {siteConfig.founderName} in Tampa.</p>
+  <nav aria-label="Footer">
+    <a href="/contact/">Contact</a>
+    <a href="https://ayoubabed.xyz">Hire me</a>
+    <a href="https://github.com/Today20092">GitHub</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="/terms/">Terms</a>
+  </nav>
+</footer>
+
+<style>
+  footer { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: baseline; }
+  .name { font-size: 1.4rem; }
+  nav { display: flex; flex-wrap: wrap; gap: 0.3rem 1.5rem; margin-left: auto; }
+  nav a { padding: 0.5rem 0; }
+  @media (max-width: 900px) { nav { margin-left: 0; } }
+</style>

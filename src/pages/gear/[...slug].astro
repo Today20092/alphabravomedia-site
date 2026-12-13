@@ -1,144 +1,69 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection, render } from "astro:content";
-import { Icon } from "astro-icon/components";
+import GearCard from "../../components/rack/GearCard.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { gearGroup, gearPicture } from "../../lib/gear";
 import { siteConfig } from "../../site-config";
-import { Badge } from "../../components/ui/badge";
-import "../../styles/toolbox.css";
 
 export async function getStaticPaths() {
-  const gear = await getCollection("gear");
-  return gear.map((item) => ({
-    params: { slug: item.id },
-    props: { item },
-  }));
+  return (await getCollection("gear")).map((item) => ({ params: { slug: item.id }, props: { item } }));
 }
 
 const { item } = Astro.props;
+const { title, category, specs, status, note, imageUrl, amazonLink } = item.data;
 const { Content } = await render(item);
-
-const rawBase = import.meta.env.BASE_URL;
-const base = rawBase.endsWith("/") ? rawBase : rawBase + "/";
-
-const allGear = await getCollection("gear");
-const relatedItems = allGear
-  .filter((g) => g.id !== item.id && g.data.category === item.data.category)
-  .slice(0, 3);
-const gearDescription = item.data.specs
-  ? `${item.data.title}: ${item.data.specs}`
-  : `${item.data.title}: equipment notes from Alpha Bravo Media.`;
-const statusLabels = { current: "In my kit", recommended: "Recommendation", considering: "Considering, not yet owned" };
+const related = (await getCollection("gear")).filter((other) => other.id !== item.id && other.data.category === category).slice(0, 4);
+const ownership = { current: "In my kit", recommended: "Another option. Not in my kit", considering: "On my wishlist. I don't own it yet" }[status];
 ---
 
-<BaseLayout
-  title={`${item.data.title} | Gear Notes | Alpha Bravo Media`}
-  description={gearDescription}
-  ogImage={item.data.imageUrl}
-  ogImageAlt={item.data.title}
+<SiteLayout
+  title={`${title} | Gear Notes | Alpha Bravo Media`}
+  description={specs ? `${title}: ${specs}` : `${title}: equipment notes from Alpha Bravo Media.`}
+  ogImage={imageUrl}
+  ogImageAlt={title}
   ogType="article"
   author={siteConfig.founderName}
 >
-  <article
-    data-pagefind-body
-    class="site-section-hero gear-toolbox"
-    itemscope
-    itemtype="https://schema.org/Article"
-  >
-    <span data-pagefind-meta="type" class="sr-only">Gear</span>
-    <span data-pagefind-meta="category" style="display:none">{item.data.category}</span>
-
-    <div class="site-shell">
-      <a href={`${base}gear`} class="site-link inline-flex items-center gap-2 text-sm">
-        <Icon name="mdi:arrow-left" class="h-4 w-4" />
-        Back to Gear
-      </a>
-
-      <div class="mt-8 grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
-        <div class="site-card">
-          <div class="site-card-media aspect-square flex items-center justify-center p-8">
-            <img
-              src={item.data.imageUrl}
-              alt={item.data.title}
-              width="1500"
-              height="1500"
-              class="h-full w-full object-contain"
-            />
-          </div>
-        </div>
-
-        <div>
-          <div class="site-page-header">
-            <span class="site-chip site-chip-muted">{item.data.category}</span>
-            <Badge variant={item.data.status === "current" ? "default" : "secondary"}>{statusLabels[item.data.status]}</Badge>
-            <h1 itemprop="headline" class="site-page-title max-w-3xl">{item.data.title}</h1>
-            <div class="site-meta-row">
-              <span>{item.data.category}</span>
-              <a href={`${base}about`} rel="author" itemprop="author" class="site-link">
-                Recommended by {siteConfig.founderName}
-              </a>
-            </div>
-          </div>
-
-          {item.data.note && <p class="mb-5 leading-relaxed">{item.data.note}</p>}
-          <p class="gear-disclosure">I may earn a commission when you buy through this link. As an Amazon Associate I earn from qualifying purchases.</p>
-          <div class="flex flex-wrap gap-3">
-            <a
-              href={item.data.amazonLink}
-              target="_blank"
-              rel="sponsored noopener noreferrer"
-              class="site-button-primary min-h-11"
-            >
-              <Icon name="simple-icons:amazon" class="h-4 w-4" />
-              View on Amazon <span class="sr-only">: {item.data.title} (opens in a new tab)</span>
-            </a>
-            <span class="site-chip site-chip-muted">
-              Paid link
-            </span>
-          </div>
-
-          <p class="gear-disclosure">Check current pricing, availability, and the exact model on Amazon before ordering.</p>
-
-          <div
-            class="site-prose prose prose-a:text-site-accent-strong mt-8 max-w-none prose-headings:text-balance prose-h1:text-3xl md:prose-h1:text-4xl prose-h2:text-2xl md:prose-h2:text-3xl prose-h3:text-xl md:prose-h3:text-2xl"
-          >
-            <Content />
-          </div>
-        </div>
+  <article data-pagefind-body itemscope itemtype="https://schema.org/Article">
+    <span class="visually-hidden" data-pagefind-meta="type">Gear</span>
+    <span hidden data-pagefind-meta="category">{category}</span>
+    <header class="unit">
+      <img src={gearPicture(imageUrl)} alt={title} width="600" height="600" fetchpriority="high" />
+      <div>
+        <p><a href="/gear/">All gear</a></p>
+        <h1 itemprop="headline">{title}</h1>
+        <p class:list={["lamp", { waiting: status !== "current" }]}>{ownership}</p>
+        {specs && <p class="soft">{specs}</p>}
+        {note && <p class="summary">{note}</p>}
+        <p class="buy"><a class="key main" href={amazonLink} rel="sponsored">See it on Amazon<span class="visually-hidden">: {title}</span></a></p>
+        <p class="soft">Affiliate link: I may earn a commission. As an Amazon Associate I earn from qualifying purchases. Check the exact model, price and availability before you order.</p>
       </div>
-
-      {relatedItems.length > 0 && (
-        <section data-pagefind-ignore class="mt-16 border-t border-site-border pt-12">
-          <div class="mb-8">
-            <span class="site-kicker">Related</span>
-            <h2 class="site-section-title mt-4">More {item.data.category} gear</h2>
-          </div>
-          <div class="grid gap-6 md:grid-cols-3">
-            {relatedItems.map((related) => (
-              <a
-                href={`${base}gear/${related.id}`}
-                class="site-card site-card-interactive group"
-              >
-                <div class="site-card-media aspect-square flex items-center justify-center p-5">
-                  {related.data.imageUrl ? (
-                    <img
-                      src={related.data.imageUrl}
-                      alt={related.data.title}
-                      width="1500"
-                      height="1500"
-                      class="h-full w-full object-contain"
-                    />
-                  ) : (
-                    <Icon name="mdi:camera-outline" class="h-12 w-12 text-site-text-soft" />
-                  )}
-                </div>
-                <div class="site-card-body">
-                  <h3 class="site-card-title text-base">{related.data.title}</h3>
-                </div>
-              </a>
-            ))}
-          </div>
-        </section>
-      )}
+    </header>
+    <div class="unit">
+      <div class="prose"><Content /></div>
+      <p class="soft by">Notes by <a href="/about/" rel="author" itemprop="author">{siteConfig.founderName}</a></p>
     </div>
   </article>
-</BaseLayout>
+
+  {related.length > 0 && (
+    <section class="unit">
+      <h2>More {category === "Audio" ? "audio gear" : gearGroup(category).toLowerCase()}</h2>
+      <ul>{related.map((other) => <li><GearCard item={other} /></li>)}</ul>
+    </section>
+  )}
+</SiteLayout>
+
+<style>
+  header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; }
+  header img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; padding: clamp(1rem, 3vw, 2.2rem); background: var(--product); border-radius: var(--radius); }
+  h1 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); margin-block: 0.8rem; overflow-wrap: anywhere; }
+  header p { margin-top: 0.5rem; }
+  .soft { color: var(--soft); }
+  header .summary { font-size: 1.15rem; margin-top: 1rem; max-width: 34rem; }
+  header .buy { margin-top: 1.5rem; }
+  header .buy + p { margin-top: 1rem; max-width: 34rem; }
+  .prose, .by { margin-inline: auto; max-width: var(--width-prose); }
+  .by { margin-top: 2.5rem; }
+  ul { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.8rem 1rem; }
+  @media (max-width: 900px) { header { grid-template-columns: minmax(0, 1fr); } ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
