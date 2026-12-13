@@ -19,6 +19,7 @@ The first `pnpm check` on a computer also needs `pnpm exec playwright install ch
 | Content | Where | Fields |
 | --- | --- | --- |
 | Article | `src/content/blog/<name>/index.mdx` | `title`, `pubDate`, `description`; optional `youtubeId`, `tags`, `image` |
+| Tool | `src/content/tools/<name>.md` | `order`, `name`, `job`, `summary`, `level`, `runs`, `action`, `source`; optional `plate`, `license`, `steps` |
 | Gear | `src/content/gear/<name>.md` | `title`, `amazonLink`, `imageUrl`, `category`; optional `specs`, `status`, `note` |
 | Privacy and terms | `src/content/legal/` | `title` |
 
@@ -30,7 +31,7 @@ The exact rules are in [`src/content.config.ts`](src/content.config.ts). Contact
 
 Choose videos here; the job never changes these:
 
-- Featured video and each tool's video: [`src/data/video-picks.json`](src/data/video-picks.json)
+- Featured video and each tool's video: [`src/data/video-picks.json`](src/data/video-picks.json). Leave `featured` empty to show the newest video
 - A guide's video: `youtubeId` at the top of that guide
 
 When an address changes or a page goes away, add a line to [`public/_redirects`](public/_redirects).

@@ -36,7 +36,14 @@
   --screw-slot: #00000099;
   --shade: #00000055;
   --shade-soft: #00000044;
+  --well: #0b0f12;
   --scrim: #000000a0;
+
+  /* Status lights */
+  --lamp-ready: light-dark(#2f9e5b, #45c47a);
+  --lamp-waiting: light-dark(#b96a00, #f2a71b);
+  --plate-lamp-ready: #8dffb5;
+  --plate-lamp-waiting: #f2a71b;
 
   /* Type */
   --font-body: var(--font-barlow), sans-serif;
@@ -67,6 +74,8 @@
   --ink: var(--plate-ink);
   --soft: var(--plate-soft);
   --lip: var(--plate-lip);
+  --lamp-ready: var(--plate-lamp-ready);
+  --lamp-waiting: var(--plate-lamp-waiting);
 }
 .blue { --metal: var(--plate-blue); }
 .green { --metal: var(--plate-green); }

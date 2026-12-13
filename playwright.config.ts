@@ -8,5 +8,5 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   reporter: process.env.CI ? [["github"], ["list"]] : "list",
   use: { baseURL: url },
-  webServer: { command: "pnpm astro preview --port 4340", url, reuseExistingServer: !process.env.CI },
+  webServer: { command: "pnpm astro preview --port 4340", url, reuseExistingServer: false },
 });

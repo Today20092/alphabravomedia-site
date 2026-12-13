@@ -43,6 +43,14 @@ body { background: var(--room); color: var(--ink); font: 400 var(--text-body)/1.
 .key.main:hover { background: var(--amber-top); }
 .key.main:active { box-shadow: 0 0 0 var(--amber-edge); }
 
+/* A row of push buttons */
+.keys { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+
+/* Status light. Its text always says the status too. Add waiting for an early tool. */
+.lamp { font-weight: 600; font-size: var(--text-small); display: flex; align-items: center; gap: 0.55rem; }
+.lamp::before { content: ""; flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--lamp-ready); }
+.lamp.waiting::before { background: var(--lamp-waiting); border-radius: 2px; }
+
 /* Long reading text: guides and legal pages */
 .prose { max-width: var(--width-prose); font-size: 1.175rem; line-height: 1.7; }
 .prose > * + * { margin-top: 1.2em; }

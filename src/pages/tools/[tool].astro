@@ -1,0 +1,66 @@
+---
+import { getCollection, render } from "astro:content";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import Video from "../../components/rack/Video.astro";
+import picks from "../../data/video-picks.json";
+import videos from "../../data/videos.json";
+
+export async function getStaticPaths() {
+  return (await getCollection("tools")).map((tool) => ({ params: { tool: tool.id }, props: { tool } }));
+}
+
+const { tool } = Astro.props;
+const { name, job, summary, level, plate, runs, action, source, license, steps } = tool.data;
+const { Content } = await render(tool);
+const video = videos.find(({ id }) => id === (picks.tools as Record<string, string>)[tool.id]);
+---
+
+<SiteLayout title={`${name}: ${job.toLowerCase()} | Alpha Bravo Media`} description={`${summary} ${runs}. ${license ? "Free and open source" : "Free"}, made by Ayoub.`}>
+  <article data-pagefind-body>
+    <section class:list={["unit hero", plate ?? "dark-plate", { split: video }]}>
+      <div>
+        <h1>{name}</h1>
+        <p class="summary">{summary}</p>
+        <p class="keys">
+          <a class="key main" href={action.href}>{action.label}</a>
+          {level !== "early" && <a class="key" href={source}>Source code</a>}
+        </p>
+        <p class:list={["lamp", { waiting: level === "early" }]}>{level === "early" && "Early. "}{runs}</p>
+        <p class="license">{license ? `Free and open source, ${license} license.` : "Free to use."}</p>
+      </div>
+      {video && <figure><Video {...video} eager /><figcaption>{video.title}</figcaption></figure>}
+    </section>
+
+    {steps.length > 0 && (
+      <section class="unit">
+        <h2>First steps</h2>
+        <ol class="steps">{steps.map(({ title, text }) => <li><h3>{title}</h3><p>{text}</p></li>)}</ol>
+      </section>
+    )}
+
+    <section class="unit"><div class="prose"><Content /></div></section>
+  </article>
+
+  <section class="unit more"><h2>Need something else?</h2><a class="key" href="/tools/">See all tools</a></section>
+</SiteLayout>
+
+<style>
+  .hero { display: grid; gap: 2rem clamp(1.5rem, 3.5vw, 3.6rem); align-items: center; }
+  .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  .hero h1 { font-size: clamp(2.5rem, 4.6vw, 4.6rem); }
+  .summary { font-size: var(--text-large); margin-top: 1.1rem; max-width: 34rem; color: var(--soft); }
+  .keys { margin-block: 1.6rem; }
+  .license { margin-top: 0.3rem; color: var(--soft); }
+  figcaption { margin-top: 0.6rem; color: var(--soft); }
+  .steps { counter-reset: step; display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--gap-rack); margin-top: 1.6rem; }
+  .steps li { counter-increment: step; background: var(--metal-low); border-radius: var(--radius); padding: 1.3rem; }
+  .steps li::before { content: counter(step); display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: 50%; background: var(--key-ink); color: var(--plate-ink); font: 700 1.3rem var(--font-head); margin-bottom: 1.6rem; }
+  .steps h3 { font-size: 1.35rem; margin-bottom: 0.4rem; }
+  .more { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; }
+  @media (max-width: 1100px) {
+    .steps { grid-template-columns: minmax(0, 1fr); }
+    .steps li { display: grid; grid-template-columns: 3.8rem 1fr; }
+    .steps li::before { grid-row: span 2; margin: 0; }
+  }
+  @media (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); } }
+</style>
