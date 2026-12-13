@@ -52,3 +52,5 @@ export const nav = ["Tools", "Videos", "Guides", "Gear", "About"];
 export const youtube = "https://youtube.com/@alphabravomedia";
 export const promise = "Free video tools, made by someone who needed them.";
 export const intro = "I'm Ayoub, a videographer in Tampa. When a job needs a tool that doesn't exist, I build it, give it away and show you how to use it.";
+// Only the chosen design has these.
+export const morePages = [["tools", "All tools"], ["videos", "Videos"], ["guides", "Guides"], ["gear", "Gear"], ["item", "Gear item"], ["about", "About"], ["contact", "Contact"], ["missing", "404"]].map(([id, label]) => ({ id, label }));

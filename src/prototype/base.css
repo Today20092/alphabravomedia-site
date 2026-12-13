@@ -21,3 +21,4 @@ body{padding-bottom:4.5rem;font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
 astro-dev-toolbar{display:none}
 :is(.yt,.key,.end button) svg{width:1.4rem;height:1.4rem;flex:none}.rack .rocker svg{width:100%;height:100%}
+.rack .find{padding:.6rem .8rem}

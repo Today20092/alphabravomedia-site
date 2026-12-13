@@ -1,12 +1,13 @@
 ---
 import { Icon } from "astro-icon/components";
 import Video from "./Video.astro";
+import More from "./RackMore.astro";
 import { small, early, videos, guides, steps, nav, youtube, promise, intro, tools } from "./data";
 import log from "../content/blog/false-color-lut-generator/VLOG example.jpg";
 import normal from "../content/blog/false-color-lut-generator/rec709.jpg";
 const { page, title, headings } = Astro.props;
-const active = { home: "", tool: "Tools", guide: "Guides" }[page as "home"];
-const to = (n: string) => n === "Tools" ? "/prototype/rack/tool" : n === "Guides" ? "/prototype/rack/guide" : "#";
+const active = ({ tool: "Tools", tools: "Tools", guide: "Guides", guides: "Guides", videos: "Videos", gear: "Gear", item: "Gear", about: "About" } as Record<string, string>)[page] ?? "";
+const to = (n: string) => `/prototype/rack/${n.toLowerCase()}`;
 const [lut, clean, archive] = tools;
 // Two mics, people taking turns. "on" marks the bars where this mic's own speaker talks.
 const mic = (who: number) => Array.from({ length: 56 }, (_, i) => { const on = Math.floor(i / 14) % 2 === who; const n = Math.abs(Math.sin(i * 2.3 + who) * Math.cos(i * 0.9)); return { on, h: on ? 30 + n * 66 : 12 + n * 26 }; });
@@ -15,10 +16,10 @@ const mic = (who: number) => Array.from({ length: 56 }, (_, i) => { const on = M
 <header class="unit top">
   <a class="name" href="/prototype/rack/home">Alpha Bravo Media</a>
   <nav aria-label="Main">{nav.map((n) => <a href={to(n)} aria-current={n === active ? "page" : undefined}>{n}</a>)}</nav>
-  <div class="end"><button type="button" data-theme-btn aria-label="Dark theme" class="rocker"><Icon name="mdi:white-balance-sunny" width="18" /><Icon name="mdi:moon-waning-crescent" width="18" /></button><a class="key" href={youtube} aria-label="YouTube channel"><Icon name="mdi:youtube" width="22" />YouTube</a></div>
+  <div class="end"><button type="button" class="key find" aria-label="Search the site"><Icon name="mdi:magnify" /></button><button type="button" data-theme-btn aria-label="Dark theme" class="rocker"><Icon name="mdi:white-balance-sunny" width="18" /><Icon name="mdi:moon-waning-crescent" width="18" /></button><a class="key" href={youtube} aria-label="YouTube channel"><Icon name="mdi:youtube" width="22" />YouTube</a></div>
 </header>
 <main id="main">
-{page !== "guide" && <section class="unit blue hero" data-exposure data-log={log.src} data-normal={normal.src}>
+{["home", "tool"].includes(page) && <section class="unit blue hero" data-exposure data-log={log.src} data-normal={normal.src}>
   <div class="screen"><canvas width="960" height="506" role="img" aria-label="Ayoub on camera, shown as a normal picture, a log picture or a false color exposure map."></canvas><p aria-live="polite"><span data-skin>Skin is in a good place</span></p></div>
   <div class="say">
     {page === "home" ? <><h1>{promise}</h1><p>{intro}</p></> : <><h1>{lut.name}</h1><p>{lut.line} Set the bands for your camera, then download a .cube file. Free, with no account or install.</p></>}
@@ -45,8 +46,8 @@ const mic = (who: number) => Array.from({ length: 56 }, (_, i) => { const on = M
     </div>
   </section>
   <section class="unit plain"><h2>Smaller tools</h2><ul class="slots">{[...small, ...early].map((t) => <li><a href={t.href}><h3>{t.name}</h3><p>{t.line}</p><span class:list={["lamp", { amber: t.early }]}>{t.early ? `Early. ${t.runs}` : t.runs}</span></a></li>)}</ul></section>
-  <section class="unit dark"><div class="head"><h2>Watch how it works</h2><a class="key" href={youtube}>All videos</a></div><div class="vids">{videos.slice(0, 5).map((v, i) => <article class:list={{ lead: i === 0 }}><Video {...v} /><h3>{v.title}</h3><p>{v.date}</p></article>)}</div></section>
-  <section class="unit plain"><h2>Guides</h2><ul class="log">{guides.map((g) => <li><a href="/prototype/rack/guide"><strong>{g.title}</strong><span>{g.about}</span><time>{g.date}</time></a></li>)}</ul></section>
+  <section class="unit dark"><div class="head"><h2>Watch how it works</h2><a class="key" href="/prototype/rack/videos">All videos</a></div><div class="vids">{videos.slice(0, 5).map((v, i) => <article class:list={{ lead: i === 0 }}><Video {...v} /><h3>{v.title}</h3><p>{v.date}</p></article>)}</div></section>
+  <section class="unit plain"><h2>Read the method</h2><ul class="log">{guides.map((g) => <li><a href="/prototype/rack/guide"><strong>{g.title}</strong><span>{g.about}</span><time>{g.date}</time></a></li>)}</ul></section>
 </>}
 {page === "tool" && <>
   <section class="unit dark two wide"><div><h2>See it work</h2><p>Make a false color LUT for free, in the browser.</p></div><Video {...videos[1]} /></section>
@@ -59,8 +60,9 @@ const mic = (who: number) => Array.from({ length: 56 }, (_, i) => { const on = M
   <div class="unit plain g-body"><aside><h2>On this page</h2><ul>{headings.map((h: any) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></aside><article class="prose"><Video {...videos[3]} /><slot /></article></div>
   <section class="unit blue two"><div><h2>Next, check your exposure</h2><p>{lut.line}</p></div><p><a class="key main" href="/prototype/rack/tool">Try {lut.name}</a></p></section>
 </>}
+<More page={page} />
 </main>
-<footer class="unit plain"><p class="name">Alpha Bravo Media</p><p>Made by Ayoub in Tampa.</p><ul><li><a href="#">Contact</a></li><li><a href="https://ayoubabed.xyz">Hire me</a></li><li><a href="https://github.com/Today20092">GitHub</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></footer>
+<footer class="unit plain"><p class="name">Alpha Bravo Media</p><p>Made by Ayoub in Tampa.</p><ul><li><a href="/prototype/rack/contact">Contact</a></li><li><a href="https://ayoubabed.xyz">Hire me</a></li><li><a href="https://github.com/Today20092">GitHub</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></footer>
 </div>
 
 <style is:global>

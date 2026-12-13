@@ -1,0 +1,106 @@
+---
+// PROTOTYPE: the remaining pages in the chosen design, Control Rack.
+import { getCollection, getEntry, render } from "astro:content";
+import { Icon } from "astro-icon/components";
+import { siteConfig } from "../site-config";
+import Video from "./Video.astro";
+import { tools, videos, guides, youtube } from "./data";
+import normal from "../content/blog/false-color-lut-generator/rec709.jpg";
+const { page } = Astro.props;
+const by = Object.fromEntries(tools.map((t) => [t.id, t]));
+const jobs = [["lut", "Check my exposure", "blue"], ["clean", "Remove microphone bleed", "green"], ["archive", "Shrink finished projects", "red"], ["bitrate", "Plan file sizes", ""], ["rate", "Pick export settings", ""], ["waft", "Send files to someone", ""], ["time", "Track editing time", ""], ["cut", "Collect feedback on a cut", ""]];
+const gear = await getCollection("gear");
+const cats = ["Camera", "Lens", "Lights", "Audio", "Accessories"];
+const plural: Record<string, string> = { Camera: "Cameras", Lens: "Lenses" };
+const kits = [
+  ["vlogs", "Vlogs", "A camera, a wide lens and a compact mic.", ["lumix-s5iix", "sigma-16-28mm", "deity-v-mic-d4"]],
+  ["video", "Indoor video", "The camera and wide zoom, with my key light and mic.", ["lumix-s5iix", "sigma-16-28mm", "amaran-60xs", "deity-v-mic-d4"]],
+  ["portraits", "Portraits", "My camera and 85mm lens. Two pieces to start with.", ["lumix-s5iix", "sigma-85mm"]],
+  ["events", "Events", "My camera and both lenses, for wide shots and portraits.", ["lumix-s5iix", "sigma-16-28mm", "sigma-85mm"]],
+] as const;
+const g = (id: string) => gear.find((x) => x.id === id);
+const owned = gear.filter((x) => x.data.status === "current").sort((a, b) => cats.indexOf(a.data.category) - cats.indexOf(b.data.category));
+const alt = gear.filter((x) => x.data.status === "recommended");
+const wish = gear.filter((x) => x.data.status === "considering");
+const item = (await getEntry("gear", "zoom-f8n-pro"))!;
+const { Content } = await render(item);
+const related = owned.filter((x) => x.data.category === item.data.category && x.id !== item.id).slice(0, 3);
+---
+{page === "tools" && <>
+  <header class="unit plain page-head"><h1>What do you need to do?</h1><p>Every tool is free. A green light means it's ready to use.</p></header>
+  <section class="unit plain jobs-wrap" aria-label="Tools by job"><ul class="jobs">{jobs.map(([id, job, color]) => { const t = by[id]; return <li class={color}><h2>{job}</h2><div><h3><a href={id === "lut" ? "/prototype/rack/tool" : t.href}>{t.name}</a></h3><p>{t.line}</p></div><span class:list={["lamp", { amber: t.early }]}>{t.early ? `Early. ${t.runs}` : t.runs}</span></li>; })}</ul></section>
+  <section class="unit dark two"><div><h2>Something broken?</h2><p>Report it on the tool's GitHub page, or email me if you don't use GitHub.</p></div><p class="keys"><a class="key" href="https://github.com/Today20092">Find it on GitHub</a><a class="key" href="/prototype/rack/contact">Email me</a></p></section>
+</>}
+{page === "videos" && <>
+  <section class="unit dark watch"><div class="page-head in"><h1>Videos</h1><p>How the tools work, and what I've learned shooting and editing for clients.</p></div>
+    <article class="feature"><Video {...videos[2]} /><div><h2>{videos[2].title}</h2><p>Start here if you edit podcasts.</p><a class="key" href={by.clean.href}>Get CleanSlate</a></div></article></section>
+  <section class="unit dark"><div class="head"><h2>Latest</h2><a class="key" href={youtube}><Icon name="mdi:youtube" />Subscribe on YouTube</a></div><div class="vids even">{videos.map((v) => <article><Video {...v} /><h3>{v.title}</h3><p>{v.date}</p></article>)}</div></section>
+</>}
+{page === "guides" && <>
+  <header class="unit green page-head"><h1>Guides</h1><p>Written steps for problems I've had to solve myself.</p></header>
+  <section class="unit plain jobs-wrap" aria-label="All guides"><ul class="log">{guides.map((x) => <li><a href="/prototype/rack/guide"><strong>{x.title}</strong><span>{x.about}</span><time>{x.date}</time></a></li>)}</ul></section>
+</>}
+{page === "gear" && <>
+  <section class="unit blue kit" data-kits><div class="page-head in"><h1>The gear I use</h1><p>Pick what you're shooting and I'll show you the kit I'd take from my own shelf.</p></div>
+    <fieldset class="modes"><legend>I'm shooting</legend>{kits.map(([id, n], i) => <label><input type="radio" name="kit" value={id} checked={i === 0} /><span>{n}</span></label>)}</fieldset>
+    {kits.map(([id, , copy, items], i) => <div class="panel kit-items" data-kit={id} hidden={i > 0}><p>{copy}</p><ul>{items.map((x) => g(x)).filter(Boolean).map((x) => <li><a href="/prototype/rack/item"><img src={x!.data.imageUrl} alt="" width="300" height="300" loading="lazy" /><strong>{x!.data.title}</strong></a></li>)}</ul></div>)}
+    <p class="note">Starting points, not complete shopping lists. Check mounts, batteries and audio connections before you buy.</p></section>
+  <section class="unit plain" data-shelf><h2>Everything on the shelf</h2>
+    <search class="finder"><label>Search gear<input type="search" data-q placeholder="Sigma, microphone, light" /></label><fieldset class="modes"><legend class="vh">Category</legend>{["All", ...cats].map((c, i) => <label><input type="radio" name="cat" value={i ? c : ""} checked={!i} /><span>{plural[c] ?? c}</span></label>)}</fieldset></search>
+    <p role="status" data-count>{owned.length} pieces I own and use</p>
+    <ul class="shelfgrid">{owned.map((x) => <li data-item={`${x.data.title} ${x.data.specs ?? ""} ${x.data.category}`.toLowerCase()} data-cat={x.data.category}><a href="/prototype/rack/item"><img src={x.data.imageUrl} alt="" width="300" height="300" loading="lazy" /><h3>{x.data.title}</h3><p>{x.data.specs}</p></a></li>)}</ul>
+    <p class="empty" data-empty hidden>Nothing matches. <button class="key" type="button" data-reset>Clear the search</button></p>
+    <p class="note">Links to Amazon are affiliate links. As an Amazon Associate I earn from qualifying purchases.</p></section>
+  {alt.length > 0 && <section class="unit plain"><h2>Other good options</h2><p>I suggest these, but they aren't in my kit.</p><ul class="shelfgrid">{alt.map((x) => <li><a href="/prototype/rack/item"><img src={x.data.imageUrl} alt="" width="300" height="300" loading="lazy" /><h3>{x.data.title}</h3><p>{x.data.specs}</p></a></li>)}</ul></section>}
+  {wish.length > 0 && <section class="unit plain"><h2>On my wishlist</h2><p>I don't own {wish.length === 1 ? "this" : "these"} yet.</p><ul class="shelfgrid">{wish.map((x) => <li><a href="/prototype/rack/item"><img src={x.data.imageUrl} alt="" width="300" height="300" loading="lazy" /><h3>{x.data.title}</h3><p>{x.data.specs}</p></a></li>)}</ul></section>}
+</>}
+{page === "item" && <>
+  <section class="unit plain two product"><img src={item.data.imageUrl} alt={item.data.title} width="900" height="900" /><div><h1>{item.data.title}</h1><p class="spec"><span class="lamp">In my kit</span>{item.data.specs}</p><p>{item.data.note}</p><a class="key main" href={item.data.amazonLink} rel="sponsored noopener">See it on Amazon</a><p class="note">Affiliate link. As an Amazon Associate I earn from qualifying purchases. Check the exact model and price before you order.</p></div></section>
+  <div class="unit plain"><article class="prose narrow"><Content /></article></div>
+  <section class="unit plain"><h2>More audio gear</h2><ul class="shelfgrid">{related.map((x) => <li><a href="/prototype/rack/item"><img src={x.data.imageUrl} alt="" width="300" height="300" loading="lazy" /><h3>{x.data.title}</h3><p>{x.data.specs}</p></a></li>)}</ul></section>
+</>}
+{page === "about" && <>
+  <section class="unit green two me"><div class="screen"><img src={normal.src} alt="Ayoub on camera at home" width="1920" height="1013" /></div><div><h1>I'm Ayoub.</h1><p>I'm a videographer in Tampa. I film, record and edit, and I build the software my own work needs.</p><p>Alpha Bravo Media is where I give those tools away and explain how I use them.</p></div></section>
+  <section class="unit plain"><h2>What you'll find here</h2><ul class="slots">{[["Tools", "Free software for exposure, podcast audio, archiving and export.", "/prototype/rack/tools"], ["Videos", "Each tool in use, plus DaVinci Resolve, cameras and live sound.", "/prototype/rack/videos"], ["Guides", "Written steps, with the settings I use.", "/prototype/rack/guides"], ["Gear", "What I own, what each piece is for, and kits to start from.", "/prototype/rack/gear"]].map(([n, d, h]) => <li><a href={h}><h3>{n}</h3><p>{d}</p></a></li>)}</ul></section>
+  <section class="unit dark two"><div><h2>How the tools get made</h2><p>I write them with AI coding agents, then review and ship them myself. The code is public, so you can check it or change it.</p></div><p class="keys"><a class="key" href="https://github.com/Today20092">See the code</a><a class="key" href="https://ayoubabed.xyz">Hire me for video work</a></p></section>
+</>}
+{page === "contact" && <>
+  <section class="unit blue two contact"><div><h1>Ask me something</h1><p>Questions about a tool, a guide or a video are welcome.</p></div><p class="keys"><a class="key main" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></p></section>
+  <section class="unit plain"><h2>Pick the right line</h2><ul class="slots">{[["A tool isn't working", "Open an issue on its GitHub page, so others can see the fix.", "https://github.com/Today20092"], ["A question about a video", "Comment on YouTube. Someone else probably has the same one.", youtube], ["You need a videographer", "My paid work and quote form are on my personal site.", "https://ayoubabed.xyz"]].map(([n, d, h]) => <li><a href={h}><h3>{n}</h3><p>{d}</p></a></li>)}</ul></section>
+</>}
+{page === "missing" && <section class="unit blue two lost"><div class="screen bars" role="img" aria-label="Television color bars">{["#c4c4c4", "#c4c200", "#00c2c4", "#00c400", "#c400c2", "#c40000", "#0000c4"].map((c) => <i style={`background:${c}`} />)}</div><div><h1>No signal on this page</h1><p>The address may be old or mistyped. The tools and guides are still where you'd expect.</p><p class="keys"><a class="key main" href="/prototype/rack/tools">See the tools</a><a class="key" href="/prototype/rack/guides">Read the guides</a></p></div></section>}
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-kits]").forEach((k) => k.addEventListener("change", (e) => { const v = (e.target as HTMLInputElement).value; k.querySelectorAll<HTMLElement>("[data-kit]").forEach((p) => (p.hidden = p.dataset.kit !== v)); }));
+  document.querySelectorAll<HTMLElement>("[data-shelf]").forEach((s) => {
+    const q = s.querySelector<HTMLInputElement>("[data-q]")!, items = [...s.querySelectorAll<HTMLElement>("[data-item]")];
+    const run = () => { const cat = s.querySelector<HTMLInputElement>("[name=cat]:checked")!.value, words = q.value.trim().toLowerCase(); let n = 0;
+      items.forEach((i) => { const ok = i.dataset.item!.includes(words) && (!cat || i.dataset.cat === cat); i.hidden = !ok; if (ok) n++; });
+      s.querySelector("[data-count]")!.textContent = n === items.length ? `${n} pieces I own and use` : `${n} of ${items.length} pieces`; s.querySelector<HTMLElement>("[data-empty]")!.hidden = n > 0; };
+    s.addEventListener("input", run);
+    s.querySelector<HTMLButtonElement>("[data-reset]")!.onclick = () => { q.value = ""; s.querySelector<HTMLInputElement>("[name=cat]")!.checked = true; run(); q.focus(); };
+  });
+</script>
+<style is:global>
+body.rack{
+  [hidden]{display:none!important}
+  .page-head h1,.two h1{font-size:clamp(2.6rem,6vw,5.2rem)}.page-head p{font-size:1.2rem;margin-top:.9rem;max-width:38rem}.page-head.in{margin-bottom:2rem}
+  .jobs-wrap{padding-inline:clamp(.6rem,1.4vw,1.2rem);padding-block:2.2rem clamp(.6rem,1.4vw,1.2rem)}
+  .jobs li{position:relative;display:grid;grid-template-columns:1.1fr 1.5fr 15rem;gap:.4rem 2.5rem;align-items:center;padding:1.3rem clamp(1rem,2.6vw,2.4rem);background:var(--metal2);border-radius:5px;margin-bottom:.35rem}.jobs li:is(.blue,.green,.red){background:var(--p);padding-block:2rem}.jobs h2{font-size:clamp(1.4rem,2.1vw,1.9rem);margin:0!important}.jobs li:is(.blue,.green,.red) h2{font-size:clamp(1.7rem,2.9vw,2.6rem)}.jobs h3{font-size:1.25rem}.jobs h3 a{text-decoration:none}.jobs h3 a::after{content:"";position:absolute;inset:0;border-radius:5px}.jobs li:hover h3 a{text-decoration:underline}.jobs .lamp{margin:0;padding:0}.jobs p{color:var(--soft)}
+  .jobs h3 a:focus-visible{outline:0}.jobs li:has(a:focus-visible){outline:3px solid var(--ink);outline-offset:-5px}
+  :is(.blue,.green,.red) .lamp::before{background:#8dffb5}
+  .keys{display:flex;flex-wrap:wrap;gap:.9rem}.two .keys .key{margin:0}
+  .feature{display:grid;grid-template-columns:1.9fr 1fr;gap:clamp(1.4rem,3.5vw,3.5rem);align-items:center}.feature .video{border-radius:8px}.feature h2{font-size:clamp(1.7rem,2.9vw,2.7rem);margin-bottom:.8rem}.feature .key{margin-top:1.3rem}.watch{margin-bottom:.4rem}
+  .vids.even{grid-template-columns:repeat(3,1fr)}
+  .kit{display:grid;gap:1.3rem}.kit .page-head{margin:0}.kit-items>p{font-size:1.15rem;width:100%}.kit-items ul{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;width:100%}.kit-items a{text-decoration:none;display:block}.kit-items a:hover strong{text-decoration:underline}.kit-items img,.shelfgrid img,.product>img{background:#fff;aspect-ratio:1;object-fit:contain;padding:1rem;width:100%;border-radius:6px}.kit-items strong{display:block;font-weight:600;line-height:1.25;margin-top:.6rem}
+  .note{font-size:1rem!important;color:var(--soft)}
+  fieldset{min-width:0;position:relative}legend.vh{left:0;margin:0}
+  .finder{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:end;margin-bottom:1rem}.finder>label{font-weight:600;display:grid;gap:.35rem;flex:1 1 15rem;max-width:24rem}.finder input[type=search]{height:2.9rem;border:1px solid var(--soft);border-radius:5px;background:light-dark(#fff,#14181b);padding:0 .9rem;font-weight:400}.finder ::placeholder{color:var(--soft);opacity:1}
+  .shelfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr));gap:1.6rem 1rem;margin:1.2rem 0 2rem}.shelfgrid a{display:block;text-decoration:none}.shelfgrid a:hover h3{text-decoration:underline}.shelfgrid h3{font-size:1.2rem;line-height:1.15;margin:.7rem 0 .25rem}.shelfgrid p{color:var(--soft);font-size:1rem;line-height:1.4}
+  .product{grid-template-columns:1fr 1.2fr}.product h1{font-size:clamp(2.3rem,4.6vw,4rem)}.product .lamp{margin:0 0 .5rem;padding:0;color:var(--ink)}.product>img{max-width:32rem;padding:2.2rem}.narrow{max-width:44rem;margin:auto}
+  .me .screen img{width:100%;border-radius:3px}.me p{font-size:1.25rem}
+  .bars{display:flex;aspect-ratio:16/9}.bars i{flex:1}.lost{min-height:70vh}.lost .keys{margin-top:1.6rem}
+  .contact .key.main{font-size:clamp(1rem,1.6vw,1.3rem)}
+  @media(max-width:900px){.jobs li{grid-template-columns:1fr}.feature,.product{grid-template-columns:minmax(0,1fr)}.vids.even,.kit-items ul{grid-template-columns:1fr 1fr}.shelfgrid{grid-template-columns:1fr 1fr}.finder .modes label{flex:1 1 30%}.finder .modes span,.kit .modes span{border-radius:5px!important;margin:0 .15rem .45rem}.kit .modes label{flex:1 1 45%}}
+}
+</style>

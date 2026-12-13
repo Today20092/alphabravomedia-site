@@ -1,12 +1,12 @@
 ---
 // PROTOTYPE: three designs to compare. Dev server only; production builds no pages here.
 import { getEntry, render } from "astro:content";
-import { designs, pages } from "../../../prototype/data";
+import { designs, pages, morePages } from "../../../prototype/data";
 import Chart from "../../../prototype/Chart.astro";
 import Rack from "../../../prototype/Rack.astro";
 import Shelf from "../../../prototype/Shelf.astro";
 import "../../../prototype/base.css";
-export const getStaticPaths = () => import.meta.env.PROD ? [] : designs.flatMap((d) => pages.map((p) => ({ params: { design: d.id, page: p.id } })));
+export const getStaticPaths = () => import.meta.env.PROD ? [] : designs.flatMap((d) => [...pages, ...(d.id === "rack" ? morePages : [])].map((p) => ({ params: { design: d.id, page: p.id } })));
 const { design, page } = Astro.params;
 const entry = await getEntry("blog", "free-film-color-spektrafilm-lumix");
 const { Content, headings } = await render(entry!);
@@ -27,7 +27,7 @@ const link = (d: string, p: string) => `/prototype/${d}/${p}`;
     <a class="skip" href="#main">Skip to content</a>
     <View page={page} title={entry!.data.title} headings={headings.filter((h) => h.depth === 2)}><Content /></View>
     <nav class="switcher" aria-label="Preview switcher">
-      <div>{designs.map((d) => <a href={link(d.id, page!)} aria-current={d.id === design ? "page" : undefined} title={d.label}><b>{d.label.slice(0, 1)}</b><span>{d.label.slice(2)}</span></a>)}</div>
+      <div>{designs.map((d) => <a href={link(d.id, pages.some((p) => p.id === page) ? page! : "home")} aria-current={d.id === design ? "page" : undefined} title={d.label}><b>{d.label.slice(0, 1)}</b><span>{d.label.slice(2)}</span></a>)}</div>
       <div>{pages.map((p) => <a href={link(design!, p.id)} aria-current={p.id === page ? "page" : undefined}>{p.label}</a>)}</div>
     </nav>
     <script>import "../../../prototype/client";</script>
