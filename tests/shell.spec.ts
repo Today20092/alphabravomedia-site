@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
 const scheme = () => getComputedStyle(document.documentElement).colorScheme;
@@ -26,6 +27,12 @@ test("the theme follows the device until the visitor switches it, then stays", a
 });
 
 test("search works by keyboard and returns focus to its button", async ({ page }) => {
+  // The local server ignores public/_headers, and its security policy can block search on the real site.
+  const policy = readFileSync("public/_headers", "utf8").match(/Content-Security-Policy: (.*)/)![1].replace("upgrade-insecure-requests", "");
+  await page.route("**/privacy/", async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, headers: { ...response.headers(), "content-security-policy": policy } });
+  });
   await page.goto("/privacy/");
   const button = page.getByRole("button", { name: "Search", exact: true });
   const dialog = page.getByRole("dialog", { name: "Search" });
