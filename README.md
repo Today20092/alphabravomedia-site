@@ -24,6 +24,15 @@ The first `pnpm check` on a computer also needs `pnpm exec playwright install ch
 
 The exact rules are in [`src/content.config.ts`](src/content.config.ts). Contact details and social links are in [`src/site-config.ts`](src/site-config.ts).
 
+### Videos
+
+[`src/data/videos.json`](src/data/videos.json) lists the channel's full-length videos. A [scheduled job](.github/workflows/refresh-videos.yml) checks YouTube every six hours, adds new videos, updates changed titles and leaves Shorts out. Don't edit the list by hand. It only sees the 15 latest uploads, and it never removes a video: if you delete one on YouTube, delete it from the list too.
+
+Choose videos here; the job never changes these:
+
+- Featured video and each tool's video: [`src/data/video-picks.json`](src/data/video-picks.json)
+- A guide's video: `youtubeId` at the top of that guide
+
 When an address changes or a page goes away, add a line to [`public/_redirects`](public/_redirects).
 
 ## Publish
