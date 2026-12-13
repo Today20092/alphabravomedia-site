@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import RevampPrototype from "../components/RevampPrototype";
 import { getCollection } from "astro:content";
 import { siteConfig } from "../site-config";
 import lutImage from "../content/blog/false-color-lut-generator/LUT Example.jpg";
@@ -10,11 +9,7 @@ const articles = (await getCollection("blog")).sort((a,b) => b.data.pubDate.valu
   title: article.data.title, description: article.data.description, href: `${base}blog/${article.id.replace(/\/index$/, "")}`,
   date: article.data.pubDate.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }),
 }));
-const showPrototype = import.meta.env.DEV && Astro.url.searchParams.get("prototype") === "revamp";
-const variant = Astro.url.searchParams.get("variant");
-const initialVariant = variant === "B" || variant === "C" ? variant : "A";
 ---
-{showPrototype ? <html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" /><title>Alpha Bravo Media | Homepage prototype</title></head><body><RevampPrototype articles={articles} image={lutImage.src} initialVariant={initialVariant} client:load /></body></html> :
 <BaseLayout title="Alpha Bravo Media | Video guides, tools and gear" description="Practical video guides, DaVinci Resolve workflows, exposure tools, and equipment notes from Ayoub at Alpha Bravo Media.">
   <section class="proto-hero proto-editorial">
     <div><p class="proto-byline">Video, editing &amp; the creative process</p><h1>Make something<br /><em>worth watching.</em></h1><p class="proto-intro">A journal for curious creators. Practical video guides, useful tools, and notes on the gear I use.</p><div class="proto-actions"><a class="channel-button channel-button-primary" href={channel}>Watch on YouTube ↗</a><a class="channel-button" href="#notes">Explore the guides ↓</a></div></div>
@@ -28,4 +23,4 @@ const initialVariant = variant === "B" || variant === "C" ? variant : "A";
     <a class="proto-resource proto-video" href={`${base}resources`}><span>Tools &amp; guides</span><h3>Find your<br />next workflow.</h3><p>Explore the resources behind the articles.</p></a>
   </div><p class="proto-disclosure">Some gear links are affiliate links. I may earn a commission from qualifying purchases.</p></section>
   <section class="proto-watch proto-section"><p>Keep exploring.</p><h2>See you in<br /><em>the next video.</em></h2><a class="channel-button channel-button-primary" href={channel}>Watch Alpha Bravo Media ↗</a></section>
-</BaseLayout>}
+</BaseLayout>

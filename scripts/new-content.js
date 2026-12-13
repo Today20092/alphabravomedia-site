@@ -19,11 +19,10 @@ function slugify(text) {
 
 async function main() {
     console.log('\n🌟 Create New Content 🌟');
-    console.log('1. Portfolio');
-    console.log('2. Blog');
-    console.log('3. Gear');
+    console.log('1. Blog');
+    console.log('2. Gear');
 
-    const choice = await rl.question('Select a content type (1, 2, or 3): ');
+    const choice = await rl.question('Select a content type (1 or 2): ');
 
     let folder, frontmatter;
     const title = await rl.question('Enter the title: ');
@@ -31,22 +30,7 @@ async function main() {
     let isFolderBased = false;
     const dateStr = new Date().toISOString().split('T')[0];
 
-    if (choice === '1' || choice.toLowerCase() === 'portfolio') {
-        folder = 'portfolio';
-        isFolderBased = true;
-        frontmatter = `---
-title: "${title}"
-clientName: ""
-videoId: ""
-category: "Podcast"
-gearUsed: []
----
-
-# ${title}
-
-Write about the project here...
-`;
-    } else if (choice === '2' || choice.toLowerCase() === 'blog') {
+    if (choice === '1' || choice.toLowerCase() === 'blog') {
         folder = 'blog';
         isFolderBased = true;
         frontmatter = `---
@@ -59,7 +43,7 @@ tags: []
 
 Write your blog post here...
 `;
-    } else if (choice === '3' || choice.toLowerCase() === 'gear') {
+    } else if (choice === '2' || choice.toLowerCase() === 'gear') {
         folder = 'gear';
         isFolderBased = false;
         frontmatter = `---
