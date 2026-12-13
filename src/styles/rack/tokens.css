@@ -38,6 +38,7 @@
   --shade: #00000055;
   --shade-soft: #00000044;
   --well: #0b0f12;
+  --color-bars: linear-gradient(90deg, #c4c4c4 0 14.3%, #c4c200 0 28.6%, #00c2c4 0 42.9%, #00c400 0 57.2%, #c400c2 0 71.5%, #c40000 0 85.8%, #0000c4 0);
   --field: light-dark(#ffffff, #14181b);
   --product: #ffffff; /* behind product photos, which have white backgrounds */
   --bezel: #14191c;

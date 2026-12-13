@@ -61,6 +61,18 @@ body { background: var(--room); color: var(--ink); font: 400 var(--text-body)/1.
   .modes.loose label span { border: 0; border-radius: var(--radius); }
 }
 
+/* Picture in a monitor frame. */
+.screen { position: relative; overflow: hidden; border: clamp(0.5rem, 1vw, 0.9rem) solid var(--bezel); border-radius: 10px; background: var(--well); }
+.screen :is(img, canvas) { display: block; width: 100%; height: auto; border-radius: 3px; }
+
+/* Grid of linked cards: <ul class="slots"><li><a><h3>Name</h3><p>Text</p></a></li></ul> */
+.slots { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr)); gap: 0.4rem; }
+.slots a { display: flex; flex-direction: column; gap: 0.5rem; height: 100%; padding: 1.3rem; background: var(--metal-low); border-radius: var(--radius); text-decoration: none; }
+.slots a:hover h3 { text-decoration: underline; }
+.slots h3 { font-size: 1.45rem; }
+.slots p { color: var(--soft); }
+.slots .lamp { margin-top: auto; padding-top: 0.6rem; }
+
 /* Recessed panel that holds a small demo, with an optional note. */
 .panel { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; padding: clamp(1rem, 2vw, 1.6rem); border-radius: var(--radius-large); background: var(--recess); box-shadow: inset 0 1px 4px var(--shade); }
 .panel small { margin-left: auto; font-size: var(--text-small); color: var(--soft); }
