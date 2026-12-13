@@ -1,110 +1,73 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getCollection, render } from "astro:content";
-import { YouTube } from "@astro-community/astro-embed-youtube";
-import { Icon } from "astro-icon/components";
+import { getCollection, getEntry, render } from "astro:content";
+import GuideContents from "../../components/rack/GuideContents.astro";
+import ImageViewer from "../../components/rack/ImageViewer.astro";
+import SectionLinks from "../../components/rack/SectionLinks.astro";
+import Video from "../../components/rack/Video.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { videos } from "../../lib/videos";
 import { siteConfig } from "../../site-config";
-import ArticleReadingTools from "../../components/ArticleReadingTools.astro";
-import ArticleExtras from "../../components/ArticleExtras.astro";
-import "../../styles/article-reader.css";
-import "../../styles/typeset.css";
-import "../../styles/blog.css";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog");
-  return posts.map((post) => ({
-    params: { slug: post.id },
-    props: { post },
-  }));
+  return (await getCollection("blog")).map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
 }
 
-const { post } = Astro.props;
-const { Content, headings } = await render(post);
-const sections = headings.filter(heading => heading.depth === 2 && heading.slug !== "footnote-label");
-const contents = sections.map(heading => {
-  const start = headings.indexOf(heading) + 1;
-  const next = headings.findIndex((item, index) => index >= start && item.depth === 2);
-  return { ...heading, children: headings.slice(start, next < 0 ? undefined : next).filter(item => item.depth === 3) };
-});
-
-const rawBase = import.meta.env.BASE_URL;
-const base = rawBase.endsWith("/") ? rawBase : rawBase + "/";
-const articleOgImage = post.data.image?.src ??
-  (post.data.youtubeId
-    ? `https://img.youtube.com/vi/${post.data.youtubeId}/maxresdefault.jpg`
-    : undefined);
+const { guide } = Astro.props;
+const { title, description, pubDate, youtubeId, tags, image } = guide.data;
+const { Content, headings } = await render(guide);
+const tool = guide.data.tool && (await getEntry(guide.data.tool));
+const ogImage = image?.src ?? (youtubeId && `https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`);
 ---
 
-<BaseLayout
-  title={`${post.data.title} | Alpha Bravo Media`}
-  description={post.data.description}
-  ogImage={articleOgImage}
-  ogImageAlt={articleOgImage && post.data.title}
+<SiteLayout
+  title={`${title} | Alpha Bravo Media`}
+  {description}
+  {ogImage}
+  ogImageAlt={ogImage && title}
   ogType="article"
   author={siteConfig.founderName}
-  publishedTime={post.data.pubDate.toISOString()}
+  publishedTime={pubDate.toISOString()}
 >
-  <ArticleReadingTools />
-  <ArticleExtras />
-  <article
-    data-pagefind-body
-    class="site-section-hero article-reader site-shell--article"
-    itemscope
-    itemtype="https://schema.org/Article"
-  >
-    <span data-pagefind-meta="type" class="sr-only">Blog Post</span>
+  <article data-pagefind-body itemscope itemtype="https://schema.org/Article">
+    <span class="visually-hidden" data-pagefind-meta="type">Guide</span>
+    <header class="unit green page-head">
+      <p class="back"><a href="/blog/">All guides</a></p>
+      <h1 id="article-top" tabindex="-1" itemprop="headline">{title}</h1>
+      <p itemprop="description">{description}</p>
+      <p class="facts">
+        <time itemprop="datePublished" datetime={pubDate.toISOString()}>{pubDate.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time>
+        <span>By <a href="/about/" rel="author" itemprop="author">{siteConfig.founderName}</a></span>
+        {tags.length > 0 && <span>{tags.join(", ")}</span>}
+      </p>
+    </header>
 
-    <div class:list={["site-shell article-page--reader", { "has-contents": sections.length >= 2 }]}>
-      <a href={`${base}blog`} class="site-link inline-flex items-center gap-2 text-sm">
-        <Icon name="mdi:arrow-left" class="h-4 w-4" />
-        Back to Blog
-      </a>
-
-      <header class="site-page-header mt-8">
-        <div class="site-meta-row">
-          <time itemprop="datePublished" datetime={post.data.pubDate.toISOString()}>
-            {post.data.pubDate.toLocaleDateString("en-US", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-              timeZone: "UTC",
-            })}
-          </time>
-          <a href={`${base}about`} rel="author" itemprop="author" class="site-link">
-            By {siteConfig.founderName}
-          </a>
-        </div>
-        <h1 id="article-top" tabindex="-1" itemprop="headline" class="site-page-title max-w-4xl">{post.data.title}</h1>
-        <p itemprop="description" class="site-page-copy text-lg">{post.data.description}</p>
-        {post.data.tags.length > 0 && (
-          <div class="flex flex-wrap gap-3">
-            {post.data.tags.map((tag: string) => (
-              <span class="site-chip site-chip-muted">{tag}</span>
-            ))}
-          </div>
-        )}
-      </header>
-
-      {post.data.youtubeId && (
-        <div class="site-card mb-12 overflow-hidden">
-          <div class="site-card-media aspect-video">
-            <YouTube
-              id={post.data.youtubeId}
-              class="m-0 w-full aspect-video"
-              poster="maxresdefault"
-            />
-          </div>
-        </div>
-      )}
-
-      {sections.length >= 2 && <div class="article-page_contents-rail"><details data-pagefind-ignore class="article-page_contents"><summary class="article-page_contents-toggle"><Icon name="mdi:format-list-bulleted" class="size-5" /><span id="article-contents-title">On this page</span><Icon name="mdi:chevron-down" class="size-4" /></summary><nav aria-labelledby="article-contents-title" class="article-page_contents-nav"><div class="article-page_contents-track" aria-hidden="true"><span></span></div><ul class="article-page_contents-list">{contents.map(({slug, text, children}) => <li data-contents-section={slug}><a href={`#${slug}`} data-contents-link class="article-page_contents-link">{text}</a>{children.length > 0 && <ul class="article-page_contents-children">{children.map(child => <li><a href={`#${child.slug}`} data-contents-link class="article-page_contents-link">{child.text}</a></li>)}</ul>}</li>)}</ul></nav></details></div>}
-
-      <div id="article-body"
-        class="typeset typeset-blog"
-      >
-        <Content />
+    <div class="unit body">
+      <GuideContents {headings} />
+      <div>
+        {youtubeId && <div class="watch"><Video id={youtubeId} title={videos.find(({ id }) => id === youtubeId)?.title ?? title} eager /></div>}
+        <div id="article-body" class="prose"><Content /></div>
       </div>
-
     </div>
   </article>
-</BaseLayout>
+
+  {tool && (
+    <section class:list={["unit next", tool.data.plate ?? "blue"]}>
+      <div><h2>Try {tool.data.name}</h2><p>{tool.data.summary}</p></div>
+      <p class="keys"><a class="key main" href={tool.data.action.href}>{tool.data.action.label}</a><a class="key" href={`/tools/${tool.id}/`}>How it works</a></p>
+    </section>
+  )}
+  <SectionLinks />
+  <ImageViewer />
+</SiteLayout>
+
+<style>
+  header h1 { max-width: 22ch; font-size: clamp(2.4rem, 5.4vw, 4.8rem); }
+  .back { margin-bottom: 1rem; }
+  .facts { display: flex; flex-wrap: wrap; gap: 0.3rem 1.6rem; }
+  .page-head .facts { font-size: 1rem; }
+  .body { display: grid; grid-template-columns: 16rem minmax(0, var(--width-prose)); gap: 2.5rem clamp(2rem, 7vw, 7rem); }
+  .watch { margin-bottom: 2rem; }
+  .next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem 3rem; }
+  .next h2 { margin-bottom: 0.6rem; }
+  @media (max-width: 1000px) { .body { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; } }
+</style>

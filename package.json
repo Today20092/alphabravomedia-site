@@ -10,8 +10,8 @@
     "audit:contrast": "node scripts/audit-contrast.mjs",
     "new": "node scripts/new-content.js",
     "check": "pnpm check:colors && pnpm build && pnpm check:built",
-    "check:built": "node scripts/check-article-reader.mjs && node scripts/check-informational-home.mjs && node scripts/check-resources-gear.mjs && node scripts/check-route-retirement.mjs && playwright test",
-    "check:colors": "node scripts/check-raw-colors.mjs --tokens src/styles/rack/tokens.css src/styles/rack src/components/rack src/components/Seo.astro src/layouts/SiteLayout.astro src/pages/privacy.astro src/pages/terms.astro src/pages/publisher.astro src/pages/tools src/pages/videos.astro src/pages/index.astro"
+    "check:built": "node scripts/check-informational-home.mjs && node scripts/check-resources-gear.mjs && node scripts/check-route-retirement.mjs && playwright test",
+    "check:colors": "node scripts/check-raw-colors.mjs --tokens src/styles/rack/tokens.css src/styles/rack src/components/rack src/components/Seo.astro src/layouts/SiteLayout.astro src/pages/privacy.astro src/pages/terms.astro src/pages/publisher.astro src/pages/tools src/pages/videos.astro src/pages/index.astro src/pages/blog"
   },
   "dependencies": {
     "@astro-community/astro-embed-youtube": "^0.5.10",

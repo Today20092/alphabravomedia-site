@@ -38,6 +38,8 @@ Shared parts are classes in [`src/styles/rack/rack.css`](../src/styles/rack/rack
 
 `<ExposureDemo>` is the false color demo: a whole faceplate, with a slot for the text and one for the action.
 
+`<GuideList limit />` lists the guides, newest first. `GuideContents`, `SectionLinks` and `ImageViewer` add the reading tools to a guide; `<Gallery images />` is for pictures inside one.
+
 `<Video id title />` from `src/components/rack/Video.astro` shows a YouTube video that loads only when pressed.
 
 Use native elements: `<button>`, `<a>`, `<input type="range">`, `<input type="checkbox">`, `<dialog>`, `<details>`.

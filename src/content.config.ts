@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -10,6 +10,7 @@ const blog = defineCollection({
     pubDate: z.coerce.date(),
     description: z.string(),
     youtubeId: z.string().optional(),
+    tool: reference('tools').optional(),
     tags: z.array(z.string()).default([]),
     image: image().optional(),
   }),

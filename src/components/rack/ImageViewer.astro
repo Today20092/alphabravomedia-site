@@ -1,0 +1,76 @@
+---
+// Makes every picture in a guide open large, with zoom.
+import { Icon } from "astro-icon/components";
+---
+
+<dialog aria-labelledby="viewer-title" data-viewer data-pagefind-ignore>
+  <div class="bar">
+    <h2 id="viewer-title">Enlarged image</h2>
+    <button type="button" class="key" aria-pressed="false" data-zoom>Zoom in</button>
+    <button type="button" class="key" aria-label="Close image" data-close><Icon name="mdi:close" size={24} /></button>
+  </div>
+  <div class="view" tabindex="0" role="group" aria-label="Image. When zoomed in, scroll, drag or use the arrow keys to look around."><img alt="" /></div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("[data-viewer]")!;
+  const view = dialog.querySelector<HTMLElement>(".view")!;
+  const large = dialog.querySelector("img")!;
+  const button = dialog.querySelector<HTMLElement>("[data-zoom]")!;
+
+  // x and y say which part of the picture to show, from 0 to 1.
+  const lookAt = (x: number, y: number) => view.scrollTo((view.scrollWidth - view.clientWidth) * x, (view.scrollHeight - view.clientHeight) * y);
+  const zoom = (on: boolean, x = 0.5, y = 0.5) => {
+    view.toggleAttribute("data-zoomed", on);
+    button.setAttribute("aria-pressed", String(on));
+    button.textContent = on ? "Zoom out" : "Zoom in";
+    lookAt(x, y);
+  };
+  const isOn = () => view.hasAttribute("data-zoomed");
+
+  document.querySelectorAll<HTMLImageElement>("#article-body img").forEach((picture) => {
+    if (picture.closest("a")) return;
+    const opener = Object.assign(document.createElement("button"), { type: "button", className: "enlarge" });
+    opener.setAttribute("aria-label", `Enlarge image: ${picture.alt}`);
+    opener.setAttribute("aria-haspopup", "dialog");
+    picture.replaceWith(opener);
+    opener.append(picture);
+    opener.addEventListener("click", () => {
+      large.src = picture.currentSrc || picture.src;
+      large.alt = picture.alt;
+      zoom(false);
+      dialog.showModal();
+      opener.blur();
+      button.focus();
+      dialog.addEventListener("close", () => opener.focus({ preventScroll: true }), { once: true });
+    });
+  });
+
+  button.addEventListener("click", () => zoom(!isOn()));
+  large.addEventListener("click", (event) => {
+    const { left, top, width, height } = large.getBoundingClientRect();
+    zoom(!isOn(), (event.clientX - left) / width, (event.clientY - top) / height);
+  });
+  view.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" || !isOn()) return; // touch drags the picture by itself
+    const { left, top, width, height } = view.getBoundingClientRect();
+    lookAt((event.clientX - left) / width, (event.clientY - top) / height);
+  });
+  dialog.querySelector("[data-close]")!.addEventListener("click", () => dialog.close());
+</script>
+
+<style is:global>
+  .enlarge { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .enlarge img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+</style>
+<style>
+  dialog { width: 100%; height: 100dvh; max-width: none; max-height: none; border: 0; padding: clamp(0.5rem, 2vw, 1.5rem); background: var(--well); color: var(--plate-ink); }
+  dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 1rem; }
+  .bar { display: flex; align-items: center; gap: 0.9rem; }
+  h2 { font-size: 1.25rem; margin-right: auto; }
+  .view { display: grid; overflow: auto; }
+  .view:focus-visible { outline: 3px solid var(--plate-ink); outline-offset: -3px; }
+  img { margin: auto; max-width: 100%; max-height: 100%; object-fit: contain; cursor: zoom-in; }
+  .view[data-zoomed] { display: block; }
+  .view[data-zoomed] img { width: 250%; max-width: none; max-height: none; cursor: zoom-out; }
+</style>

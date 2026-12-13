@@ -1,0 +1,42 @@
+---
+// Adds a "copy link" button to each heading of a guide.
+import { Icon } from "astro-icon/components";
+---
+
+<template id="section-link"><a class="section-link" data-pagefind-ignore><Icon name="mdi:link-variant" size={20} is:inline /></a></template>
+<p class="visually-hidden" role="status" data-pagefind-ignore data-copied></p>
+
+<script>
+  const template = document.querySelector<HTMLTemplateElement>("#section-link")!;
+  const status = document.querySelector<HTMLElement>("[data-copied]")!;
+  document.querySelectorAll<HTMLElement>("#article-body :is(h2, h3, h4)[id]").forEach((heading) => {
+    const link = template.content.firstElementChild!.cloneNode(true) as HTMLAnchorElement;
+    const name = heading.textContent;
+    link.href = `${location.pathname}#${heading.id}`;
+    link.title = `Copy link to ${name}`;
+    link.setAttribute("aria-label", link.title);
+    link.addEventListener("click", async (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      status.textContent = "";
+      try {
+        await navigator.clipboard.writeText(link.href);
+        status.textContent = `Link to ${name} copied.`;
+        link.dataset.done = "";
+        setTimeout(() => delete link.dataset.done, 2000);
+      } catch {
+        location.hash = heading.id;
+        status.textContent = "Copy this section's address from the address bar.";
+      }
+    });
+    heading.append(link);
+  });
+</script>
+
+<style is:global>
+  .section-link { display: inline-grid; place-items: center; width: 2rem; height: 2rem; margin-left: 0.3rem; vertical-align: middle; color: var(--soft); border-radius: var(--radius); }
+  .section-link:hover { color: var(--ink); background: var(--metal-low); }
+  .section-link[data-done] svg { display: none; }
+  .section-link[data-done]::before { content: "✓"; font-size: 1.2rem; line-height: 1; }
+  @media print { .section-link { display: none; } }
+</style>
