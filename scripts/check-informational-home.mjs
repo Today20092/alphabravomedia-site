@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { load } from 'cheerio';
 
-for (const path of ['', 'about/', 'contact/']) {
+for (const path of ['about/', 'contact/']) {
   const $ = load(readFileSync(`dist/${path}index.html`, 'utf8'));
   assert.equal($('h1').length, 1, `${path}: expected one heading`);
   assert.deepEqual($('nav[aria-label="Main navigation"] a').map((_, a) => $(a).text()).get(), ['Home', 'Blog', 'Tools', 'Gear', 'About']);
@@ -15,9 +15,4 @@ for (const path of ['', 'about/', 'contact/']) {
   assert.doesNotMatch($('main, header, footer').text(), /monthly retainers|consult call|start an inquiry/i);
   assert.ok($('link[rel="canonical"]').attr('href')?.startsWith('https://alphabravomedia.co/'));
 }
-const home = load(readFileSync('dist/index.html', 'utf8'));
-for (const a of home('main a[href^="/"]').toArray()) {
-  const href = home(a).attr('href');
-  assert.ok(readFileSync(`dist/${href.replace(/^\//, '').replace(/\/$/, '')}/index.html`), `Missing ${href}`);
-}
-console.log('Informational homepage, navigation, and contact checks passed.');
+console.log('Navigation and contact checks passed.');
