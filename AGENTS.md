@@ -1,6 +1,10 @@
 - static site, pushes to github, deploys to cloudflare pages: alphabravomedia.co
 - uses astro, shadcn, tailwind.
 
+## Building pages
+
+Before changing anything visitors see, read [the design system](docs/design-system.md). Before adding or moving files, read [the site structure](docs/site-structure.md).
+
 ## Git workflow
 
 For branches, worktrees, pull requests or merging, read [the Git workflow](docs/branch-workflow.md).

@@ -1,0 +1,74 @@
+/* Control Rack tokens. Every color on the site is defined here, with its light and dark value. */
+:root {
+  color-scheme: light dark;
+
+  /* Page and plain faceplates */
+  --room: light-dark(#aeb8bd, #14181b);
+  --metal: light-dark(#dfe4e6, #2b3237);
+  --metal-low: light-dark(#cdd4d7, #20262a);
+  --ink: light-dark(#182024, #eef2f3);
+  --soft: light-dark(#47545b, #b4c0c6);
+  --lip: light-dark(#ffffffb0, #ffffff1f);
+
+  /* Colored faceplates look the same in both themes */
+  --plate-blue: #1f5a94;
+  --plate-green: #1f6350;
+  --plate-red: #96352b;
+  --plate-dark: #1d2428;
+  --plate-ink: #ffffff;
+  --plate-soft: #dbe5ea;
+  --plate-lip: #ffffff3d;
+
+  /* Keys and switches */
+  --key-ink: #182024;
+  --key-top: #f7f9f9;
+  --key-bottom: #d8dee1;
+  --key-hover: #ffffff;
+  --key-edge: #7c888e;
+  --amber: #f2a71b;
+  --amber-top: #ffc04a;
+  --amber-bottom: #f09c08;
+  --amber-edge: #9a5f00;
+
+  /* Screws, recesses and shadows */
+  --screw-top: #e6eaec;
+  --screw-bottom: #8d989e;
+  --screw-slot: #00000099;
+  --shade: #00000055;
+  --shade-soft: #00000044;
+  --scrim: #000000a0;
+
+  /* Type */
+  --font-body: var(--font-barlow), sans-serif;
+  --font-head: var(--font-barlow-semi-condensed), sans-serif;
+  --text-small: 0.95rem;
+  --text-body: 1.0625rem;
+  --text-large: 1.15rem;
+  --text-h3: 1.5rem;
+  --text-h2: clamp(1.9rem, 3.4vw, 3rem);
+  --text-h1: clamp(2.5rem, 6vw, 5.2rem);
+
+  /* Space and shape */
+  --gap-rack: 0.4rem;
+  --pad-rack: clamp(0.4rem, 1.2vw, 1rem);
+  --pad-unit-block: clamp(2.3rem, 3.6vw, 3.4rem);
+  --pad-unit-inline: clamp(1.1rem, 4vw, 4rem);
+  --radius: 5px;
+  --radius-large: 8px;
+  --width-rack: 96rem;
+  --width-prose: 44rem;
+}
+
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+
+/* Inside a colored faceplate, the text tokens switch to the plate's own colors. */
+.blue, .green, .red, .dark-plate {
+  --ink: var(--plate-ink);
+  --soft: var(--plate-soft);
+  --lip: var(--plate-lip);
+}
+.blue { --metal: var(--plate-blue); }
+.green { --metal: var(--plate-green); }
+.red { --metal: var(--plate-red); }
+.dark-plate { --metal: var(--plate-dark); }

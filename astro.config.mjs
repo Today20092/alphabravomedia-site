@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 import { readFileSync } from 'node:fs';
 
 import tailwindcss from '@tailwindcss/vite';
@@ -23,6 +23,11 @@ export default defineConfig({
       .map(([from, to]) => [from, to])
   ),
   build: { redirects: false },
+  // Downloaded at build time and served from this site.
+  fonts: [
+    { provider: fontProviders.fontsource(), name: 'Barlow', cssVariable: '--font-barlow', weights: [400, 600], styles: ['normal'], subsets: ['latin'] },
+    { provider: fontProviders.fontsource(), name: 'Barlow Semi Condensed', cssVariable: '--font-barlow-semi-condensed', weights: [700], styles: ['normal'], subsets: ['latin'] },
+  ],
   integrations: [
     react(),
     mdx(),

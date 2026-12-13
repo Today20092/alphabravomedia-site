@@ -1,0 +1,79 @@
+---
+import { Icon } from "astro-icon/components";
+---
+
+<dialog class="unit bare" data-search aria-labelledby="search-title" closedby="any">
+  <div class="top">
+    <h2 id="search-title">Search</h2>
+    <button type="button" class="key" data-search-close aria-label="Close search"><Icon name="mdi:close" size={24} /></button>
+  </div>
+  <div data-search-box></div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("[data-search]")!;
+  const opener = document.querySelector<HTMLButtonElement>("[data-search-open]")!;
+  const box = dialog.querySelector<HTMLElement>("[data-search-box]")!;
+  let loading: Promise<void> | undefined;
+
+  // The search engine is only downloaded the first time someone searches.
+  const load = () => new Promise<void>((resolve, reject) => {
+    document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/pagefind/pagefind-ui.css" }));
+    document.head.append(Object.assign(document.createElement("script"), { src: "/pagefind/pagefind-ui.js", onload: () => resolve(), onerror: reject }));
+  }).then(() => {
+    new (window as any).PagefindUI({
+      element: box,
+      showSubResults: false,
+      showImages: false,
+      excerptLength: 20,
+      translations: { placeholder: "Search tools, guides and gear", zero_results: "No results for [SEARCH_TERM]" },
+    });
+  });
+
+  async function open() {
+    if (dialog.open) return;
+    dialog.showModal();
+    try {
+      await (loading ??= load());
+      box.querySelector<HTMLInputElement>("input")?.focus();
+    } catch {
+      loading = undefined;
+      box.textContent = "Search didn't load. Check your connection and try again.";
+    }
+  }
+
+  opener.addEventListener("click", open);
+  dialog.querySelector("[data-search-close]")!.addEventListener("click", () => dialog.close());
+  // Safari doesn't support closedby yet: a click on the dialog itself is a click on its backdrop or edge.
+  dialog.addEventListener("click", (event) => {
+    if (event.target !== dialog) return;
+    const edge = dialog.getBoundingClientRect();
+    if (event.clientX < edge.left || event.clientX > edge.right || event.clientY < edge.top || event.clientY > edge.bottom) dialog.close();
+  });
+  dialog.addEventListener("close", () => opener.focus());
+  addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      dialog.open ? dialog.close() : open();
+    }
+  });
+</script>
+
+<style>
+  dialog { width: min(44rem, calc(100vw - 1.5rem)); max-height: min(44rem, calc(100dvh - 1.5rem)); margin: max(0.75rem, 8vh) auto auto; border: 0; padding: 1.2rem clamp(1rem, 3vw, 1.8rem) 1.6rem; overflow-y: auto; overscroll-behavior: contain; }
+  dialog::backdrop { background: var(--scrim); }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+  h2 { font-size: var(--text-h3); }
+  [data-search-box] {
+    --pagefind-ui-scale: 0.9;
+    --pagefind-ui-primary: var(--ink);
+    --pagefind-ui-text: var(--ink);
+    --pagefind-ui-background: var(--metal-low);
+    --pagefind-ui-border: var(--soft);
+    --pagefind-ui-tag: var(--metal-low);
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: var(--radius);
+    --pagefind-ui-font: var(--font-body);
+  }
+  [data-search-box] :global(.pagefind-ui__search-input::placeholder) { color: var(--soft); opacity: 1; }
+</style>

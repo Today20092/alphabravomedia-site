@@ -1,0 +1,87 @@
+---
+// Search and sharing metadata, shared by every layout.
+import { SEO } from "astro-seo";
+import { siteConfig } from "../site-config";
+
+export interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: "website" | "article";
+  author?: string;
+  publishedTime?: string;
+  noIndex?: boolean;
+}
+
+const {
+  title = `${siteConfig.siteName} | Video guides and equipment notes`,
+  description = "Video guides, editing workflows, practical tools, and equipment notes from Alpha Bravo Media.",
+  canonical,
+  ogImage = "/alpha-bravo-logo.svg",
+  ogImageAlt = `${siteConfig.siteName} logo`,
+  ogType = "website",
+  author = siteConfig.founderName,
+  publishedTime,
+  noIndex = false,
+} = Astro.props;
+
+const siteOrigin = Astro.site ?? new URL(siteConfig.siteUrl);
+
+function toAbsoluteUrl(value: string) {
+  try {
+    return new URL(value).toString();
+  } catch {
+    return new URL(value, siteOrigin).toString();
+  }
+}
+
+const canonicalUrl = toAbsoluteUrl(canonical ?? Astro.url.pathname);
+const ogImageUrl = toAbsoluteUrl(ogImage);
+const seoMeta = [
+  { name: "generator", content: Astro.generator },
+  { name: "author", content: author },
+];
+---
+
+<SEO
+  charset="UTF-8"
+  title={title}
+  description={description}
+  canonical={canonicalUrl}
+  noindex={noIndex}
+  robotsExtras={noIndex ? "nosnippet" : undefined}
+  openGraph={{
+    basic: {
+      title,
+      type: ogType,
+      image: ogImageUrl,
+      url: canonicalUrl,
+    },
+    optional: {
+      description,
+      siteName: siteConfig.siteName,
+    },
+    image: {
+      alt: ogImageAlt,
+    },
+    article:
+      ogType === "article"
+        ? {
+            authors: [author],
+            publishedTime,
+          }
+        : undefined,
+  }}
+  twitter={{
+    card: "summary_large_image",
+    title,
+    description,
+    image: ogImageUrl,
+    imageAlt: ogImageAlt,
+  }}
+  extend={{
+    meta: seoMeta,
+  }}
+/>

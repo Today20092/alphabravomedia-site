@@ -22,7 +22,7 @@ _Avoid_: Post, blog post
 An upload on the Alpha Bravo Media YouTube channel.
 
 **Featured video**:
-A video Ayoub chose by hand to show first.
+The video shown first: the newest one, unless Ayoub has picked another.
 
 **Current gear**:
 Equipment the creator currently owns and uses.
