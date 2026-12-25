@@ -16,12 +16,13 @@ test("an unknown address answers 404, stays out of search engines and offers a w
   await expect(main.getByRole("link", { name: "Read the guides" })).toHaveAttribute("href", "/blog/");
 });
 
-test("Work with me leads with booking a call and shows both prices", async ({ page }) => {
+test("Work with me sends every offer to ayoubabed.xyz and shows no prices", async ({ page }) => {
   await page.goto("/work-with-me/");
   const main = page.getByRole("main");
-  await expect(main.getByRole("link", { name: "Email me to book a call" })).toHaveAttribute("href", /^mailto:contact@alphabravomedia\.co\?subject=Book%20a%20call&body=/);
-  await expect(main.getByText("$50", { exact: true })).toBeVisible();
-  await expect(main.getByText("$90", { exact: true })).toBeVisible();
+  await expect(main.getByRole("link", { name: "See prices and book a call" })).toHaveAttribute("href", "https://ayoubabed.xyz/services/consulting-calls/");
+  await expect(main.getByRole("link", { name: "Describe your tool" })).toHaveAttribute("href", "https://ayoubabed.xyz/services/web-development/#inquiry");
+  await expect(main).not.toContainText("$");
+  await expect(main.locator('a[href^="mailto:"]')).toHaveCount(0);
   await expect(main.getByRole("link", { name: "See podcast packages and prices" })).toHaveAttribute("href", "https://ayoubabed.xyz/services/podcast-production/");
   await expect(page.getByRole("contentinfo").getByRole("link", { name: "Work with me" })).toHaveAttribute("href", "/work-with-me/");
 });

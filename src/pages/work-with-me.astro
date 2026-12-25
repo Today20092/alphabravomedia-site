@@ -3,15 +3,13 @@ import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import episode from "../assets/podcast-no-losses-just-lessons.webp";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import { siteConfig } from "../site-config";
 
-const mail = (subject: string, body: string) => `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-const call = mail("Book a call", "What I need help with:\n\nMy computer, camera or software:\n\n30 or 60 minutes:\n\nDays and times that suit me, with my time zone:\n");
-const tool = mail("A tool I need built", "What the tool should do:\n\nWho will use it:\n\nWhat I use for this job today:\n");
+// Prices, booking and contact live on ayoubabed.xyz only. This page shows the offers and sends people there.
+const hire = "https://ayoubabed.xyz/services/";
 const offers = [
-  { icon: "mdi:video-account", name: "A video call", price: "$50 or $90", text: "I fix it with you on your screen.", href: "#call" },
-  { icon: "mdi:hammer-wrench", name: "A custom tool", price: "Fixed quote", text: "Software built for a job you repeat.", href: "#tool" },
-  { icon: "mdi:microphone", name: "Your podcast", price: "From $450 an episode", text: "Recorded and edited in Tampa.", href: "#podcast" },
+  { icon: "mdi:video-account", name: "A video call", text: "I fix it with you on your screen.", href: `${hire}consulting-calls/` },
+  { icon: "mdi:hammer-wrench", name: "A custom tool", text: "Software built for a job you repeat.", href: `${hire}web-development/` },
+  { icon: "mdi:microphone", name: "Your podcast", text: "Recorded and edited in Tampa.", href: `${hire}podcast-production/` },
 ];
 const topics = [
   { icon: "mdi:movie-open-edit", name: "DaVinci Resolve", text: "Proxies, render settings, color management, archiving" },
@@ -20,21 +18,16 @@ const topics = [
   { icon: "mdi:account-voice", name: "Free dictation", text: "Speech to text that runs on your own computer" },
   { icon: "mdi:robot-outline", name: "AI agents", text: "Agents that do real work on your computer or in your office" },
 ];
-const steps = [
-  { icon: "mdi:email-fast", name: "Email me", text: "Say what you're stuck on." },
-  { icon: "mdi:calendar-clock", name: "I answer in two working days", text: "With times and a payment link. If I can't help, I say so before you pay." },
-  { icon: "mdi:video", name: "We meet", text: "You pay, then we work on your screen." },
-];
 ---
 
-<SiteLayout title="Work with Ayoub: calls, custom tools and podcast production | Alpha Bravo Media" description="Book a 30 or 60 minute video call with Ayoub about your video, audio or AI setup, ask for a custom tool, or hire him to produce your podcast in Tampa.">
+<SiteLayout title="Work with Ayoub: calls, custom tools and podcast production | Alpha Bravo Media" description="Get help from Ayoub on a video call about your video, audio or AI setup, ask for a custom tool, or hire him to produce your podcast in Tampa.">
   <article data-pagefind-body>
     <section class="unit dark-plate page-head">
       <h1>Work with me</h1>
-      <p>Three ways I can help. Pick the one that fits.</p>
+      <p>Three ways I can help. Each one opens my personal site, ayoubabed.xyz, where the prices and the contact form are.</p>
       <ul class="slots offers">
-        {offers.map(({ icon, name, price, text, href }) => (
-          <li><a {href}><Icon name={icon} size={44} aria-hidden="true" /><h2>{name}</h2><p class="price">{price}</p><p>{text}</p></a></li>
+        {offers.map(({ icon, name, text, href }) => (
+          <li><a {href}><Icon name={icon} size={44} aria-hidden="true" /><h2>{name}</h2><p>{text}</p></a></li>
         ))}
       </ul>
     </section>
@@ -42,20 +35,11 @@ const steps = [
     <section class="unit" id="call">
       <h2>Book a call</h2>
       <p class="intro">We meet by video call and you share your screen. I help you fix the problem or set it up while you watch, so you can do it yourself next time.</p>
-      <dl class="prices">
-        <div><dt>30 minutes</dt><dd>$50</dd></div>
-        <div><dt>60 minutes</dt><dd>$90</dd></div>
-      </dl>
       <h3>What I can help with</h3>
       <ul class="topics">
         {topics.map(({ icon, name, text }) => <li><Icon name={icon} size={28} aria-hidden="true" /><p><strong>{name}</strong>{text}</p></li>)}
       </ul>
-      <h3>How it works</h3>
-      <ol class="steps">
-        {steps.map(({ icon, name, text }) => <li><Icon name={icon} size={32} aria-hidden="true" /><p><strong>{name}</strong>{text}</p></li>)}
-      </ol>
-      <p class="keys"><a class="key main" href={call}>Email me to book a call</a></p>
-      <p class="note">If the button opens nothing, write to <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.</p>
+      <p class="keys"><a class="key main" href={`${hire}consulting-calls/`}>See prices and book a call</a></p>
     </section>
 
     <section class="unit blue side" id="tool">
@@ -64,7 +48,7 @@ const steps = [
         <h2>A tool built for your work</h2>
         <p class="intro">I build the <a href="/tools/">free tools on this site</a> with AI coding agents. I can build one for a job you repeat: renaming and sorting files, a report from a spreadsheet, a small web app for your team.</p>
         <p class="intro">Tell me what it should do. I answer with a fixed price and a delivery date before any work starts. A large or unclear job starts with a call.</p>
-        <p class="keys"><a class="key" href={tool}>Describe your tool by email</a></p>
+        <p class="keys"><a class="key" href={`${hire}web-development/#inquiry`}>Describe your tool</a></p>
       </div>
     </section>
 
@@ -72,10 +56,9 @@ const steps = [
       <div class="screen"><Image src={episode} alt="Two guests talking into microphones in an episode of No Losses, Just Lessons" width={960} /></div>
       <div>
         <h2>Podcast production in Tampa</h2>
-        <p class="intro">I bring the cameras, microphones and lights to you, record the episode and deliver it edited within three days. Packages start at $450 per episode.</p>
+        <p class="intro">I bring the cameras, microphones and lights to you, record the episode and deliver it edited within three days.</p>
         <p class="intro">I have produced <a href="https://ayoubabed.xyz/portfolio/konan-bbq-podcast/">No Losses, Just Lessons</a> since 2024.</p>
-        <p class="keys"><a class="key" href="https://ayoubabed.xyz/services/podcast-production/">See podcast packages and prices</a><a class="key" href="https://ayoubabed.xyz/services/">Other video and photo work</a></p>
-        <p class="note">These two open my personal site, ayoubabed.xyz, where I take bookings for local work.</p>
+        <p class="keys"><a class="key" href={`${hire}podcast-production/`}>See podcast packages and prices</a><a class="key" href={hire}>Other video and photo work</a></p>
       </div>
     </section>
 
@@ -92,24 +75,14 @@ const steps = [
   .offers a:hover { background: var(--lip); }
   .offers svg { color: var(--amber); margin-bottom: 0.5rem; }
   .offers h2 { font-size: var(--text-h3); }
-  .offers .price { color: var(--ink); font-weight: 600; font-size: var(--text-large); }
   .intro { margin-top: 1.1rem; max-width: 46rem; font-size: var(--text-large); }
   h3 { margin: 2.2rem 0 0.9rem; }
-  .prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 15rem)); gap: 0.6rem; margin-top: 1.8rem; }
-  .prices div { display: flex; flex-direction: column-reverse; padding: 1.2rem 1.4rem; border-radius: var(--radius-large); background: var(--metal-low); border-top: 4px solid var(--amber); }
-  .prices dd { font-family: var(--font-head); font-size: var(--text-h1); font-weight: 700; line-height: 1; }
-  .prices dt { margin-top: 0.4rem; color: var(--soft); font-weight: 600; }
-  .topics, .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.1rem 2rem; }
-  .topics li, .steps li { display: flex; gap: 0.9rem; align-items: flex-start; }
-  .topics svg, .steps svg { flex: none; }
-  :is(.topics, .steps) strong { display: block; }
-  :is(.topics, .steps) p { color: var(--soft); }
-  :is(.topics, .steps) strong { color: var(--ink); }
-  .steps { counter-reset: step; }
-  .steps li { counter-increment: step; padding: 1.2rem; border-radius: var(--radius); background: var(--metal-low); }
-  .steps strong::before { content: counter(step) ". "; }
+  .topics { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.1rem 2rem; }
+  .topics li { display: flex; gap: 0.9rem; align-items: flex-start; }
+  .topics svg { flex: none; }
+  .topics p { color: var(--soft); }
+  .topics strong { display: block; color: var(--ink); }
   .keys { margin-top: 1.8rem; }
-  .note { margin-top: 1.2rem; max-width: 46rem; color: var(--soft); }
   .side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2rem clamp(2rem, 5vw, 4.5rem); align-items: center; }
   .side > svg { justify-self: center; width: min(100%, 11rem); height: auto; opacity: 0.9; }
   .thanks { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.4rem 3rem; }
