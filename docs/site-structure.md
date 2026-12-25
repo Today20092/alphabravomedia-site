@@ -13,6 +13,7 @@ A page picks a layout and lists its sections. Read this before adding or moving 
 | `src/content/` | Guides, gear and legal text |
 | `src/data/` | Lists that pages read, such as videos and tools |
 | `src/lib/` | Code several pages share, such as which video is featured |
+| `public/downloads/` | Files the downloads page offers. YouTube descriptions link to that page's section ids, so keep them |
 | `scripts/` | Checks and jobs run by hand or by GitHub |
 | `tests/` | Browser tests of the finished site |
 
