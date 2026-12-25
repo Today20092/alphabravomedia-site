@@ -20,7 +20,8 @@ export default defineConfig({
       .filter(([from]) => !from.endsWith('/'))
       .map(([from, to]) => [from, to])
   ),
-  build: { redirects: false },
+  // Styles are small, so they go in the page: the first paint waits for no second request.
+  build: { redirects: false, inlineStylesheets: 'always' },
   // Downloaded at build time and served from this site.
   fonts: [
     { provider: fontProviders.fontsource(), name: 'Barlow', cssVariable: '--font-barlow', weights: [400, 600], styles: ['normal'], subsets: ['latin'] },
