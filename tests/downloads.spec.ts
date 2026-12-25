@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
 // YouTube descriptions link to these sections, so their ids must not change.
-for (const id of ["dctl-pack", "resolve-youtube-export"]) {
+for (const id of ["dctl-pack", "lumix-film-lut", "resolve-youtube-export"]) {
   test(`the ${id} download has its section and its file`, async ({ page }) => {
     await page.goto(`/downloads/#${id}`);
     const link = page.locator(`#${id}`).getByRole("link", { name: /^Download/ });
