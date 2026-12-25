@@ -20,8 +20,8 @@ test("Work with me leads with booking a call and shows both prices", async ({ pa
   await page.goto("/work-with-me/");
   const main = page.getByRole("main");
   await expect(main.getByRole("link", { name: "Email me to book a call" })).toHaveAttribute("href", /^mailto:contact@alphabravomedia\.co\?subject=Book%20a%20call&body=/);
-  await expect(main.getByText("$50")).toBeVisible();
-  await expect(main.getByText("$90")).toBeVisible();
+  await expect(main.getByText("$50", { exact: true })).toBeVisible();
+  await expect(main.getByText("$90", { exact: true })).toBeVisible();
   await expect(main.getByRole("link", { name: "See podcast packages and prices" })).toHaveAttribute("href", "https://ayoubabed.xyz/services/podcast-production/");
   await expect(page.getByRole("contentinfo").getByRole("link", { name: "Work with me" })).toHaveAttribute("href", "/work-with-me/");
 });
