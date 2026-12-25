@@ -1,0 +1,87 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { siteConfig } from "../site-config";
+
+const mail = (subject: string, body: string) => `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+const call = mail("Book a call", "What I need help with:\n\nMy computer, camera or software:\n\n30 or 60 minutes:\n\nDays and times that suit me, with my time zone:\n");
+const tool = mail("A tool I need built", "What the tool should do:\n\nWho will use it:\n\nWhat I use for this job today:\n");
+const topics = [
+  "DaVinci Resolve: proxies, render settings, color management and archiving finished projects",
+  "Podcast sound: microphone bleed, levels and a recording setup that fits your room",
+  "Moving and backing up footage between a phone, a computer and a NAS with Syncthing",
+  "Free dictation and transcription that runs on your own computer",
+  "AI agents that do real work on your computer or in your office",
+];
+---
+
+<SiteLayout title="Work with Ayoub: calls, custom tools and podcast production | Alpha Bravo Media" description="Book a 30 or 60 minute video call with Ayoub about your video, audio or AI setup, ask for a custom tool, or hire him to produce your podcast in Tampa.">
+  <article data-pagefind-body>
+    <section class="unit dark-plate page-head">
+      <h1>Work with me</h1>
+      <p>Get my help on a video call, have me build a tool for you, or hire me to produce your podcast in Tampa.</p>
+    </section>
+
+    <section class="unit" id="call">
+      <h2>Book a call</h2>
+      <p class="intro">We meet by video call and you share your screen. I help you fix the problem or set it up while you watch, so you can do it yourself next time.</p>
+      <div class="columns">
+        <div>
+          <h3>What I can help with</h3>
+          <ul>{topics.map((topic) => <li>{topic}</li>)}</ul>
+        </div>
+        <div>
+          <h3>Price</h3>
+          <dl>
+            <div><dt>30 minutes</dt><dd>$50</dd></div>
+            <div><dt>60 minutes</dt><dd>$90</dd></div>
+          </dl>
+          <h3>How it works</h3>
+          <ol>
+            <li>Email me what you're stuck on.</li>
+            <li>I answer within two working days with times and a payment link. If I can't help with your problem, I tell you then, before you pay.</li>
+            <li>You pay, and we meet.</li>
+          </ol>
+        </div>
+      </div>
+      <p class="keys"><a class="key main" href={call}>Email me to book a call</a></p>
+      <p class="note">If the button opens nothing, write to <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.</p>
+    </section>
+
+    <section class="unit" id="tool">
+      <h2>A tool built for your work</h2>
+      <p class="intro">I build the <a href="/tools/">free tools on this site</a> with AI coding agents. I can build one for a job you repeat: renaming and sorting files, a report from a spreadsheet, a small web app for your team.</p>
+      <p class="intro">Tell me what it should do. I answer with a fixed price and a delivery date before any work starts. A large or unclear job starts with a call.</p>
+      <p class="keys"><a class="key" href={tool}>Describe your tool by email</a></p>
+    </section>
+
+    <section class="unit green" id="podcast">
+      <h2>Podcast production in Tampa</h2>
+      <p class="intro">I bring the cameras, microphones and lights to you, record the episode and deliver it edited within three days. Packages start at $450 per episode.</p>
+      <p class="intro">I have produced <a href="https://ayoubabed.xyz/portfolio/konan-bbq-podcast/">No Losses, Just Lessons</a> since 2024.</p>
+      <p class="keys"><a class="key" href="https://ayoubabed.xyz/services/podcast-production/">See podcast packages and prices</a><a class="key" href="https://ayoubabed.xyz/services/">Other video and photo work</a></p>
+      <p class="note">These two open my personal site, ayoubabed.xyz, where I take bookings for local work.</p>
+    </section>
+
+    <section class="unit thanks">
+      <div><h2>Only want to say thanks?</h2><p>The tools and guides stay free. A tip on Ko-fi helps me keep making them.</p></div>
+      <p><a class="key" href="https://ko-fi.com/ayoubab1">Tip on Ko-fi</a></p>
+    </section>
+  </article>
+</SiteLayout>
+
+<style>
+  .intro { margin-top: 1.1rem; max-width: 46rem; font-size: var(--text-large); }
+  .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 3rem; margin-block: 1.8rem; }
+  h3 { margin-bottom: 0.6rem; }
+  dl + h3 { margin-top: 1.6rem; }
+  ul { list-style: disc; padding-left: 1.3em; }
+  ol { list-style: decimal; padding-left: 1.4em; }
+  li + li { margin-top: 0.35em; }
+  dl div { display: flex; justify-content: space-between; gap: 1rem; max-width: 18rem; padding-block: 0.45rem; border-bottom: 1px solid var(--lip); font-size: var(--text-large); }
+  dd { font-weight: 600; }
+  .keys { margin-top: 1.6rem; }
+  .note { margin-top: 1.2rem; max-width: 46rem; color: var(--soft); }
+  .thanks { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.4rem 3rem; }
+  .thanks p { margin-top: 0.6rem; }
+  @media (max-width: 900px) { .columns { grid-template-columns: minmax(0, 1fr); } }
+</style>
