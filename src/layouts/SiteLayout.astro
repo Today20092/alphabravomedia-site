@@ -25,6 +25,10 @@ import "../styles/rack/rack.css";
     </script>
     <Font cssVariable="--font-barlow" preload />
     <Font cssVariable="--font-barlow-semi-condensed" preload />
+    {/* Fetches a page when its link is hovered. Not prerender: that page could keep an old theme choice. */}
+    <script is:inline type="speculationrules">
+      { "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }
+    </script>
   </head>
   <body>
     <a class="key skip" href="#main">Skip to content</a>
