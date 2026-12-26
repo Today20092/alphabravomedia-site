@@ -1,0 +1,94 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import episode from "../assets/podcast-no-losses-just-lessons.webp";
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+// Prices, booking and contact live on ayoubabed.xyz only. This page shows the offers and sends people there.
+const hire = "https://ayoubabed.xyz/services/";
+const offers = [
+  { icon: "mdi:video-account", name: "A video call", text: "I fix it with you on your screen.", href: `${hire}consulting-calls/` },
+  { icon: "mdi:hammer-wrench", name: "A custom tool", text: "Software built for a job you repeat.", href: `${hire}web-development/` },
+  { icon: "mdi:microphone", name: "Your podcast", text: "Recorded and edited in Tampa.", href: `${hire}podcast-production/` },
+];
+const topics = [
+  { icon: "mdi:movie-open-edit", name: "DaVinci Resolve", text: "Proxies, render settings, color management, archiving" },
+  { icon: "mdi:microphone-message", name: "Podcast sound", text: "Microphone bleed, levels, a setup that fits your room" },
+  { icon: "mdi:sync", name: "Footage backup", text: "Phone, computer and NAS kept in sync with Syncthing" },
+  { icon: "mdi:account-voice", name: "Free dictation", text: "Speech to text that runs on your own computer" },
+  { icon: "mdi:robot-outline", name: "AI agents", text: "Agents that do real work on your computer or in your office" },
+];
+---
+
+<SiteLayout title="Work with Ayoub: calls, custom tools and podcast production | Alpha Bravo Media" description="Get help from Ayoub on a video call about your video, audio or AI setup, ask for a custom tool, or hire him to produce your podcast in Tampa.">
+  <article data-pagefind-body>
+    <section class="unit dark-plate page-head">
+      <h1>Work with me</h1>
+      <p>Three ways I can help. Each one opens my personal site, ayoubabed.xyz, where the prices and the contact form are.</p>
+      <ul class="slots offers">
+        {offers.map(({ icon, name, text, href }) => (
+          <li><a {href}><Icon name={icon} size={44} aria-hidden="true" /><h2>{name}</h2><p>{text}</p></a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="unit" id="call">
+      <h2>Book a call</h2>
+      <p class="intro">We meet by video call and you share your screen. I help you fix the problem or set it up while you watch, so you can do it yourself next time.</p>
+      <h3>What I can help with</h3>
+      <ul class="topics">
+        {topics.map(({ icon, name, text }) => <li><Icon name={icon} size={28} aria-hidden="true" /><p><strong>{name}</strong>{text}</p></li>)}
+      </ul>
+      <p class="keys"><a class="key main" href={`${hire}consulting-calls/`}>See prices and book a call</a></p>
+    </section>
+
+    <section class="unit blue side" id="tool">
+      <Icon name="mdi:hammer-wrench" size={120} aria-hidden="true" />
+      <div>
+        <h2>A tool built for your work</h2>
+        <p class="intro">I build the <a href="/tools/">free tools on this site</a> with AI coding agents. I can build one for a job you repeat: renaming and sorting files, a report from a spreadsheet, a small web app for your team.</p>
+        <p class="intro">Tell me what it should do. I answer with a fixed price and a delivery date before any work starts. A large or unclear job starts with a call.</p>
+        <p class="keys"><a class="key" href={`${hire}web-development/#inquiry`}>Describe your tool</a></p>
+      </div>
+    </section>
+
+    <section class="unit green side" id="podcast">
+      <div class="screen"><Image src={episode} alt="Two guests talking into microphones in an episode of No Losses, Just Lessons" width={960} /></div>
+      <div>
+        <h2>Podcast production in Tampa</h2>
+        <p class="intro">I bring the cameras, microphones and lights to you, record the episode and deliver it edited within three days.</p>
+        <p class="intro">I have produced <a href="https://ayoubabed.xyz/portfolio/konan-bbq-podcast/">No Losses, Just Lessons</a> since 2024.</p>
+        <p class="keys"><a class="key" href={`${hire}podcast-production/`}>See podcast packages and prices</a><a class="key" href={hire}>Other video and photo work</a></p>
+      </div>
+    </section>
+
+    <section class="unit thanks">
+      <div><h2>Only want to say thanks?</h2><p>The tools and guides stay free. A tip on Ko-fi helps me keep making them.</p></div>
+      <p><a class="key" href="https://ko-fi.com/ayoubab1">Tip on Ko-fi</a></p>
+    </section>
+  </article>
+</SiteLayout>
+
+<style>
+  .offers { margin-top: 2.4rem; }
+  .offers a { gap: 0.3rem; padding: 1.5rem; background: var(--recess); }
+  .offers a:hover { background: var(--lip); }
+  .offers svg { color: var(--amber); margin-bottom: 0.5rem; }
+  .offers h2 { font-size: var(--text-h3); }
+  .intro { margin-top: 1.1rem; max-width: 46rem; font-size: var(--text-large); }
+  h3 { margin: 2.2rem 0 0.9rem; }
+  .topics { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.1rem 2rem; }
+  .topics li { display: flex; gap: 0.9rem; align-items: flex-start; }
+  .topics svg { flex: none; }
+  .topics p { color: var(--soft); }
+  .topics strong { display: block; color: var(--ink); }
+  .keys { margin-top: 1.8rem; }
+  .side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2rem clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .side > svg { justify-self: center; width: min(100%, 11rem); height: auto; opacity: 0.9; }
+  .thanks { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.4rem 3rem; }
+  .thanks p { margin-top: 0.6rem; }
+  @media (max-width: 900px) {
+    .side { grid-template-columns: minmax(0, 1fr); }
+    .side > svg { display: none; }
+  }
+</style>
