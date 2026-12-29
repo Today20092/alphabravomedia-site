@@ -1,4 +1,4 @@
-- static site, pushes to github, deploys to cloudflare pages: alphabravomedia.co
+- static site, pushes to github, deploys to alphabravomedia.co through Cloudflare Workers Builds (`wrangler.jsonc`, an assets-only Worker), not Cloudflare Pages.
 - uses astro and plain CSS (the Control Rack design system).
 
 ## Building pages

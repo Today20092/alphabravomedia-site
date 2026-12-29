@@ -7,7 +7,8 @@ The site at https://alphabravomedia.co: Ayoub's free video tools, and the guides
 ```bash
 pnpm install
 pnpm dev        # local site at http://localhost:4321
-pnpm check      # build, then test the built site
+pnpm check      # format, lint, types, build, test the built site, deploy dry run
+pnpm format     # fix formatting
 ```
 
 The first `pnpm check` on a computer also needs `pnpm exec playwright install chromium`.
