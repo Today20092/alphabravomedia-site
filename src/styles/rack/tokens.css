@@ -25,7 +25,9 @@
   --key-bottom: #d8dee1;
   --key-hover: #ffffff;
   --key-edge: #7c888e;
-  --fader-cap: linear-gradient(90deg, transparent 47%, var(--key-ink) 47% 53%, transparent 53%), linear-gradient(var(--key-hover), var(--key-bottom));
+  --fader-cap:
+    linear-gradient(90deg, transparent 47%, var(--key-ink) 47% 53%, transparent 53%),
+    linear-gradient(var(--key-hover), var(--key-bottom));
   --amber: #f2a71b;
   --amber-top: #ffc04a;
   --amber-bottom: #f09c08;
@@ -38,7 +40,16 @@
   --shade: #00000055;
   --shade-soft: #00000044;
   --well: #0b0f12;
-  --color-bars: linear-gradient(90deg, #c4c4c4 0 14.3%, #c4c200 0 28.6%, #00c2c4 0 42.9%, #00c400 0 57.2%, #c400c2 0 71.5%, #c40000 0 85.8%, #0000c4 0);
+  --color-bars: linear-gradient(
+    90deg,
+    #c4c4c4 0 14.3%,
+    #c4c200 0 28.6%,
+    #00c2c4 0 42.9%,
+    #00c400 0 57.2%,
+    #c400c2 0 71.5%,
+    #c40000 0 85.8%,
+    #0000c4 0
+  );
   --field: light-dark(#ffffff, #14181b);
   --product: #ffffff; /* behind product photos, which have white backgrounds */
   --bezel: #14191c;
@@ -72,18 +83,33 @@
   --width-prose: 44rem;
 }
 
-[data-theme="light"] { color-scheme: light; }
-[data-theme="dark"] { color-scheme: dark; }
+[data-theme="light"] {
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}
 
 /* Inside a colored faceplate, the text tokens switch to the plate's own colors. */
-.blue, .green, .red, .dark-plate {
+.blue,
+.green,
+.red,
+.dark-plate {
   --ink: var(--plate-ink);
   --soft: var(--plate-soft);
   --lip: var(--plate-lip);
   --lamp-ready: var(--plate-lamp-ready);
   --lamp-waiting: var(--plate-lamp-waiting);
 }
-.blue { --metal: var(--plate-blue); }
-.green { --metal: var(--plate-green); }
-.red { --metal: var(--plate-red); }
-.dark-plate { --metal: var(--plate-dark); }
+.blue {
+  --metal: var(--plate-blue);
+}
+.green {
+  --metal: var(--plate-green);
+}
+.red {
+  --metal: var(--plate-red);
+}
+.dark-plate {
+  --metal: var(--plate-dark);
+}

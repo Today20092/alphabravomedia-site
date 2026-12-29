@@ -1,9 +1,9 @@
 ---
-title: "SmallRig CT-10 Tripod and Monopod (71\")"
+title: 'SmallRig CT-10 Tripod and Monopod (71")'
 amazonLink: "https://amzn.to/4g7iWso"
 imageUrl: "https://m.media-amazon.com/images/I/61G-p2bVbYL._AC_SL1500_.jpg"
 category: "Accessories"
-specs: "71\" / 180cm · Aluminum · Ball head · Converts to monopod"
+specs: '71" / 180cm · Aluminum · Ball head · Converts to monopod'
 status: "current"
 note: "The tripod in my on-location portrait setup."
 ---

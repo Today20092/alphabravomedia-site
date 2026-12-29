@@ -4,60 +4,138 @@ import GearCard from "../../components/rack/GearCard.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { gearCategories, gearGroup } from "../../lib/gear";
 
-const gear = (await getCollection("gear")).sort((a, b) => gearCategories.indexOf(a.data.category) - gearCategories.indexOf(b.data.category) || a.data.title.localeCompare(b.data.title));
+const gear = (await getCollection("gear")).sort(
+  (a, b) =>
+    gearCategories.indexOf(a.data.category) - gearCategories.indexOf(b.data.category) ||
+    a.data.title.localeCompare(b.data.title),
+);
 const groups = [
   { status: "current", title: "In my kit", text: "I own these and use them." },
-  { status: "recommended", title: "Other options", text: "Alternatives worth a look. They aren't in my kit." },
-  { status: "considering", title: "On my wishlist", text: "I'm still deciding. I don't own it yet." },
-].map((group) => ({ ...group, items: gear.filter(({ data }) => data.status === group.status) })).filter(({ items }) => items.length);
+  {
+    status: "recommended",
+    title: "Other options",
+    text: "Alternatives worth a look. They aren't in my kit.",
+  },
+  {
+    status: "considering",
+    title: "On my wishlist",
+    text: "I'm still deciding. I don't own it yet.",
+  },
+]
+  .map((group) => ({ ...group, items: gear.filter(({ data }) => data.status === group.status) }))
+  .filter(({ items }) => items.length);
 const kits = [
-  { id: "vlogs", name: "Vlogs", text: "A camera, a wide lens and a compact mic.", items: ["lumix-s5iix", "sigma-16-28mm", "deity-v-mic-d4"] },
-  { id: "video", name: "Indoor video", text: "The camera and wide zoom, with my key light and mic.", items: ["lumix-s5iix", "sigma-16-28mm", "amaran-60xs", "deity-v-mic-d4"] },
-  { id: "portraits", name: "Portraits", text: "My camera and 85mm lens. Two pieces to start with.", items: ["lumix-s5iix", "sigma-85mm"] },
-  { id: "events", name: "Events", text: "My camera and both lenses, for wide shots and portraits.", items: ["lumix-s5iix", "sigma-16-28mm", "sigma-85mm"] },
+  {
+    id: "vlogs",
+    name: "Vlogs",
+    text: "A camera, a wide lens and a compact mic.",
+    items: ["lumix-s5iix", "sigma-16-28mm", "deity-v-mic-d4"],
+  },
+  {
+    id: "video",
+    name: "Indoor video",
+    text: "The camera and wide zoom, with my key light and mic.",
+    items: ["lumix-s5iix", "sigma-16-28mm", "amaran-60xs", "deity-v-mic-d4"],
+  },
+  {
+    id: "portraits",
+    name: "Portraits",
+    text: "My camera and 85mm lens. Two pieces to start with.",
+    items: ["lumix-s5iix", "sigma-85mm"],
+  },
+  {
+    id: "events",
+    name: "Events",
+    text: "My camera and both lenses, for wide shots and portraits.",
+    items: ["lumix-s5iix", "sigma-16-28mm", "sigma-85mm"],
+  },
 ];
 ---
 
-<SiteLayout title="The gear I use for video and photos | Alpha Bravo Media" description="The cameras, lenses, lights and audio gear I use for vlogs, indoor video, portraits and events, with notes on each piece and a kit for each job.">
+<SiteLayout
+  title="The gear I use for video and photos | Alpha Bravo Media"
+  description="The cameras, lenses, lights and audio gear I use for vlogs, indoor video, portraits and events, with notes on each piece and a kit for each job."
+>
   <section class="unit blue page-head kits">
     <h1>The gear I use</h1>
     <p>Pick what you're shooting and I'll show you the kit I'd take from my own shelf.</p>
     <fieldset>
       <legend>I'm shooting</legend>
       <div class="modes loose">
-        {kits.map(({ id, name }, i) => <label><input type="radio" name="kit" value={id} checked={i === 0} /><span>{name}</span></label>)}
+        {kits.map(({ id, name }, i) => (
+          <label
+            ><input type="radio" name="kit" value={id} checked={i === 0} /><span>{
+              name
+            }</span></label
+          >
+        ))}
       </div>
     </fieldset>
     {kits.map(({ id, text, items }) => (
       <div class="panel" data-kit={id}>
         <h2>{text}</h2>
-        <ul>{items.map((id) => <li><GearCard item={gear.find((item) => item.id === id)!} specs={false} /></li>)}</ul>
+        <ul>
+          {items.map((id) => (
+            <li><GearCard item={gear.find((item) => item.id === id)!} specs={false} /></li>
+          ))}
+        </ul>
       </div>
     ))}
-    <p class="note">These are starting points, not complete shopping lists. Check mounts, batteries and audio connections before you buy.</p>
+    <p class="note">
+      These are starting points, not complete shopping lists. Check mounts, batteries and audio
+      connections before you buy.
+    </p>
   </section>
 
   <section class="unit" data-shelf>
     <h2>Everything on the shelf</h2>
-    <p class="note">Each piece links to my notes. The Amazon links there are affiliate links: I may earn a commission. As an Amazon Associate I earn from qualifying purchases.</p>
+    <p class="note">
+      Each piece links to my notes. The Amazon links there are affiliate links: I may earn a
+      commission. As an Amazon Associate I earn from qualifying purchases.
+    </p>
     <search hidden>
-      <label class="find">Search gear<input type="search" placeholder="Sigma, microphone, light" /></label>
+      <label class="find"
+        >Search gear<input type="search" placeholder="Sigma, microphone, light"
+      /></label>
       <fieldset>
         <legend class="visually-hidden">Category</legend>
         <div class="modes loose">
-          {["", ...gearCategories].map((category) => <label><input type="radio" name="category" value={category} checked={!category} /><span>{category ? gearGroup(category) : "All"}</span></label>)}
+          {["", ...gearCategories].map((category) => (
+            <label
+              ><input type="radio" name="category" value={category} checked={!category} /><span>{
+                category ? gearGroup(category) : "All"
+              }</span></label
+            >
+          ))}
         </div>
       </fieldset>
     </search>
     <p role="status" data-count>{gear.length} pieces</p>
-    <p class="none" hidden data-none>Nothing matches. <button type="button" class="key">Clear the search</button></p>
+    <p class="none" hidden data-none>
+      Nothing matches. <button type="button" class="key">Clear the search</button>
+    </p>
     {groups.map(({ title, text, items }) => (
       <section data-group>
         <h3>{title}</h3>
         <p class="note">{text}</p>
-        <ul>{items.map((item) => (
-          <li data-category={item.data.category} data-words={[item.data.title, item.data.category, gearGroup(item.data.category), item.data.specs, item.data.note].join(" ").toLowerCase()}><GearCard {item} heading="h4" /></li>
-        ))}</ul>
+        <ul>
+          {items.map((item) => (
+            <li
+              data-category={item.data.category}
+              data-words={[
+                item.data.title,
+                item.data.category,
+                gearGroup(item.data.category),
+                item.data.specs,
+                item.data.note,
+              ]
+                .join(" ")
+                .toLowerCase()}
+            >
+              <GearCard {item} heading="h4" />
+            </li>
+          ))}
+        </ul>
       </section>
     ))}
   </section>
@@ -77,12 +155,17 @@ const kits = [
     const category = finder.querySelector<HTMLInputElement>(":checked")!.value;
     let found = 0;
     for (const item of items) {
-      const match = (!category || item.dataset.category === category) && wanted.every((word) => item.dataset.words!.includes(word));
+      const match =
+        (!category || item.dataset.category === category) &&
+        wanted.every((word) => item.dataset.words!.includes(word));
       item.hidden = !match;
       if (match) found++;
     }
-    shelf.querySelectorAll<HTMLElement>("[data-group]").forEach((group) => { group.hidden = !group.querySelector("li:not([hidden])"); });
-    count.textContent = found === items.length ? `${found} pieces` : `${found} of ${items.length} pieces match`;
+    shelf.querySelectorAll<HTMLElement>("[data-group]").forEach((group) => {
+      group.hidden = !group.querySelector("li:not([hidden])");
+    });
+    count.textContent =
+      found === items.length ? `${found} pieces` : `${found} of ${items.length} pieces match`;
     none.hidden = found > 0;
   };
   finder.addEventListener("input", filter);
@@ -97,29 +180,106 @@ const kits = [
 </script>
 
 <style>
-  ul { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: 1.8rem 1rem; }
-  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
-  legend { font-weight: 600; margin-bottom: 0.5rem; padding: 0; }
-  .note { color: var(--soft); max-width: 46rem; }
-  .kits h1 ~ .note { font-size: 1rem; }
-  .kits fieldset { margin-block: 1.8rem 1.2rem; }
-  .kits .panel { display: none; }
-  .kits .panel h2 { font: 400 1.15rem/1.4 var(--font-body); letter-spacing: 0; }
-  .kits .panel ul { margin-top: 1rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 1.2rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: 1.8rem 1rem;
+  }
+  fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+  legend {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    padding: 0;
+  }
+  .note {
+    color: var(--soft);
+    max-width: 46rem;
+  }
+  .kits h1 ~ .note {
+    font-size: 1rem;
+  }
+  .kits fieldset {
+    margin-block: 1.8rem 1.2rem;
+  }
+  .kits .panel {
+    display: none;
+  }
+  .kits .panel h2 {
+    font: 400 1.15rem/1.4 var(--font-body);
+    letter-spacing: 0;
+  }
+  .kits .panel ul {
+    margin-top: 1rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
   /* The chosen button shows its kit. No script needed. */
   .kits:has([value="vlogs"]:checked) [data-kit="vlogs"],
   .kits:has([value="video"]:checked) [data-kit="video"],
   .kits:has([value="portraits"]:checked) [data-kit="portraits"],
-  .kits:has([value="events"]:checked) [data-kit="events"] { display: block; }
-  [data-shelf] > .note { margin-top: 0.6rem; }
-  search:not([hidden]) { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem 2rem; margin-top: 1.6rem; }
-  .find { flex: 1 1 15rem; max-width: 24rem; display: grid; gap: 0.35rem; font-weight: 600; }
-  .find input { width: 100%; height: 2.9rem; padding: 0 0.9rem; border: 1px solid var(--soft); border-radius: var(--radius); background: var(--field); color: var(--ink); font: inherit; font-weight: 400; }
-  .find ::placeholder { color: var(--soft); opacity: 1; }
-  [data-count] { margin-top: 1rem; font-weight: 600; }
-  .none { margin-top: 1rem; }
-  [data-group] { margin-top: 2.4rem; }
-  [data-group] h3 { font-size: 1.9rem; }
-  @media (max-width: 900px) { .kits .panel ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 520px) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kits:has([value="events"]:checked) [data-kit="events"] {
+    display: block;
+  }
+  [data-shelf] > .note {
+    margin-top: 0.6rem;
+  }
+  search:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 1rem 2rem;
+    margin-top: 1.6rem;
+  }
+  .find {
+    flex: 1 1 15rem;
+    max-width: 24rem;
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 600;
+  }
+  .find input {
+    width: 100%;
+    height: 2.9rem;
+    padding: 0 0.9rem;
+    border: 1px solid var(--soft);
+    border-radius: var(--radius);
+    background: var(--field);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 400;
+  }
+  .find ::placeholder {
+    color: var(--soft);
+    opacity: 1;
+  }
+  [data-count] {
+    margin-top: 1rem;
+    font-weight: 600;
+  }
+  .none {
+    margin-top: 1rem;
+  }
+  [data-group] {
+    margin-top: 2.4rem;
+  }
+  [data-group] h3 {
+    font-size: 1.9rem;
+  }
+  @media (max-width: 900px) {
+    .kits .panel ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 520px) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
 </style>

@@ -6,14 +6,23 @@ import { gearGroup, gearPicture } from "../../lib/gear";
 import { siteConfig } from "../../site-config";
 
 export async function getStaticPaths() {
-  return (await getCollection("gear")).map((item) => ({ params: { slug: item.id }, props: { item } }));
+  return (await getCollection("gear")).map((item) => ({
+    params: { slug: item.id },
+    props: { item },
+  }));
 }
 
 const { item } = Astro.props;
 const { title, category, specs, status, note, imageUrl, amazonLink } = item.data;
 const { Content } = await render(item);
-const related = (await getCollection("gear")).filter((other) => other.id !== item.id && other.data.category === category).slice(0, 4);
-const ownership = { current: "In my kit", recommended: "Another option. Not in my kit", considering: "On my wishlist. I don't own it yet" }[status];
+const related = (await getCollection("gear"))
+  .filter((other) => other.id !== item.id && other.data.category === category)
+  .slice(0, 4);
+const ownership = {
+  current: "In my kit",
+  recommended: "Another option. Not in my kit",
+  considering: "On my wishlist. I don't own it yet",
+}[status];
 ---
 
 <SiteLayout
@@ -35,35 +44,99 @@ const ownership = { current: "In my kit", recommended: "Another option. Not in m
         <p class:list={["lamp", { waiting: status !== "current" }]}>{ownership}</p>
         {specs && <p class="soft">{specs}</p>}
         {note && <p class="summary">{note}</p>}
-        <p class="buy"><a class="key main" href={amazonLink} rel="sponsored">See it on Amazon<span class="visually-hidden">: {title}</span></a></p>
-        <p class="soft">Affiliate link: I may earn a commission. As an Amazon Associate I earn from qualifying purchases. Check the exact model, price and availability before you order.</p>
+        <p class="buy">
+          <a class="key main" href={amazonLink} rel="sponsored"
+            >See it on Amazon<span class="visually-hidden">: {title}</span></a
+          >
+        </p>
+        <p class="soft">
+          Affiliate link: I may earn a commission. As an Amazon Associate I earn from qualifying
+          purchases. Check the exact model, price and availability before you order.
+        </p>
       </div>
     </header>
     <div class="unit">
       <div class="prose"><Content /></div>
-      <p class="soft by">Notes by <a href="/about/" rel="author" itemprop="author">{siteConfig.founderName}</a></p>
+      <p class="soft by">
+        Notes by <a href="/about/" rel="author" itemprop="author">{siteConfig.founderName}</a>
+      </p>
     </div>
   </article>
 
   {related.length > 0 && (
     <section class="unit">
       <h2>More {category === "Audio" ? "audio gear" : gearGroup(category).toLowerCase()}</h2>
-      <ul>{related.map((other) => <li><GearCard item={other} /></li>)}</ul>
+      <ul>
+        {related.map((other) => (
+          <li><GearCard item={other} /></li>
+        ))}
+      </ul>
     </section>
   )}
 </SiteLayout>
 
 <style>
-  header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; }
-  header img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; padding: clamp(1rem, 3vw, 2.2rem); background: var(--product); border-radius: var(--radius); }
-  h1 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); margin-block: 0.8rem; overflow-wrap: anywhere; }
-  header p { margin-top: 0.5rem; }
-  .soft { color: var(--soft); }
-  header .summary { font-size: 1.15rem; margin-top: 1rem; max-width: 34rem; }
-  header .buy { margin-top: 1.5rem; }
-  header .buy + p { margin-top: 1rem; max-width: 34rem; }
-  .prose, .by { margin-inline: auto; max-width: var(--width-prose); }
-  .by { margin-top: 2.5rem; }
-  ul { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.8rem 1rem; }
-  @media (max-width: 900px) { header { grid-template-columns: minmax(0, 1fr); } ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 2rem clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+  header img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+    padding: clamp(1rem, 3vw, 2.2rem);
+    background: var(--product);
+    border-radius: var(--radius);
+  }
+  h1 {
+    font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+    margin-block: 0.8rem;
+    overflow-wrap: anywhere;
+  }
+  header p {
+    margin-top: 0.5rem;
+  }
+  .soft {
+    color: var(--soft);
+  }
+  header .summary {
+    font-size: 1.15rem;
+    margin-top: 1rem;
+    max-width: 34rem;
+  }
+  header .buy {
+    margin-top: 1.5rem;
+  }
+  header .buy + p {
+    margin-top: 1rem;
+    max-width: 34rem;
+  }
+  .prose,
+  .by {
+    margin-inline: auto;
+    max-width: var(--width-prose);
+  }
+  .by {
+    margin-top: 2.5rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 1.6rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.8rem 1rem;
+  }
+  @media (max-width: 900px) {
+    header {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
 </style>

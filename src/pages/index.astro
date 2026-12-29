@@ -11,16 +11,28 @@ import { featured, videoDate, videos } from "../lib/videos";
 const tools = (await getCollection("tools")).sort((a, b) => a.data.order - b.data.order);
 const tool = (id: string) => tools.find((item) => item.id === id)!;
 const lut = tool("false-color-lut-builder");
-const demos = [{ ...tool("cleanslate"), Demo: BleedDemo }, { ...tool("archivebench"), Demo: QualityDemo }];
+const demos = [
+  { ...tool("cleanslate"), Demo: BleedDemo },
+  { ...tool("archivebench"), Demo: QualityDemo },
+];
 const smaller = tools.filter(({ data }) => data.level !== "headline");
 const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice(0, 5);
 ---
 
-<SiteLayout title="Free video tools, made by Ayoub | Alpha Bravo Media" description="Free tools for checking exposure, removing microphone bleed and archiving footage, with videos and guides that show how to use them. Made by a videographer.">
+<SiteLayout
+  title="Free video tools, made by Ayoub | Alpha Bravo Media"
+  description="Free tools for checking exposure, removing microphone bleed and archiving footage, with videos and guides that show how to use them. Made by a videographer."
+>
   <ExposureDemo>
     <h1>Free video tools, made by someone who needed them.</h1>
-    <p>I'm Ayoub, a videographer in Tampa. When a job needs a tool that doesn't exist, I build it, give it away and show you how to use it.</p>
-    <p class="keys" slot="action"><a class="key main" href={lut.data.action.href}>{lut.data.action.label}</a><a class="key" href={`/tools/${lut.id}/`}>How it works</a></p>
+    <p>
+      I'm Ayoub, a videographer in Tampa. When a job needs a tool that doesn't exist, I build it,
+      give it away and show you how to use it.
+    </p>
+    <p class="keys" slot="action">
+      <a class="key main" href={lut.data.action.href}>{lut.data.action.label}</a
+      ><a class="key" href={`/tools/${lut.id}/`}>How it works</a>
+    </p>
   </ExposureDemo>
 
   {demos.map(({ id, data, Demo }) => (
@@ -29,7 +41,12 @@ const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice
         <h2><a href={`/tools/${id}/`}>{data.name}</a></h2>
         <p>{data.summary}</p>
         <p class="runs">{data.runs}</p>
-        <p class="keys"><a class="key" href={data.action.href}>{data.action.label}</a><a class="key" href={`/tools/${id}/`} aria-label={`How it works: ${data.name}`}>How it works</a></p>
+        <p class="keys">
+          <a class="key" href={data.action.href}>{data.action.label}</a
+          ><a class="key" href={`/tools/${id}/`} aria-label={`How it works: ${data.name}`}
+            >How it works</a
+          >
+        </p>
       </div>
       <Demo />
     </section>
@@ -39,17 +56,24 @@ const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice
     <h2>Smaller tools</h2>
     <ul class="slots">
       {smaller.map(({ id, data }) => (
-        <li><a href={`/tools/${id}/`}>
-          <h3>{data.name}</h3>
-          <p>{data.summary}</p>
-          <span class:list={["lamp", { waiting: data.level === "early" }]}>{data.level === "early" && "Early. "}{data.runs}</span>
-        </a></li>
+        <li>
+          <a href={`/tools/${id}/`}>
+            <h3>{data.name}</h3>
+            <p>{data.summary}</p>
+            <span class:list={["lamp", { waiting: data.level === "early" }]}
+              >{data.level === "early" && "Early. "}{data.runs}</span
+            >
+          </a>
+        </li>
       ))}
     </ul>
   </section>
 
   <section class="unit dark-plate">
-    <div class="head"><h2>Watch how it works</h2><a class="key" href="/videos/">All videos</a></div>
+    <div class="head">
+      <h2>Watch how it works</h2>
+      <a class="key" href="/videos/">All videos</a>
+    </div>
     <ul class="videos video-rows">
       {watch.map(({ id, title, published }, i) => (
         <li class:list={{ lead: i === 0 }}>
@@ -62,33 +86,96 @@ const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice
   </section>
 
   <section class="unit">
-    <div class="head"><h2>Read the method</h2><a class="key" href="/blog/">All guides</a></div>
+    <div class="head">
+      <h2>Read the method</h2>
+      <a class="key" href="/blog/">All guides</a>
+    </div>
     <div class="guides"><GuideList limit={4} /></div>
   </section>
 </SiteLayout>
 
 <style>
-  .tool { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; }
-  .tool h2 { font-size: clamp(2.2rem, 4vw, 3.6rem); }
-  h2 a { text-decoration: none; }
-  h2 a:hover { text-decoration: underline; }
-  .tool p { margin-top: 0.8rem; font-size: 1.15rem; max-width: 32rem; }
-  .tool .runs { font-size: 1rem; color: var(--soft); }
-  .tool .keys { margin-top: 1.4rem; }
-  ul { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; }
-  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
-  .videos p { color: var(--soft); }
-  .videos { grid-template-columns: 2fr 1fr 1fr; gap: 1.6rem 1.3rem; }
-  .videos li { min-width: 0; }
-  .videos li:first-child { grid-row: span 2; }
-  /* :where lets the shared video-rows style win on phones. */
-  :where(.videos) h3 { font-size: 1.2rem; line-height: 1.25; margin-top: 0.7rem; overflow-wrap: anywhere; }
-  .videos li:first-child h3 { font-size: clamp(1.6rem, 2.5vw, 2.3rem); line-height: 1.15; }
-  .guides { margin-top: 1.6rem; }
-  @media (max-width: 900px) {
-    .tool { grid-template-columns: minmax(0, 1fr); }
-      .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .videos li:first-child { grid-column: 1 / -1; }
+  .tool {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 2rem clamp(2rem, 6vw, 6rem);
+    align-items: center;
   }
-  @media (max-width: 600px) { .videos { grid-template-columns: minmax(0, 1fr); } }
+  .tool h2 {
+    font-size: clamp(2.2rem, 4vw, 3.6rem);
+  }
+  h2 a {
+    text-decoration: none;
+  }
+  h2 a:hover {
+    text-decoration: underline;
+  }
+  .tool p {
+    margin-top: 0.8rem;
+    font-size: 1.15rem;
+    max-width: 32rem;
+  }
+  .tool .runs {
+    font-size: 1rem;
+    color: var(--soft);
+  }
+  .tool .keys {
+    margin-top: 1.4rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 1.6rem 0 0;
+    display: grid;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  .videos p {
+    color: var(--soft);
+  }
+  .videos {
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1.6rem 1.3rem;
+  }
+  .videos li {
+    min-width: 0;
+  }
+  .videos li:first-child {
+    grid-row: span 2;
+  }
+  /* :where lets the shared video-rows style win on phones. */
+  :where(.videos) h3 {
+    font-size: 1.2rem;
+    line-height: 1.25;
+    margin-top: 0.7rem;
+    overflow-wrap: anywhere;
+  }
+  .videos li:first-child h3 {
+    font-size: clamp(1.6rem, 2.5vw, 2.3rem);
+    line-height: 1.15;
+  }
+  .guides {
+    margin-top: 1.6rem;
+  }
+  @media (max-width: 900px) {
+    .tool {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .videos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .videos li:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 600px) {
+    .videos {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 </style>

@@ -7,7 +7,8 @@ export const videos = saved;
 export const featured = videos.find(({ id }) => id === picks.featured) ?? videos[0];
 
 /** The video that shows a tool in use. */
-export const toolVideo = (tool: string) => videos.find(({ id }) => id === (picks.tools as Record<string, string>)[tool]);
+export const toolVideo = (tool: string) =>
+  videos.find(({ id }) => id === (picks.tools as Record<string, string>)[tool]);
 
 /** The tool or guide a video is about, if there is one. */
 export async function matchFor(video: string) {
@@ -18,4 +19,9 @@ export async function matchFor(video: string) {
 }
 
 export const videoDate = (published: string) =>
-  new Date(published).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+  new Date(published).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });

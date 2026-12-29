@@ -3,7 +3,7 @@ title: "Savage Seamless Paper Backdrop, Fashion Gray"
 amazonLink: "https://amzn.to/4g6ZI5X"
 imageUrl: "https://m.media-amazon.com/images/I/31iGO-mCFHL._AC_SL1000_.jpg"
 category: "Accessories"
-specs: "86\" x 36 ft · Color #56 Fashion Gray"
+specs: '86" x 36 ft · Color #56 Fashion Gray'
 status: "current"
 note: "The gray paper backdrop in my portrait setup."
 ---

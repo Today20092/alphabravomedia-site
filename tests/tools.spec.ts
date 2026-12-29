@@ -10,5 +10,10 @@ test("a tool page is found by search and plays its video in place", async ({ pag
 
   await page.getByRole("button", { name: "Search", exact: true }).click();
   await page.getByPlaceholder("Search tools").fill("microphone bleed");
-  await expect(page.getByRole("dialog").getByRole("link", { name: /CleanSlate/ }).first()).toBeVisible();
+  await expect(
+    page
+      .getByRole("dialog")
+      .getByRole("link", { name: /CleanSlate/ })
+      .first(),
+  ).toBeVisible();
 });
