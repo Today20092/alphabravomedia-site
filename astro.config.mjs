@@ -13,6 +13,8 @@ import seo from "brixon-seo";
 export default defineConfig({
   site: "https://alphabravomedia.co/",
   output: "static",
+  // Astro 7 defaults to "jsx" whitespace; keep the v6 HTML rules that .oxfmtrc.json formats for.
+  compressHTML: true,
   // Cloudflare serves these redirects; expose the same destinations to SEO validation.
   redirects: Object.fromEntries(
     readFileSync(new URL("./public/_redirects", import.meta.url), "utf8")
