@@ -54,7 +54,8 @@ import { Icon } from "astro-icon/components";
   addEventListener("keydown", (event) => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
       event.preventDefault();
-      dialog.open ? dialog.close() : open();
+      if (dialog.open) dialog.close();
+      else open();
     }
   });
 </script>

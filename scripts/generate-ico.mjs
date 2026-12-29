@@ -56,4 +56,4 @@ async function generateIco() {
     }
 }
 
-generateIco();
+await generateIco();

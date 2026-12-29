@@ -61,7 +61,7 @@ for (const [from, to, status] of rules) {
   assert.doesNotMatch(from, /^\/gallery\/amira-muhammad|\*/);
   if (to.startsWith('/')) assert.ok(existsSync(`dist${to}index.html`), to);
 }
-for (const file of readdirSync('dist', { recursive: true })) {
+for (const file of readdirSync('dist', { recursive: true, encoding: 'utf8' })) {
   assert.doesNotMatch(file, /amira-muhammad/i);
   if (/\.(html|js|json|xml)$/.test(file)) {
     assert.doesNotMatch(readFileSync(`dist/${file}`, 'utf8'), /media\.alphabravomedia\.co\/galleries\/amira-muhammad|329136c7db5de566/);
