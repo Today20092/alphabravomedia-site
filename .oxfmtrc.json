@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "astro": {
+    "compressHTML": "html"
+  },
+  "ignorePatterns": [
+    ".agent/**",
+    ".agents/**",
+    ".scratch/**",
+    "routes.lock.json",
+    "skills-lock.json",
+    "src/data/videos.json"
+  ]
+}

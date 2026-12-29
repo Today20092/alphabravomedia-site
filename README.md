@@ -7,7 +7,8 @@ The site at https://alphabravomedia.co: Ayoub's free video tools, and the guides
 ```bash
 pnpm install
 pnpm dev        # local site at http://localhost:4321
-pnpm check      # build, then test the built site
+pnpm check      # format, lint, types, build, test the built site, deploy dry run
+pnpm format     # fix formatting
 ```
 
 The first `pnpm check` on a computer also needs `pnpm exec playwright install chromium`.
@@ -16,12 +17,12 @@ The first `pnpm check` on a computer also needs `pnpm exec playwright install ch
 
 `pnpm new` asks a few questions and creates the file. You can also add files by hand:
 
-| Content | Where | Fields |
-| --- | --- | --- |
-| Article | `src/content/blog/<name>/index.mdx` | `title`, `pubDate`, `description`; optional `youtubeId`, `tool` (the name of a file in `src/content/tools/`), `tags`, `image` |
-| Tool | `src/content/tools/<name>.md` | `order`, `name`, `job`, `summary`, `level`, `runs`, `action`, `source`; optional `plate`, `license`, `steps` |
-| Gear | `src/content/gear/<name>.md` | `title`, `amazonLink`, `imageUrl`, `category`; optional `specs`, `status`, `note` |
-| Privacy and terms | `src/content/legal/` | `title` |
+| Content           | Where                               | Fields                                                                                                                        |
+| ----------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Article           | `src/content/blog/<name>/index.mdx` | `title`, `pubDate`, `description`; optional `youtubeId`, `tool` (the name of a file in `src/content/tools/`), `tags`, `image` |
+| Tool              | `src/content/tools/<name>.md`       | `order`, `name`, `job`, `summary`, `level`, `runs`, `action`, `source`; optional `plate`, `license`, `steps`                  |
+| Gear              | `src/content/gear/<name>.md`        | `title`, `amazonLink`, `imageUrl`, `category`; optional `specs`, `status`, `note`                                             |
+| Privacy and terms | `src/content/legal/`                | `title`                                                                                                                       |
 
 The exact rules are in [`src/content.config.ts`](src/content.config.ts). Contact details and social links are in [`src/site-config.ts`](src/site-config.ts).
 
