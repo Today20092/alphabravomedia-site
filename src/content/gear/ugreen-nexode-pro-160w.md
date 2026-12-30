@@ -4,17 +4,17 @@ amazonLink: "https://www.amazon.com/dp/B0FYFDD1WW?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/51NMLU5nJBL._AC_SL1500_.jpg"
 category: "Accessories"
 specs: "160W charger · 5 ports · Smart display"
-status: "current"
-note: "The fast, compact charger I use when traveling with a friend for batteries, cameras, and other devices. The display is a nice extra."
+status: "recommended"
+note: "The fast, compact charger I used when traveling with a friend for batteries, cameras, and other devices. The display is a nice extra."
 ---
 
-I bought this UGREEN charger from a friend, and we use it together when traveling. I like the charging speed and the size when we have several devices to charge.
+I bought this UGREEN charger from a friend, and we used it together when traveling. I liked the charging speed and the size when we had several devices to charge. I have since given mine away.
 
-## Why it is in my travel kit
+## Why it was in my travel kit
 
-We use it for camera batteries, cameras, DJI Osmo gear, and other devices. We also use it with the Tilta battery charging stations listed on this page.
+We used it for camera batteries, cameras, DJI Osmo gear, and other devices. We also used it with the Tilta battery charging stations listed on this page.
 
-The screen is a nice extra. It is not something I need, but I like being able to see that a device is charging.
+The screen is a nice extra. It is not something I need, but I liked being able to see that a device is charging.
 
 ## Match the charger to the device
 
