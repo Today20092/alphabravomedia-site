@@ -1,6 +1,6 @@
 ---
 title: 'Kondor Blue 12" Right-Angle USB-C Cable'
-amazonLink: "https://amzn.to/4crjE1A"
+amazonLink: "https://www.amazon.com/dp/B08PQKMYWN?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/815g9kBHoCL._SL1500_.jpg"
 category: "Accessories"
 specs: '12" · 10Gbps · 100W PD · Right angle'

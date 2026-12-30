@@ -1,6 +1,6 @@
 ---
 title: "RØDE PodMic Dynamic XLR Microphone"
-amazonLink: "https://amzn.to/4y3DxF7"
+amazonLink: "https://www.amazon.com/dp/B07MSCRCVK?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/61V2IPfjMEL._AC_SL1080_.jpg"
 category: "Audio"
 specs: "Dynamic · Cardioid · XLR · All-metal build"

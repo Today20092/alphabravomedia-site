@@ -1,6 +1,6 @@
 ---
 title: "SanDisk Extreme Portable SSD 1TB"
-amazonLink: "https://amzn.to/4fcvakW"
+amazonLink: "https://www.amazon.com/dp/B08GTYFC37?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/61zuR3UMnWL._AC_SL1500_.jpg"
 category: "Accessories"
 specs: "1TB · Up to 1050MB/s · USB-C"

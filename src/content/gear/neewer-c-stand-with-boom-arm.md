@@ -1,6 +1,6 @@
 ---
 title: "NEEWER Stainless Steel C-Stand with Boom Arm"
-amazonLink: "https://amzn.to/4g5u7lf"
+amazonLink: "https://www.amazon.com/dp/B01GUQUBEW?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/51Excmkjp6L._AC_SL1500_.jpg"
 category: "Lights"
 specs: "Stainless steel · Boom arm · Grip head"

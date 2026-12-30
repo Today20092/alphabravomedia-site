@@ -1,6 +1,6 @@
 ---
 title: "Fidioto USB-C to Mini-USB Adapters, 5-Pack"
-amazonLink: "https://amzn.to/4ypEWH9"
+amazonLink: "https://www.amazon.com/dp/B0DB5Q7NTL?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/614NRO1TzOL._AC_SL1500_.jpg"
 category: "Accessories"
 specs: "USB-C female · Mini-USB male · Data adapter · 5-pack"

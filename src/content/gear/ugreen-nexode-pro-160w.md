@@ -1,6 +1,6 @@
 ---
 title: "UGREEN Nexode Pro 160W 5-Port USB-C Charger"
-amazonLink: "https://amzn.to/4z9iAcV"
+amazonLink: "https://www.amazon.com/dp/B0FYFDD1WW?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/51NMLU5nJBL._AC_SL1500_.jpg"
 category: "Accessories"
 specs: "160W charger · 5 ports · Smart display"

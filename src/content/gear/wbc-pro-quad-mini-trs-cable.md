@@ -1,6 +1,6 @@
 ---
 title: "WBC-PRO-Quad-Mini 3.5mm TRS Cable (4 ft)"
-amazonLink: "https://amzn.to/3KUb1mL"
+amazonLink: "https://www.amazon.com/dp/B0F5PTVM53?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/81ihKg2niML._SL1500_.jpg"
 category: "Audio"
 specs: "3.5mm TRS · Star-quad · 4 ft"

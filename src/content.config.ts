@@ -22,7 +22,8 @@ const gear = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/gear" }),
   schema: z.object({
     title: z.string(),
-    amazonLink: z.string().url(),
+    // Full link with this site's tracking ID, so Amazon's reports show what the site sells
+    amazonLink: z.string().regex(/^https:\/\/www\.amazon\.com\/dp\/[A-Z0-9]{10}\?tag=abmsite-20$/),
     imageUrl: z.string(),
     category: z.string(),
     specs: z.string().optional(),

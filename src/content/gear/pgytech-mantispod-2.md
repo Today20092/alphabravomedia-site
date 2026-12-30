@@ -1,6 +1,6 @@
 ---
 title: "PGYTECH MantisPod 2.0 Mini Tripod"
-amazonLink: "https://amzn.to/3RSPf2J"
+amazonLink: "https://www.amazon.com/dp/B0BKFLH1H8?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/61yRFZMtwAL._AC_SL1500_.jpg"
 category: "Accessories"
 specs: "Desk tripod · Vlogging grip"

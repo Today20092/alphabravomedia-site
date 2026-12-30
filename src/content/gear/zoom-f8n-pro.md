@@ -1,6 +1,6 @@
 ---
 title: "Zoom F8n Pro Field Recorder"
-amazonLink: "https://amzn.to/4y2AOfl"
+amazonLink: "https://www.amazon.com/dp/B09TQ5HVB3?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/71jDKsSYBmL._AC_SL1500_.jpg"
 category: "Audio"
 specs: "32-bit float · Up to 75 dB gain · USB Mini-B"

@@ -1,6 +1,6 @@
 ---
 title: "Deity V-Mic D4 Mini Video Microphone"
-amazonLink: "https://amzn.to/4sjyUo6"
+amazonLink: "https://www.amazon.com/dp/B0995SY1FL?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/71Nzk0KLulL._AC_SL1500_.jpg"
 category: "Audio"
 status: "current"

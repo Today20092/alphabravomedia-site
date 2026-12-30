@@ -1,6 +1,6 @@
 ---
 title: "Sigma 16-28mm F2.8 DG Lens"
-amazonLink: "https://amzn.to/4raFhcu"
+amazonLink: "https://www.amazon.com/dp/B0B33S8XBJ?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/71H3sA-TvZL._AC_SL1500_.jpg"
 category: "Lens"
 status: "current"

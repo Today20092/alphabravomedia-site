@@ -1,6 +1,6 @@
 ---
 title: "Zoom H1essential Recorder"
-amazonLink: "https://amzn.to/4j8LfaF"
+amazonLink: "https://www.amazon.com/dp/B0CSL4PXDV?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/71ZSeXVXWdL._AC_SL1500_.jpg"
 category: "Audio"
 specs: "Stereo · 32-bit float · Pocket size"

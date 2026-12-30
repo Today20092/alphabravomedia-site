@@ -1,6 +1,6 @@
 ---
 title: "SmallRig SSD Mount Bracket"
-amazonLink: "https://amzn.to/4jACPIZ"
+amazonLink: "https://www.amazon.com/dp/B07X2PHMCF?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/61sugumvF4L._AC_SL1500_.jpg"
 category: "Accessories"
 specs: '1/4"-20 threads · Made for Samsung T5 size'

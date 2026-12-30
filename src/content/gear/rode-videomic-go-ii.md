@@ -1,6 +1,6 @@
 ---
 title: "RØDE VideoMic GO II"
-amazonLink: "https://amzn.to/429paC3"
+amazonLink: "https://www.amazon.com/dp/B0D6X93C58?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/71k0CKbGqJL._AC_SL1500_.jpg"
 category: "Audio"
 specs: "Shotgun · 3.5mm + USB-C · No battery"

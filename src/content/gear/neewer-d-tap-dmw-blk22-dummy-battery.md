@@ -1,6 +1,6 @@
 ---
 title: "NEEWER D-Tap to DMW-BLK22 Dummy Battery"
-amazonLink: "https://amzn.to/3Ri1JAS"
+amazonLink: "https://www.amazon.com/dp/B0D95F5YYK?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/61Sht6bL6KL._AC_SL1500_.jpg"
 category: "Accessories"
 specs: "D-Tap · Lumix S5II/S5IIX, S9, GH6, GH7"

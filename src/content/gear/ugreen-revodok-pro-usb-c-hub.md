@@ -1,6 +1,6 @@
 ---
 title: "UGREEN Revodok Pro 6-in-1 USB-C Hub"
-amazonLink: "https://amzn.to/3VJjrTd"
+amazonLink: "https://www.amazon.com/dp/B0D1XLNWP2?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/61xYe-oAWDL._AC_SL1500_.jpg"
 category: "Accessories"
 specs: "6-in-1 hub · 10Gbps USB · 4K 60Hz HDMI"

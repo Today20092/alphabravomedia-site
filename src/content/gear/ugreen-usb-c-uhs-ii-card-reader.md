@@ -1,6 +1,6 @@
 ---
 title: "UGREEN USB-C UHS-II SD Card Reader"
-amazonLink: "https://amzn.to/4dOa0Im"
+amazonLink: "https://www.amazon.com/dp/B0BNBXVLZS?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/61hJddwOBEL._AC_SL1500_.jpg"
 category: "Accessories"
 specs: "USB-C · SD 4.0 / UHS-II · SD + microSD"

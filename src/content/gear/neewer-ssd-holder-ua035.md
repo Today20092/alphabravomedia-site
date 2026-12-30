@@ -1,6 +1,6 @@
 ---
 title: "NEEWER SSD Holder UA035"
-amazonLink: "https://amzn.to/3RKgAEm"
+amazonLink: "https://www.amazon.com/dp/B0CGZVM8YC?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/61pHon3uo8L._AC_SL1500_.jpg"
 category: "Accessories"
 specs: "Cold shoe mount · Cable clamp"

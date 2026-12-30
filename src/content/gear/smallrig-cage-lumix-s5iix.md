@@ -1,6 +1,6 @@
 ---
 title: "SmallRig Cage for Lumix S5IIX"
-amazonLink: "https://amzn.to/4d0m4q2"
+amazonLink: "https://www.amazon.com/dp/B0FM3Q7V53?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/71c362fI0qL._AC_SL1500_.jpg"
 category: "Accessories"
 specs: 'Full cage · Arca-Swiss base · 1/4"-20 threads'

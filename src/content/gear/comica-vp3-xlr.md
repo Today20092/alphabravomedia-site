@@ -1,6 +1,6 @@
 ---
 title: "COMICA VP3 XLR Shotgun Microphone"
-amazonLink: "https://amzn.to/3Op8S4z"
+amazonLink: "https://www.amazon.com/dp/B0DXK2N32N?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/61XzvrCz9hL._AC_SY300_SX300_QL70_FMwebp_.jpg"
 category: "Audio"
 note: "An XLR microphone option for setups with a compatible recorder, mixer, or audio input."

@@ -1,6 +1,6 @@
 ---
 title: "SmallRig Foldable V-Mount Battery Plate"
-amazonLink: "https://amzn.to/4dxnIzA"
+amazonLink: "https://www.amazon.com/dp/B0C1NHKRFR?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/71HQPTvVP5L._AC_SL1500_.jpg"
 category: "Accessories"
 specs: "Folds flat · Mounts on a cage or rods"

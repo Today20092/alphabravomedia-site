@@ -1,6 +1,6 @@
 ---
 title: "SmallRig VB99 SE Mini V-Mount Battery"
-amazonLink: "https://amzn.to/4wkEgCd"
+amazonLink: "https://www.amazon.com/dp/B0D73TGYY4?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/61giS8mkOhL._AC_SL1500_.jpg"
 category: "Accessories"
 specs: "99Wh · 6800mAh · PD 65W USB-C · D-Tap"

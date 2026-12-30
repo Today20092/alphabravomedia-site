@@ -1,6 +1,6 @@
 ---
 title: "PEC-PAD Lint-Free Wipes"
-amazonLink: "https://amzn.to/4nBWdY0"
+amazonLink: "https://www.amazon.com/dp/B004JOJ1EY?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/712tlNZsk6L._AC_SL1500_.jpg"
 category: "Accessories"
 specs: '4" x 4" · Lint free · Non-abrasive'

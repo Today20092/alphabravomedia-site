@@ -1,6 +1,6 @@
 ---
 title: "SmallRig Cage for Lumix S5II / S5IIX / G9II"
-amazonLink: "https://amzn.to/3JIoWvv"
+amazonLink: "https://www.amazon.com/dp/B0BS982NXB?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/61CSsDvmJAL._AC_SL1500_.jpg"
 category: "Accessories"
 specs: "2 cold shoes · 2 NATO rails · Arca-Swiss base"

@@ -1,6 +1,6 @@
 ---
 title: "RØDE NT1 5th Gen Condenser Microphone"
-amazonLink: "https://amzn.to/42L6xov"
+amazonLink: "https://www.amazon.com/dp/B0BQHHZ1QQ?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/51-vfZouwQL._AC_SL1080_.jpg"
 category: "Audio"
 specs: "Condenser · Cardioid · XLR + USB-C"

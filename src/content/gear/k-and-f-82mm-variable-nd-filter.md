@@ -1,6 +1,6 @@
 ---
 title: "K&F Concept 82mm Variable ND2-32 and Polarizer Filter"
-amazonLink: "https://amzn.to/3G3vyTz"
+amazonLink: "https://www.amazon.com/dp/B0CTH79LDB?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/71L90GjKiRL._AC_SL1500_.jpg"
 category: "Lens"
 specs: "82mm · ND2-32 · Built-in polarizer"

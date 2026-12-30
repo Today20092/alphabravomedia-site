@@ -1,6 +1,6 @@
 ---
 title: "Tilta DMW-BLK22 Portable Charging Station"
-amazonLink: "https://amzn.to/4uUZ2XT"
+amazonLink: "https://www.amazon.com/dp/B0F1DS1186?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/61p1+htYMIL._AC_SL1500_.jpg"
 category: "Accessories"
 note: "A multi-battery charging option for DMW-BLK22 batteries used by compatible Lumix cameras."

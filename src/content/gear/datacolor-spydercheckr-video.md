@@ -1,6 +1,6 @@
 ---
 title: "Datacolor SpyderCheckr Video"
-amazonLink: "https://amzn.to/48mlxgl"
+amazonLink: "https://www.amazon.com/dp/B0CHH626W2?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/7155MsHM6bL._AC_SL1500_.jpg"
 category: "Accessories"
 specs: "Video color chart · Grey card"

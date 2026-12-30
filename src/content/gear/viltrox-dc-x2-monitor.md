@@ -1,6 +1,6 @@
 ---
 title: 'VILTROX DC-X2 6" Camera Monitor'
-amazonLink: "https://amzn.to/3Jb6ATX"
+amazonLink: "https://www.amazon.com/dp/B0DB1RBVX3?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/71FypcOcOBL._AC_SL1500_.jpg"
 category: "Accessories"
 specs: '6" touchscreen · 2000 nits · 4K HDMI in/out'
