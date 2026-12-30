@@ -1,6 +1,6 @@
 ---
 title: "Calibrite ColorChecker Passport Video 2"
-amazonLink: "https://amzn.to/42tGd29"
+amazonLink: "https://www.amazon.com/dp/B0CJ4DRZPJ?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/7150mOxx7+L._AC_SL1500_.jpg"
 category: "Accessories"
 specs: "Pocket case · Video color and grey targets"

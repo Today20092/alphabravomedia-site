@@ -1,6 +1,6 @@
 ---
 title: "SmallRig Foldable V-Mount Battery Plate (Arca)"
-amazonLink: "https://amzn.to/4crhJdo"
+amazonLink: "https://www.amazon.com/dp/B0CQM164ZH?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/6162x16dT+L._AC_SL1500_.jpg"
 category: "Accessories"
 specs: "Folds flat · Arca quick release plate"

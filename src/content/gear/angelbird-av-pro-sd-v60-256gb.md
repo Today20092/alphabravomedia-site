@@ -1,6 +1,6 @@
 ---
 title: "Angelbird AV PRO SD V60 256GB"
-amazonLink: "https://amzn.to/3RB17ql"
+amazonLink: "https://www.amazon.com/dp/B082DLCV8G?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/813gPwnkWIL._AC_SL1500_.jpg"
 category: "Accessories"
 specs: "256GB · SDXC UHS-II · V60"

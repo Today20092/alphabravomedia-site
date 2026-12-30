@@ -1,6 +1,6 @@
 ---
 title: "Sony WH-1000XM4 Headphones"
-amazonLink: "https://amzn.to/4ncAzcd"
+amazonLink: "https://www.amazon.com/dp/B0863TXGM3?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/61oqO1AMbdL._AC_SL1500_.jpg"
 category: "Audio"
 specs: "Over-ear · Noise cancelling · Wired or Bluetooth"

@@ -1,6 +1,6 @@
 ---
 title: "Aputure Amaran COB 60X S LED Video Light"
-amazonLink: "https://amzn.to/4boBbaX"
+amazonLink: "https://www.amazon.com/dp/B09JYQ54GQ?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/71qz98wn-OL._AC_SL1500_.jpg"
 category: "Lights"
 status: "current"

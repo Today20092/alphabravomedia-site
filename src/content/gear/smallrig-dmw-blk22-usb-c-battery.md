@@ -1,6 +1,6 @@
 ---
 title: "SmallRig DMW-BLK22 USB-C Battery"
-amazonLink: "https://amzn.to/3RMy2Ik"
+amazonLink: "https://www.amazon.com/dp/B0DJR7T6DR?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/612pdqBr86L._AC_SL1500_.jpg"
 category: "Accessories"
 specs: "2520mAh · Charges over USB-C"

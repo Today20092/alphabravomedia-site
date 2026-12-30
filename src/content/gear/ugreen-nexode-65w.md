@@ -1,6 +1,6 @@
 ---
 title: "UGREEN Nexode 65W GaN USB-C Wall Charger"
-amazonLink: "https://amzn.to/4tNHsEt"
+amazonLink: "https://www.amazon.com/dp/B0CYZ52VPX?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/51nKMY3u+hL._AC_SY300_SX300_QL70_FMwebp_.jpg"
 category: "Accessories"
 status: "current"

@@ -1,6 +1,6 @@
 ---
 title: "Gator Rok-It Tripod Microphone Stand"
-amazonLink: "https://amzn.to/4jAieaG"
+amazonLink: "https://www.amazon.com/dp/B0DZ34W5T4?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/41zL0d1cgBL._AC_SL1080_.jpg"
 category: "Accessories"
 specs: "RI-MIC-520 · Adjustable height · Collapsible tripod"

@@ -1,6 +1,6 @@
 ---
 title: "Datacolor SpyderCheckr 24 Color Chart"
-amazonLink: "https://amzn.to/4nGYOAg"
+amazonLink: "https://www.amazon.com/dp/B00LPS46TW?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/610JRw4SBkL._AC_SL1500_.jpg"
 category: "Accessories"
 specs: "24 color patches · Grey card"

@@ -1,6 +1,6 @@
 ---
 title: "Sigma 85mm F1.4 DG DN Art L-Mount Lens"
-amazonLink: "https://amzn.to/4hpsCRj"
+amazonLink: "https://www.amazon.com/dp/B08FND4Z17?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/61eSm5UPyzL._AC_SL1500_.jpg"
 category: "Lens"
 specs: "85mm prime · f/1.4 · L-Mount"

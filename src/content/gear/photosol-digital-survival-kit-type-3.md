@@ -1,6 +1,6 @@
 ---
 title: "Photographic Solutions Digital Survival Kit (Type 3, 24mm)"
-amazonLink: "https://amzn.to/4mnC0nM"
+amazonLink: "https://www.amazon.com/dp/B019EAWPMM?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/81e1icLQUML._AC_SL1500_.jpg"
 category: "Accessories"
 specs: "Sensor swabs · PEC-PADs · Eclipse fluid"

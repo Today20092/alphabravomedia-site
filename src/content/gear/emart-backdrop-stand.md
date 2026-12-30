@@ -1,6 +1,6 @@
 ---
 title: "EMART Backdrop Stand (10 x 7 ft)"
-amazonLink: "https://amzn.to/46cd3po"
+amazonLink: "https://www.amazon.com/dp/B00MTF6ZVC?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/61bWAEXbMEL._AC_SL1500_.jpg"
 category: "Accessories"
 specs: "10 x 7 ft · Adjustable · Folds for travel"

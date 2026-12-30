@@ -1,6 +1,6 @@
 ---
 title: "Zoom H6essential Recorder"
-amazonLink: "https://amzn.to/4j4w6H7"
+amazonLink: "https://www.amazon.com/dp/B0CSL83SYC?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/61qhiEHtIIL._AC_SL1500_.jpg"
 category: "Audio"
 specs: "6 tracks · 32-bit float · 4 XLR inputs"

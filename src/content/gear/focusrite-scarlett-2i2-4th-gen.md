@@ -1,6 +1,6 @@
 ---
 title: "Focusrite Scarlett 2i2 4th Gen Audio Interface"
-amazonLink: "https://amzn.to/494r1fN"
+amazonLink: "https://www.amazon.com/dp/B0C5JRTS3Y?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/51qc3EmcjYL._AC_SL1500_.jpg"
 category: "Audio"
 specs: "2 inputs · XLR/line · USB-C"

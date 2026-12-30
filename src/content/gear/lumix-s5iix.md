@@ -1,6 +1,6 @@
 ---
 title: "Panasonic Lumix S5IIX Full-Frame Cinema Camera"
-amazonLink: "https://amzn.to/4r8qU8v"
+amazonLink: "https://www.amazon.com/dp/B0BR8FY5HT?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/81ePPdH2feL._AC_SL1500_.jpg"
 category: "Camera"
 status: "current"

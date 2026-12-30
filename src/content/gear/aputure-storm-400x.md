@@ -1,6 +1,6 @@
 ---
 title: "Aputure STORM 400x LED Light"
-amazonLink: "https://amzn.to/43619MJ"
+amazonLink: "https://www.amazon.com/dp/B0FGXC72XQ?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/61la02YJ5VL._AC_SL1500_.jpg"
 category: "Lights"
 specs: "400W · Bi-color · Bowens mount"

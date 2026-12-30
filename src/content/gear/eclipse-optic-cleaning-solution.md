@@ -1,6 +1,6 @@
 ---
 title: "Eclipse Optic Cleaning Solution"
-amazonLink: "https://amzn.to/3VkHMeS"
+amazonLink: "https://www.amazon.com/dp/B07RKWJ833?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/613If+hM-RL._AC_SL1500_.jpg"
 category: "Accessories"
 specs: "Sensor and lens cleaning fluid"

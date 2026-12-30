@@ -1,6 +1,6 @@
 ---
 title: "Lexar ES3 Portable SSD 1TB"
-amazonLink: "https://amzn.to/4wmtA62"
+amazonLink: "https://www.amazon.com/dp/B0DYDHLN81?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/51xD2RTskKL._AC_SL1500_.jpg"
 category: "Accessories"
 specs: "1TB · Up to 1050MB/s · USB 3.2 Gen 2"

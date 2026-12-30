@@ -1,6 +1,6 @@
 ---
 title: "Aputure Amaran Pano 60c RGB Panel Light Kit"
-amazonLink: "https://amzn.to/4cq88Ea"
+amazonLink: "https://www.amazon.com/dp/B0DYSVCF7F?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/61376aE74eL._AC_SX679_.jpg"
 category: "Lights"
 note: "An RGB panel option when your setup calls for colored light rather than a bi-color key."

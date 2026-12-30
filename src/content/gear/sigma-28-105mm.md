@@ -1,6 +1,6 @@
 ---
 title: "Sigma 28-105mm F2.8 DG DN L-Mount Lens"
-amazonLink: "https://amzn.to/4r5fNwS"
+amazonLink: "https://www.amazon.com/dp/B0DH9QMB59?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/71q9-cDpTLL._AC_SL1500_.jpg"
 category: "Lens"
 status: "considering"

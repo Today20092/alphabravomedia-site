@@ -1,6 +1,6 @@
 ---
 title: "Tilta NP-FZ100 Portable Charging Station"
-amazonLink: "https://amzn.to/4cq0s4V"
+amazonLink: "https://www.amazon.com/dp/B0DZ4XLB13?tag=abmsite-20"
 imageUrl: "https://m.media-amazon.com/images/I/611Ts0B3wNL._AC_SL1500_.jpg"
 category: "Accessories"
 status: "current"
