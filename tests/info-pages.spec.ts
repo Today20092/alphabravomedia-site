@@ -56,3 +56,20 @@ test("Work with me sends every offer to ayoubabed.xyz and shows no prices", asyn
     page.getByRole("contentinfo").getByRole("link", { name: "Work with me" }),
   ).toHaveAttribute("href", "/work-with-me/");
 });
+
+test("Join shows percentages without dollar amounts and asks for answers by email", async ({
+  page,
+}) => {
+  await page.goto("/join/");
+  const main = page.getByRole("main");
+  await expect(main).toContainText("10%");
+  await expect(main).not.toContainText("$");
+  await expect(main).toContainText("No shares are for sale.");
+  await expect(main.getByRole("link", { name: "Email me your answers" })).toHaveAttribute(
+    "href",
+    /^mailto:contact@alphabravomedia\.co\?subject=/,
+  );
+  await expect(
+    page.getByRole("contentinfo").getByRole("link", { name: "Join the team" }),
+  ).toHaveAttribute("href", "/join/");
+});
