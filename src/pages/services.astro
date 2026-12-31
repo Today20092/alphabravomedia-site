@@ -8,12 +8,25 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import { callPrices, eventPrices, podcastPackages, quoteEmail, usd } from "../data/services";
 import { siteConfig } from "../site-config";
 
-const jumps = [
-  { icon: "mdi:microphone", name: "Podcasts", id: "podcast" },
-  { icon: "mdi:camera", name: "Event photos", id: "event" },
-  { icon: "mdi:video", name: "Videos", id: "video" },
-  { icon: "mdi:hammer-wrench", name: "Websites and tools", id: "tool" },
-  { icon: "mdi:video-account", name: "Video calls", id: "call" },
+const from = (price: number) => `from ${usd(price)}`;
+const board = [
+  {
+    icon: "mdi:microphone",
+    name: "Podcasts",
+    id: "podcast",
+    price: from(podcastPackages[0].price),
+  },
+  { icon: "mdi:camera", name: "Event photos", id: "event", price: from(eventPrices[0].price) },
+  { icon: "mdi:video", name: "Videos", id: "video", price: "by quote" },
+  { icon: "mdi:hammer-wrench", name: "Websites and tools", id: "tool", price: "by quote" },
+  { icon: "mdi:lifebuoy", name: "Setup help", id: "call", price: from(callPrices[0].price) },
+];
+const podcastQuestions = [
+  "Name of the show",
+  "City where we record",
+  "How many people are on camera",
+  "Episodes a month",
+  "First date you want",
 ];
 const topics = [
   {
@@ -45,9 +58,9 @@ const topics = [
 const steps = [
   { icon: "mdi:email-outline", name: "You ask", text: "Tell us what you need, where and when." },
   { icon: "mdi:file-document-outline", name: "We quote", text: "You get a price in writing." },
-  { icon: "mdi:calendar-check", name: "You book", text: "Half of the price holds your date." },
-  { icon: "mdi:video", name: "We make it", text: "We bring the gear, film and edit." },
-  { icon: "mdi:send-check", name: "You get it", text: "The other half is due at delivery." },
+  { icon: "mdi:calendar-check", name: "You book", text: "Pay half to hold your date." },
+  { icon: "mdi:video", name: "We make it", text: "We bring the gear and do the work." },
+  { icon: "mdi:send-check", name: "You get it", text: "Pay the other half at delivery." },
 ];
 ---
 
@@ -56,17 +69,22 @@ const steps = [
   description="Starting prices for podcast production, event photography, video, websites and setup calls from Alpha Bravo Media in Tampa, and how booking works."
 >
   <article data-pagefind-body>
-    <section class="unit dark-plate page-head">
-      <h1>Services and prices</h1>
-      <p>These are starting prices. Tell us about your project and we'll send you a quote.</p>
-      <p class="keys">
-        <a class="key main" href="#quote">Get a quote</a>
-      </p>
+    <section class="unit dark-plate page-head top">
+      <div>
+        <h1>Services and prices</h1>
+        <p>These are starting prices. Tell us about your project and we'll send you a quote.</p>
+        <p class="keys">
+          <a class="key main" href="#quote">Get a quote</a>
+        </p>
+      </div>
       <nav aria-label="Services">
-        <ul class="slots jumps">
-          {jumps.map(({ icon, name, id }) => (
+        <ul class="board">
+          {board.map(({ icon, name, id, price }) => (
             <li>
-              <a href={`#${id}`}><Icon name={icon} size={32} aria-hidden="true" />{name}</a>
+              <a href={`#${id}`}
+                ><Icon name={icon} size={28} aria-hidden="true" /><span>{name}</span
+                ><b>{price}</b></a
+              >
             </li>
           ))}
         </ul>
@@ -76,7 +94,8 @@ const steps = [
     <section class="unit green" id="podcast">
       <h2>Podcasts</h2>
       <p class="intro">
-        We set up at your place, record the episode and take everything down. You plan the talk.
+        We bring the cameras, microphones and lights, record the episode and pack up. You plan the
+        talk.
       </p>
       <ul class="packages">
         {podcastPackages.map(({ name, price, includes, popular }) => (
@@ -89,28 +108,19 @@ const steps = [
               ))}
             </ul>
             {popular && <p class="lamp">Our pick for a growing show</p>}
+            <p class="keys">
+              <a class="key" href={quoteEmail(`Podcast quote: ${name}`, podcastQuestions)}
+                >Ask about {name}</a
+              >
+            </p>
           </li>
         ))}
       </ul>
       <p class="intro">
-        Travel within 30 miles of Tampa is included. Ask about several cameras, a livestream or two
-        episodes in one visit.
-      </p>
-      <p class="keys">
-        <a
-          class="key"
-          href={quoteEmail("Podcast quote", [
-            "Name of the show",
-            "City where we record",
-            "How many people are on camera",
-            "Episodes a month",
-            "First date you want",
-            "Package",
-          ])}
-          >Ask about a podcast</a
-        ><a class="key" href="https://ayoubabed.xyz/services/podcast-production/"
-          >Extras and price calculator</a
-        >
+        Cutting out mistakes, extra cameras, a livestream and the original files cost extra.
+        <a href="https://ayoubabed.xyz/services/podcast-production/"
+          >Add up your price with the calculator on Ayoub's site</a
+        >.
       </p>
     </section>
 
@@ -125,8 +135,8 @@ const steps = [
       <div>
         <h2>Event photos</h2>
         <p class="intro">
-          Each photo reaches your online gallery within minutes. Portraits are included, and your
-          guests get their photos free.
+          Photos reach your online gallery within minutes. Portraits are included, and your guests
+          get their photos free. We use the light in the room, without flash or a backdrop.
         </p>
         <dl>
           {eventPrices.map(({ name, price }) => (
@@ -163,10 +173,12 @@ const steps = [
       <div>
         <h2>Videos</h2>
         <p class="intro">
-          Interviews, talks, school films, fundraisers and videos for your business. We take care of
-          light, sound and camera, and edit the result.
+          Interviews, talks, school and fundraising films, and videos for your business. We take
+          care of light, sound and camera, and edit the result.
         </p>
-        <p class="price"><b>Custom quote</b></p>
+        <p class="note">
+          We quote each video. The price depends on the filming, the place and the editing.
+        </p>
         <p class="keys">
           <a
             class="key"
@@ -192,8 +204,9 @@ const steps = [
           A website for your business, or software for a job you repeat: sorting files, a report
           from a spreadsheet, a small web app for your team.
         </p>
-        <p class="price"><b>Custom quote</b></p>
-        <p class="note">You get a fixed price and a delivery date before any work starts.</p>
+        <p class="note">
+          We quote each project. You get a fixed price and a delivery date before any work starts.
+        </p>
         <p class="keys">
           <a
             class="key"
@@ -210,7 +223,7 @@ const steps = [
     </section>
 
     <section class="unit" id="call">
-      <h2>Video calls</h2>
+      <h2>Setup help by video call</h2>
       <p class="intro">
         You share your screen. We fix the problem or set it up while you watch, so you can do it
         yourself next time.
@@ -256,8 +269,9 @@ const steps = [
         ))}
       </ol>
       <p class="intro">
-        We can also post the finished videos for you, on your own YouTube, Facebook and Instagram.
-        <a href="/publisher/">See how posting works</a>.
+        Travel within 30 miles of Tampa is included. From 30 to 60 miles costs $75. We can also
+        <a href="/publisher/">post finished videos to your own channels</a>. Calls are paid in full
+        before they start. Read the <a href="/terms/">booking terms</a>.
       </p>
     </section>
 
@@ -265,8 +279,8 @@ const steps = [
       <div>
         <h2>Tell us about your project</h2>
         <p class="intro">
-          Send the kind of job, the date and the place. Nothing is booked until you say yes to the
-          quote.
+          Send the kind of job, the date and the place. Asking is free, and nothing is booked until
+          you accept the quote and pay the deposit.
         </p>
       </div>
       <div>
@@ -280,13 +294,31 @@ const steps = [
               "Anything else we should know",
             ])}
             >Email us your project</a
-          ><a class="key" href="https://ayoubabed.xyz/contact/">Use a form instead</a>
+          ><a class="key" href="https://ayoubabed.xyz/contact/">Use the form on Ayoub's site</a>
         </p>
-        <p class="note">Or write to {siteConfig.email}</p>
+        <p class="note address">
+          <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+          <button type="button" class="key" data-copy={siteConfig.email}>Copy address</button>
+          <span role="status"></span>
+        </p>
       </div>
     </section>
   </article>
 </SiteLayout>
+
+<script>
+  // Some computers have no email app, so the address can also be copied.
+  const button = document.querySelector<HTMLButtonElement>("[data-copy]")!;
+  const status = button.nextElementSibling!;
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy!);
+      status.textContent = "Copied";
+    } catch {
+      status.textContent = "Select the address to copy it";
+    }
+  });
+</script>
 
 <style>
   section {
@@ -295,24 +327,43 @@ const steps = [
   .page-head .keys {
     margin-top: 1.6rem;
   }
-  .jumps {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
-    margin-top: 2.4rem;
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 2.4rem clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
   }
-  .jumps a {
-    padding: 1rem;
+  .board {
+    display: grid;
+    gap: 3px;
+  }
+  .board a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 3.6rem;
+    padding: 0.5rem 1.2rem;
     background: var(--recess);
+    border-radius: 3px;
+    font-size: 1.25rem;
     font-weight: 600;
+    text-decoration: none;
   }
-  .jumps a:hover {
+  .board a:hover {
     background: var(--lip);
   }
-  .jumps svg {
+  .board svg {
+    flex: none;
     color: var(--amber);
+  }
+  .board b {
+    margin-left: auto;
+    white-space: nowrap;
+    font-weight: 600;
   }
   .intro {
     margin-top: 1.1rem;
-    max-width: 44rem;
+    max-width: 38rem;
     font-size: var(--text-large);
   }
   .keys {
@@ -332,9 +383,6 @@ const steps = [
     font-size: 2.2rem;
     line-height: 1.1;
     color: var(--ink);
-  }
-  .side .price {
-    margin-top: 1.1rem;
   }
   .packages {
     display: grid;
@@ -364,8 +412,21 @@ const steps = [
     color: var(--amber);
   }
   .packages .lamp {
+    margin-top: 1.1rem;
+  }
+  .packages .keys {
     margin-top: auto;
-    padding-top: 1.1rem;
+    padding-top: 1.3rem;
+  }
+  .packages .key {
+    width: 100%;
+  }
+  .address {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    margin-top: 1.2rem;
   }
   dl {
     display: grid;
@@ -386,8 +447,8 @@ const steps = [
   }
   .topics {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-    gap: 1.1rem 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+    gap: 1.1rem 1.6rem;
     margin-top: 1.8rem;
   }
   .topics li {
@@ -442,6 +503,7 @@ const steps = [
     align-items: center;
   }
   @media (max-width: 900px) {
+    .top,
     .side {
       grid-template-columns: minmax(0, 1fr);
     }

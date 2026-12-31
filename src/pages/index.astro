@@ -5,14 +5,12 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import Video from "../components/rack/Video.astro";
 import film from "../assets/work/aya-academy-film.webp";
 import workshop from "../assets/work/chamber-workshop.webp";
-import chopShop from "../assets/work/chop-shop-show.webp";
-import erchid from "../assets/work/erchid-law-firm.webp";
 import guest from "../assets/work/ya-hala-joe-show-guest.webp";
 import interview from "../assets/work/ya-hala-joe-show-wide.webp";
 import website from "../assets/work/ya-hala-website.webp";
-import noLosses from "../assets/podcast-no-losses-just-lessons.webp";
 import { callPrices, eventPrices, podcastPackages, usd } from "../data/services";
 import { featured, videoDate, videos } from "../lib/videos";
+import { siteConfig } from "../site-config";
 
 const services = [
   {
@@ -24,14 +22,14 @@ const services = [
   },
   {
     name: "Event photos",
-    text: "Photos reach your gallery within minutes. Your guests get them free.",
+    text: "Photos reach your online gallery within minutes. Your guests get them free.",
     price: `From ${usd(eventPrices[0].price)} for one hour`,
     href: "/services/#event",
     image: workshop,
   },
   {
     name: "Videos",
-    text: "Interviews, talks, school films and fundraisers, filmed and edited.",
+    text: "Interviews, talks, and school and fundraising films.",
     price: "Custom quote",
     href: "/services/#video",
     image: film,
@@ -45,33 +43,41 @@ const services = [
   },
 ];
 
-// The full stories are still on Ayoub's own site.
-const stories = "https://ayoubabed.xyz/portfolio/";
+// Client videos play here. The written stories are still on Ayoub's own site.
 const work = [
   {
+    id: "HU7C4bSoaG4",
     name: "Chop Shop Show",
     text: "Livestreamed, recorded in 4K and cut into about 40 clips an episode.",
-    href: `${stories}chop-shop-show-podcast/`,
-    image: chopShop,
   },
   {
+    id: "v3oAaRP0hnY",
     name: "No Losses, Just Lessons",
-    text: "Mike Trigg's podcast, produced by us since June 2024.",
-    href: `${stories}konan-bbq-podcast/`,
-    image: noLosses,
+    text: "Mike Trigg's podcast. We have produced it since June 2024.",
   },
   {
+    id: "MieVD2qjMIc",
     name: "Erchid Law Firm",
     text: "Videos the firm and Titletown Closing share with their clients.",
-    href: `${stories}omar-erchid-law-firm/`,
-    image: erchid,
   },
 ];
+const promises = [
+  {
+    name: "Honest",
+    text: "Our prices are public and your quote is in writing. No false claims, no fake reviews.",
+  },
+  { name: "Modest", text: "Respectful pictures and words. We don't use people's looks to sell." },
+  {
+    name: "Well made",
+    text: "When picture or sound needs a better tool, we build it, then give it away free.",
+  },
+];
+const youtube = siteConfig.socialLinks.find((link) => link.platform === "youtube")!.href;
 
 const tools = (await getCollection("tools"))
   .filter(({ data }) => data.level === "headline")
   .sort((a, b) => a.data.order - b.data.order);
-const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice(0, 5);
+const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice(0, 3);
 ---
 
 <SiteLayout
@@ -83,7 +89,7 @@ const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice
       <h1>We film it, edit it and post it.</h1>
       <p>
         Alpha Bravo Media makes podcasts, videos, event photos and websites for businesses and
-        community groups in Tampa. We bring the cameras, sound and lights to you.
+        community groups in Tampa. We bring the gear to you.
       </p>
       <p class="keys">
         <a class="key main" href="/services/">See services and prices</a
@@ -107,7 +113,7 @@ const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice
 
   <section class="unit">
     <h2>What do you need?</h2>
-    <ul class="slots pictures">
+    <ul class="slots pictures services">
       {services.map(({ name, text, price, href, image }) => (
         <li>
           <a {href}>
@@ -120,7 +126,7 @@ const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice
       ))}
     </ul>
     <p class="call">
-      Stuck on your own setup? <a href="/services/#call">Book a video call</a> from
+      Want to do it yourself? <a href="/services/#call">Get setup help by video call</a> from
       {usd(callPrices[0].price)}.
     </p>
   </section>
@@ -128,16 +134,26 @@ const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice
   <section class="unit green" id="work">
     <div class="head">
       <h2>Our work</h2>
-      <a class="key" href={stories}>See all work</a>
+      <a class="key" href="https://ayoubabed.xyz/portfolio/">More work on Ayoub's site</a>
     </div>
-    <ul class="slots pictures">
-      {work.map(({ name, text, href, image }) => (
+    <ul class="work">
+      {work.map(({ id, name, text }) => (
         <li>
-          <a {href}>
-            <Image src={image} alt="" widths={[400, 800]} sizes="(max-width: 600px) 90vw, 28rem" />
-            <h3>{name}</h3>
-            <p>{text}</p>
-          </a>
+          <div class="screen"><Video {id} title={name} /></div>
+          <h3>{name}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="unit blue">
+    <h2>What you can count on</h2>
+    <ul class="promises">
+      {promises.map(({ name, text }) => (
+        <li>
+          <h3>{name}</h3>
+          <p>{text}</p>
         </li>
       ))}
     </ul>
@@ -146,7 +162,10 @@ const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice
   <section class="unit dark-plate">
     <div class="head">
       <h2>Learn with us on YouTube</h2>
-      <a class="key" href="/videos/">All videos</a>
+      <p class="keys">
+        <a class="key" href="/videos/">All videos</a
+        ><a class="key" href={`${youtube}?sub_confirmation=1`}>Subscribe</a>
+      </p>
     </div>
     <ul class="videos video-rows">
       {watch.map(({ id, title, published }, i) => (
@@ -161,7 +180,7 @@ const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice
 
   <section class="unit">
     <div class="head">
-      <h2>Tools we made, free for you</h2>
+      <h2>Our tools, free and open source</h2>
       <a class="key" href="/tools/">All free tools</a>
     </div>
     <ul class="slots">
@@ -212,8 +231,35 @@ const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice
     font-size: var(--text-large);
     font-weight: 600;
   }
-  .green .slots a {
-    background: var(--recess);
+  .work,
+  .promises {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.8rem clamp(1.2rem, 2.5vw, 2.5rem);
+    margin-top: 1.6rem;
+  }
+  .work h3 {
+    margin-top: 1rem;
+  }
+  /* The play mark sits in the corner, clear of faces and titles. */
+  :is(.work, .videos) :global(.video svg) {
+    inset: auto 0.6rem 0.6rem auto;
+    width: 3rem;
+  }
+  .blue h2 {
+    font-size: var(--text-h3);
+    color: var(--soft);
+  }
+  :is(.work, .promises) p {
+    margin-top: 0.4rem;
+    max-width: 26rem;
+    color: var(--soft);
+  }
+  .promises h3 {
+    font-size: clamp(2rem, 3.4vw, 3.2rem);
+  }
+  .promises p {
+    font-size: var(--text-large);
   }
   .call {
     margin-top: 1.4rem;
@@ -228,7 +274,7 @@ const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice
   }
   .videos {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.6rem 1.3rem;
     margin-top: 1.6rem;
   }
@@ -238,9 +284,6 @@ const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice
   .videos li {
     min-width: 0;
   }
-  .videos li:first-child {
-    grid-row: span 2;
-  }
   /* :where lets the shared video-rows style win on phones. */
   :where(.videos) h3 {
     font-size: 1.2rem;
@@ -248,22 +291,33 @@ const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice
     margin-top: 0.7rem;
     overflow-wrap: anywhere;
   }
-  .videos li:first-child h3 {
-    font-size: clamp(1.6rem, 2.5vw, 2.3rem);
-    line-height: 1.15;
-  }
   @media (max-width: 900px) {
     .hero {
       grid-template-columns: minmax(0, 1fr);
     }
-    .videos {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .videos li:first-child {
-      grid-column: 1 / -1;
+  }
+  @media (max-width: 700px) {
+    .work,
+    .promises {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
   @media (max-width: 600px) {
+    /* On phones a service is a row: small picture, then the words. */
+    .services a {
+      display: grid;
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      grid-template-rows: auto 1fr auto;
+      gap: 0.25rem 1rem;
+      padding: 0.8rem;
+    }
+    .services img {
+      grid-row: span 3;
+      height: 100%;
+      min-height: 7rem;
+      aspect-ratio: auto;
+      margin: 0;
+    }
     .videos {
       grid-template-columns: minmax(0, 1fr);
     }

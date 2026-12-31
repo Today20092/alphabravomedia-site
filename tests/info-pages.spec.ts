@@ -37,6 +37,7 @@ test("an unknown address answers 404, stays out of search engines and offers a w
 
 test("Services shows every price and opens an email that asks for the details", async ({
   page,
+  context,
 }) => {
   await page.goto("/services/");
   const main = page.getByRole("main");
@@ -54,4 +55,14 @@ test("Services shows every price and opens an email that asks for the details", 
   expect(quote.pathname).toBe("contact@alphabravomedia.co");
   expect(quote.searchParams.get("subject")).toBe("Event photo quote");
   expect(quote.searchParams.get("body")).toContain("Date and time:\r\n");
+  await expect(main.getByRole("link", { name: "Ask about Growth" })).toHaveAttribute(
+    "href",
+    /subject=Podcast%20quote%3A%20Growth/,
+  );
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await main.getByRole("button", { name: "Copy address" }).click();
+  await expect(main.getByText("Copied")).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    "contact@alphabravomedia.co",
+  );
 });

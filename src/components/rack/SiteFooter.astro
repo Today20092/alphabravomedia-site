@@ -1,5 +1,7 @@
 ---
 import { siteConfig } from "../../site-config";
+
+const youtube = siteConfig.socialLinks.find((link) => link.platform === "youtube")!.href;
 ---
 
 <footer class="unit">
@@ -10,6 +12,7 @@ import { siteConfig } from "../../site-config";
     <a href="/contact/">Contact</a>
     <a href="/gear/">Gear</a>
     <a href="/downloads/">Downloads</a>
+    <a href={youtube}>YouTube</a>
     <a href="https://github.com/Today20092">GitHub</a>
     <a href="/privacy/">Privacy</a>
     <a href="/terms/">Terms</a>

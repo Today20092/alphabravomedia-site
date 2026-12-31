@@ -9,7 +9,6 @@ const sections = [
   { href: "/blog/", label: "Guides" },
   { href: "/about/", label: "About" },
 ];
-const youtube = siteConfig.socialLinks.find((link) => link.platform === "youtube")!.href;
 ---
 
 <header class="unit bare">
@@ -45,9 +44,7 @@ const youtube = siteConfig.socialLinks.find((link) => link.platform === "youtube
         size={18}
       />
     </button>
-    <a class="key youtube" href={youtube}
-      ><Icon name="mdi:youtube" size={24} /><span>YouTube</span></a
-    >
+    <a class="key quote" href="/services/#quote"><span>Get a</span> quote</a>
   </div>
 </header>
 
@@ -115,6 +112,9 @@ const youtube = siteConfig.socialLinks.find((link) => link.platform === "youtube
     gap: 0.8rem;
     align-items: center;
   }
+  .quote {
+    gap: 0.3rem;
+  }
   .rocker {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -166,8 +166,11 @@ const youtube = siteConfig.socialLinks.find((link) => link.platform === "youtube
     .end {
       gap: 0.5rem;
     }
-    /* The icon stays; the word is only hidden from view. */
-    .youtube span {
+    /* Phones show "Quote"; screen readers still hear "Get a quote". */
+    .quote {
+      text-transform: capitalize;
+    }
+    .quote span {
       position: absolute;
       width: 1px;
       height: 1px;

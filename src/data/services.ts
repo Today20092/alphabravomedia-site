@@ -8,10 +8,11 @@ export const podcastPackages = [
     price: 450,
     includes: [
       "Up to 2 hours of recording at your place",
-      "4K video, color graded",
-      "A mic for each voice, sound mastered",
+      "4K video with the colors corrected",
+      "A mic for each voice, and clear, even sound",
+      "Start and end trimmed",
       "YouTube description and chapters",
-      "Delivered in 3 days",
+      "Ready in 3 days",
     ],
   },
   {
@@ -20,9 +21,9 @@ export const podcastPackages = [
     popular: true,
     includes: [
       "Everything in Record & Polish",
-      "3 animated shorts",
-      "3 titles and 3 thumbnails to test",
-      "Posted to YouTube, Instagram and Facebook",
+      "3 short animated clips",
+      "3 titles and 3 cover pictures to test",
+      "Posted to your YouTube, Instagram and Facebook",
       "A summary of your numbers each month",
     ],
   },
@@ -30,11 +31,12 @@ export const podcastPackages = [
     name: "Full Service",
     price: 1000,
     includes: [
-      "Everything in Growth, with 6 shorts",
-      "10 more highlight clips",
+      "Everything in Growth, with 6 short clips",
+      "10 more clips of the best moments",
       "Your show on Spotify and podcast apps",
       "A report after every episode",
-      "A live dashboard and a monthly planning call",
+      "A page with your live numbers",
+      "A planning call each month",
     ],
   },
 ];
