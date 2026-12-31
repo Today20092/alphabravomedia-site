@@ -1,68 +1,142 @@
 ---
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import BleedDemo from "../components/rack/BleedDemo.astro";
-import ExposureDemo from "../components/rack/ExposureDemo.astro";
-import GuideList from "../components/rack/GuideList.astro";
-import QualityDemo from "../components/rack/QualityDemo.astro";
 import Video from "../components/rack/Video.astro";
+import film from "../assets/work/aya-academy-film.webp";
+import workshop from "../assets/work/chamber-workshop.webp";
+import chopShop from "../assets/work/chop-shop-show.webp";
+import erchid from "../assets/work/erchid-law-firm.webp";
+import guest from "../assets/work/ya-hala-joe-show-guest.webp";
+import interview from "../assets/work/ya-hala-joe-show-wide.webp";
+import website from "../assets/work/ya-hala-website.webp";
+import noLosses from "../assets/podcast-no-losses-just-lessons.webp";
+import { callPrices, eventPrices, podcastPackages, usd } from "../data/services";
 import { featured, videoDate, videos } from "../lib/videos";
 
-const tools = (await getCollection("tools")).sort((a, b) => a.data.order - b.data.order);
-const tool = (id: string) => tools.find((item) => item.id === id)!;
-const lut = tool("false-color-lut-builder");
-const demos = [
-  { ...tool("cleanslate"), Demo: BleedDemo },
-  { ...tool("archivebench"), Demo: QualityDemo },
+const services = [
+  {
+    name: "Podcasts",
+    text: "We bring the studio to you and deliver the finished episode in 3 days.",
+    price: `From ${usd(podcastPackages[0].price)} an episode`,
+    href: "/services/#podcast",
+    image: guest,
+  },
+  {
+    name: "Event photos",
+    text: "Photos reach your gallery within minutes. Your guests get them free.",
+    price: `From ${usd(eventPrices[0].price)} for one hour`,
+    href: "/services/#event",
+    image: workshop,
+  },
+  {
+    name: "Videos",
+    text: "Interviews, talks, school films and fundraisers, filmed and edited.",
+    price: "Custom quote",
+    href: "/services/#video",
+    image: film,
+  },
+  {
+    name: "Websites and tools",
+    text: "A site for your business, or software for a job you repeat.",
+    price: "Custom quote",
+    href: "/services/#tool",
+    image: website,
+  },
 ];
-const smaller = tools.filter(({ data }) => data.level !== "headline");
+
+// The full stories are still on Ayoub's own site.
+const stories = "https://ayoubabed.xyz/portfolio/";
+const work = [
+  {
+    name: "Chop Shop Show",
+    text: "Livestreamed, recorded in 4K and cut into about 40 clips an episode.",
+    href: `${stories}chop-shop-show-podcast/`,
+    image: chopShop,
+  },
+  {
+    name: "No Losses, Just Lessons",
+    text: "Mike Trigg's podcast, produced by us since June 2024.",
+    href: `${stories}konan-bbq-podcast/`,
+    image: noLosses,
+  },
+  {
+    name: "Erchid Law Firm",
+    text: "Videos the firm and Titletown Closing share with their clients.",
+    href: `${stories}omar-erchid-law-firm/`,
+    image: erchid,
+  },
+];
+
+const tools = (await getCollection("tools"))
+  .filter(({ data }) => data.level === "headline")
+  .sort((a, b) => a.data.order - b.data.order);
 const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice(0, 5);
 ---
 
 <SiteLayout
-  title="Free video tools, made by Ayoub | Alpha Bravo Media"
-  description="Free tools for checking exposure, removing microphone bleed and archiving footage, with videos and guides that show how to use them. Made by a videographer."
+  title="Podcast, video and event photography in Tampa | Alpha Bravo Media"
+  description="Alpha Bravo Media films, edits and publishes podcasts, videos and event photos for Tampa businesses and community groups. See our work and prices."
 >
-  <ExposureDemo>
-    <h1>Free video tools, made by someone who needed them.</h1>
-    <p>
-      I'm Ayoub, a videographer in Tampa. When a job needs a tool that doesn't exist, I build it,
-      give it away and show you how to use it.
-    </p>
-    <p class="keys" slot="action">
-      <a class="key main" href={lut.data.action.href}>{lut.data.action.label}</a
-      ><a class="key" href={`/tools/${lut.id}/`}>How it works</a>
-    </p>
-  </ExposureDemo>
-
-  {demos.map(({ id, data, Demo }) => (
-    <section class:list={["unit tool", data.plate]}>
-      <div>
-        <h2><a href={`/tools/${id}/`}>{data.name}</a></h2>
-        <p>{data.summary}</p>
-        <p class="runs">{data.runs}</p>
-        <p class="keys">
-          <a class="key" href={data.action.href}>{data.action.label}</a
-          ><a class="key" href={`/tools/${id}/`} aria-label={`How it works: ${data.name}`}
-            >How it works</a
-          >
-        </p>
+  <section class="unit dark-plate hero">
+    <div>
+      <h1>We film it, edit it and post it.</h1>
+      <p>
+        Alpha Bravo Media makes podcasts, videos, event photos and websites for businesses and
+        community groups in Tampa. We bring the cameras, sound and lights to you.
+      </p>
+      <p class="keys">
+        <a class="key main" href="/services/">See services and prices</a
+        ><a class="key" href="/services/#quote">Get a quote</a>
+      </p>
+    </div>
+    <figure>
+      <div class="screen">
+        <Image
+          src={interview}
+          alt="Two men in a podcast interview across a white table in a hotel atrium at night"
+          widths={[480, 960, 1440]}
+          sizes="(max-width: 900px) 92vw, 52vw"
+          loading="eager"
+          fetchpriority="high"
+        />
       </div>
-      <Demo />
-    </section>
-  ))}
+      <figcaption>Ya Hala USA × Joe Show, filmed in a busy hotel atrium in Tampa</figcaption>
+    </figure>
+  </section>
 
   <section class="unit">
-    <h2>Smaller tools</h2>
-    <ul class="slots">
-      {smaller.map(({ id, data }) => (
+    <h2>What do you need?</h2>
+    <ul class="slots pictures">
+      {services.map(({ name, text, price, href, image }) => (
         <li>
-          <a href={`/tools/${id}/`}>
-            <h3>{data.name}</h3>
-            <p>{data.summary}</p>
-            <span class:list={["lamp", { waiting: data.level === "early" }]}
-              >{data.level === "early" && "Early. "}{data.runs}</span
-            >
+          <a {href}>
+            <Image src={image} alt="" widths={[400, 800]} sizes="(max-width: 600px) 90vw, 22rem" />
+            <h3>{name}</h3>
+            <p>{text}</p>
+            <b>{price}</b>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="call">
+      Stuck on your own setup? <a href="/services/#call">Book a video call</a> from
+      {usd(callPrices[0].price)}.
+    </p>
+  </section>
+
+  <section class="unit green" id="work">
+    <div class="head">
+      <h2>Our work</h2>
+      <a class="key" href={stories}>See all work</a>
+    </div>
+    <ul class="slots pictures">
+      {work.map(({ name, text, href, image }) => (
+        <li>
+          <a {href}>
+            <Image src={image} alt="" widths={[400, 800]} sizes="(max-width: 600px) 90vw, 28rem" />
+            <h3>{name}</h3>
+            <p>{text}</p>
           </a>
         </li>
       ))}
@@ -71,7 +145,7 @@ const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice
 
   <section class="unit dark-plate">
     <div class="head">
-      <h2>Watch how it works</h2>
+      <h2>Learn with us on YouTube</h2>
       <a class="key" href="/videos/">All videos</a>
     </div>
     <ul class="videos video-rows">
@@ -87,46 +161,63 @@ const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice
 
   <section class="unit">
     <div class="head">
-      <h2>Read the method</h2>
-      <a class="key" href="/blog/">All guides</a>
+      <h2>Tools we made, free for you</h2>
+      <a class="key" href="/tools/">All free tools</a>
     </div>
-    <div class="guides"><GuideList limit={4} /></div>
+    <ul class="slots">
+      {tools.map(({ id, data }) => (
+        <li>
+          <a href={`/tools/${id}/`}>
+            <h3>{data.name}</h3>
+            <p>{data.summary}</p>
+            <span class="lamp">{data.runs}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </section>
 </SiteLayout>
 
 <style>
-  .tool {
+  .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-    gap: 2rem clamp(2rem, 6vw, 6rem);
+    gap: 2rem clamp(2rem, 5vw, 4.5rem);
     align-items: center;
   }
-  .tool h2 {
-    font-size: clamp(2.2rem, 4vw, 3.6rem);
-  }
-  h2 a {
-    text-decoration: none;
-  }
-  h2 a:hover {
-    text-decoration: underline;
-  }
-  .tool p {
-    margin-top: 0.8rem;
-    font-size: 1.15rem;
-    max-width: 32rem;
-  }
-  .tool .runs {
-    font-size: 1rem;
+  .hero div > p {
+    margin-top: 1.2rem;
+    max-width: 34rem;
+    font-size: 1.25rem;
     color: var(--soft);
   }
-  .tool .keys {
-    margin-top: 1.4rem;
+  .hero .keys {
+    margin-top: 1.8rem;
   }
-  ul {
-    list-style: none;
-    padding: 0;
-    margin: 1.6rem 0 0;
-    display: grid;
+  figcaption {
+    margin-top: 0.6rem;
+    font-size: var(--text-small);
+    color: var(--soft);
+  }
+  .pictures img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 3px;
+    margin-bottom: 0.4rem;
+  }
+  .pictures b {
+    margin-top: auto;
+    padding-top: 0.4rem;
+    font-size: var(--text-large);
+    font-weight: 600;
+  }
+  .green .slots a {
+    background: var(--recess);
+  }
+  .call {
+    margin-top: 1.4rem;
+    font-size: var(--text-large);
   }
   .head {
     display: flex;
@@ -135,12 +226,14 @@ const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice
     align-items: center;
     gap: 1rem;
   }
-  .videos p {
-    color: var(--soft);
-  }
   .videos {
+    display: grid;
     grid-template-columns: 2fr 1fr 1fr;
     gap: 1.6rem 1.3rem;
+    margin-top: 1.6rem;
+  }
+  .videos p {
+    color: var(--soft);
   }
   .videos li {
     min-width: 0;
@@ -159,11 +252,8 @@ const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice
     font-size: clamp(1.6rem, 2.5vw, 2.3rem);
     line-height: 1.15;
   }
-  .guides {
-    margin-top: 1.6rem;
-  }
   @media (max-width: 900px) {
-    .tool {
+    .hero {
       grid-template-columns: minmax(0, 1fr);
     }
     .videos {

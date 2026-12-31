@@ -72,6 +72,7 @@
     "/gear/zoom-h6essential/": {"key":"","locale":"en"},
     "/privacy/": {"key":"","locale":"en"},
     "/publisher/": {"key":"","locale":"en"},
+    "/services/": {"key":"","locale":"en"},
     "/terms/": {"key":"","locale":"en"},
     "/tools/": {"key":"","locale":"en"},
     "/tools/archivebench/": {"key":"","locale":"en"},
@@ -82,7 +83,6 @@
     "/tools/rate-control-field-guide/": {"key":"","locale":"en"},
     "/tools/resolve-time-tracker/": {"key":"","locale":"en"},
     "/tools/waft/": {"key":"","locale":"en"},
-    "/videos/": {"key":"","locale":"en"},
-    "/work-with-me/": {"key":"","locale":"en"}
+    "/videos/": {"key":"","locale":"en"}
   }
 }

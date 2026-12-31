@@ -3,11 +3,11 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { load } from "cheerio";
 
-for (const route of ["services", "portfolio", "gallery", "resources"]) {
+for (const route of ["work-with-me", "portfolio", "gallery", "resources"]) {
   assert.equal(existsSync(`dist/${route}`), false, `${route} must not be built`);
 }
 const sitemap = readFileSync("dist/sitemap-0.xml", "utf8");
-assert.doesNotMatch(sitemap, /\/(services|portfolio|gallery)(\/|<)/);
+assert.doesNotMatch(sitemap, /\/(work-with-me|portfolio|gallery)(\/|<)/);
 assert.doesNotMatch(sitemap, /\/404\/?</);
 assert.doesNotMatch(sitemap, /\/resources\//);
 const notFound = load(readFileSync("dist/404.html", "utf8"));
@@ -23,12 +23,12 @@ const expected = {
   "/gear/sigma-16-28mm/sigma-28-105mm": "/gear/sigma-28-105mm/",
   "/gear/sigma-28-105mm/sigma-16-28mm": "/gear/sigma-16-28mm/",
   "/resources": "/tools/",
-  "/services": "/about/",
-  "/services/audio-setup": "/about/",
-  "/services/mobile-podcast": "/about/",
-  "/services/monthly-retainers": "/about/",
-  "/services/school-portraits": "/about/",
-  "/services/weddings": "/about/",
+  "/work-with-me": "/services/",
+  "/services/audio-setup": "/services/",
+  "/services/mobile-podcast": "/services/",
+  "/services/monthly-retainers": "/services/",
+  "/services/school-portraits": "/services/",
+  "/services/weddings": "/services/",
   "/portfolio": "https://ayoubabed.xyz/#portfolio",
   "/portfolio/av-live-production/ensuring-every-word-matters":
     "https://www.youtube.com/@alphabravomedia",

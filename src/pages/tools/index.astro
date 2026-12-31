@@ -1,26 +1,63 @@
 ---
 import { getCollection } from "astro:content";
+import BleedDemo from "../../components/rack/BleedDemo.astro";
+import ExposureDemo from "../../components/rack/ExposureDemo.astro";
+import QualityDemo from "../../components/rack/QualityDemo.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 
 const tools = (await getCollection("tools")).sort((a, b) => a.data.order - b.data.order);
+const tool = (id: string) => tools.find((item) => item.id === id)!;
+const lut = tool("false-color-lut-builder");
+const demos = [
+  { ...tool("cleanslate"), Demo: BleedDemo },
+  { ...tool("archivebench"), Demo: QualityDemo },
+];
 ---
 
 <SiteLayout
   title="Free video tools by job | Alpha Bravo Media"
   description="Free tools for checking exposure, removing microphone bleed, archiving projects, planning file sizes and more. Find yours by the job you need done."
 >
-  <section class="unit page-head">
-    <h1>What do you need to do?</h1>
-    <p>Every tool is free. The ones marked Early aren't finished yet.</p>
-  </section>
+  <ExposureDemo>
+    <h1>Free video tools, made by someone who needed them.</h1>
+    <p>
+      I'm Ayoub, a videographer in Tampa. When a job needs a tool that doesn't exist, I build it,
+      give it away and show you how to use it.
+    </p>
+    <p class="keys" slot="action">
+      <a class="key main" href={lut.data.action.href}>{lut.data.action.label}</a
+      ><a class="key" href={`/tools/${lut.id}/`}>How it works</a>
+    </p>
+  </ExposureDemo>
 
-  <section class="unit list" aria-label="Tools by job">
+  {demos.map(({ id, data, Demo }) => (
+    <section class:list={["unit tool", data.plate]}>
+      <div>
+        <h2><a href={`/tools/${id}/`}>{data.name}</a></h2>
+        <p>{data.summary}</p>
+        <p class="runs">{data.runs}</p>
+        <p class="keys">
+          <a class="key" href={data.action.href}>{data.action.label}</a
+          ><a class="key" href={`/tools/${id}/`} aria-label={`How it works: ${data.name}`}
+            >How it works</a
+          >
+        </p>
+      </div>
+      <Demo />
+    </section>
+  ))}
+
+  <section class="unit list">
+    <div>
+      <h2>What do you need to do?</h2>
+      <p>Every tool is free. The ones marked Early aren't finished yet.</p>
+    </div>
     <ul>
       {tools.map(({ id, data }) => (
         <li class={data.plate}>
-          <h2>{data.job}</h2>
+          <h3>{data.job}</h3>
           <div>
-            <h3><a href={`/tools/${id}/`}>{data.name}</a></h3>
+            <h4><a href={`/tools/${id}/`}>{data.name}</a></h4>
             <p>{data.summary}</p>
           </div>
           <span class:list={["lamp", { waiting: data.level === "early" }]}
@@ -49,9 +86,52 @@ const tools = (await getCollection("tools")).sort((a, b) => a.data.order - b.dat
       ><a class="key" href="/contact/">Email me</a>
     </p>
   </section>
+
+  <section class="unit help">
+    <div>
+      <h2>Want to say thanks?</h2>
+      <p>The tools and guides stay free. A tip on Ko-fi helps me keep making them.</p>
+    </div>
+    <p class="keys"><a class="key" href="https://ko-fi.com/ayoubab1">Tip on Ko-fi</a></p>
+  </section>
 </SiteLayout>
 
 <style>
+  .tool {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 2rem clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .tool h2 {
+    font-size: clamp(2.2rem, 4vw, 3.6rem);
+  }
+  h2 a {
+    text-decoration: none;
+  }
+  h2 a:hover {
+    text-decoration: underline;
+  }
+  .tool p {
+    margin-top: 0.8rem;
+    font-size: 1.15rem;
+    max-width: 32rem;
+  }
+  .tool .runs {
+    font-size: 1rem;
+    color: var(--soft);
+  }
+  .tool .keys {
+    margin-top: 1.4rem;
+  }
+  .list > div {
+    padding: 0.6rem clamp(1rem, 2.6vw, 2.4rem) 1.6rem;
+  }
+  .list > div p {
+    margin-top: 0.6rem;
+    font-size: var(--text-large);
+    color: var(--soft);
+  }
   .list {
     padding: 2.3rem clamp(0.6rem, 1.4vw, 1.2rem) clamp(0.6rem, 1.4vw, 1.2rem);
   }
@@ -73,32 +153,32 @@ const tools = (await getCollection("tools")).sort((a, b) => a.data.order - b.dat
     background: var(--metal);
     padding-block: 2rem;
   }
-  h2 {
+  li h3 {
     font-size: clamp(1.4rem, 2.1vw, 1.9rem);
   }
-  li:is(.blue, .green, .red) h2 {
+  li:is(.blue, .green, .red) h3 {
     font-size: clamp(1.7rem, 2.9vw, 2.6rem);
   }
   li p {
     color: var(--soft);
   }
-  h3 {
+  h4 {
     font-size: 1.25rem;
   }
-  h3 a {
+  h4 a {
     text-decoration: none;
   }
   /* The whole row is the link. */
-  h3 a::after {
+  h4 a::after {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: var(--radius);
   }
-  li:hover h3 a {
+  li:hover h4 a {
     text-decoration: underline;
   }
-  h3 a:focus-visible {
+  h4 a:focus-visible {
     outline: 0;
   }
   li:has(a:focus-visible) {
@@ -116,6 +196,9 @@ const tools = (await getCollection("tools")).sort((a, b) => a.data.order - b.dat
     margin-bottom: 0.6rem;
   }
   @media (max-width: 900px) {
+    .tool {
+      grid-template-columns: minmax(0, 1fr);
+    }
     li {
       grid-template-columns: minmax(0, 1fr);
     }

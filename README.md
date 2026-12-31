@@ -1,6 +1,6 @@
 # Alpha Bravo Media website
 
-The site at https://alphabravomedia.co: Ayoub's free video tools, and the guides, videos and gear notes behind them. Built with Astro and plain CSS.
+The site at https://alphabravomedia.co: what Alpha Bravo Media does for customers and what it costs, plus the free video tools, guides, videos and gear notes. Built with Astro and plain CSS.
 
 ## Run it
 
