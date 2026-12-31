@@ -192,10 +192,12 @@ const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice
 
     <section class="unit">
       <div class="head">
-        <h2>Our tools, free and open source</h2>
+        <h2>Our free tools</h2>
         <a class="key" href="/tools/">All free tools</a>
       </div>
-      <p class="for">For people who film and edit. Anyone can read the code and change it.</p>
+      <p class="for">
+        For people who film and edit. They are open source: anyone can read the code and change it.
+      </p>
       <ul class="slots">
         {tools.map(({ id, data }) => (
           <li>

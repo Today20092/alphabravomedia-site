@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import worker, { type Env } from "../src/worker";
 
 const form = (page: Page) => page.locator(".quote-form");
@@ -75,6 +75,11 @@ test("wrong answers are named, and focus goes to the first one", async ({ page }
   await form(page).getByLabel("Date").fill("9999-12-31");
   await form(page).getByRole("button", { name: "Send my request" }).click();
   await expect(form(page).getByText("Check the year.")).toBeVisible();
+  // A reload doesn't question the same address again.
+  await page.reload();
+  await form(page).getByRole("button", { name: "Send my request" }).click();
+  await expect(form(page).getByText("Check the year.")).toBeVisible();
+  await expect(form(page).getByText("Did you mean")).toBeHidden();
 });
 
 test("a failed send keeps the answers and offers other ways", async ({ page, context }) => {
@@ -178,4 +183,32 @@ test("the longest form fits a 320 px screen, and Skip to content shows above the
   const skip = page.getByRole("link", { name: "Skip to content" });
   await expect(skip).toBeFocused();
   await skip.click({ trial: true });
+});
+
+test("the Send bar covers neither the chosen package nor a message on a phone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const top = async () => (await form(page).locator(".send").boundingBox())!.y;
+  const bottom = async (part: Locator) => {
+    const box = (await part.boundingBox())!;
+    return box.y + box.height;
+  };
+  for (const pick of ["Growth", "Full Service"]) {
+    await page.goto(`/services/?need=podcast&pick=${encodeURIComponent(pick)}#quote`);
+    const pack = form(page).locator(".picks label").filter({ hasText: pick }).first();
+    await expect(async () => expect(await bottom(pack)).toBeLessThanOrEqual(await top())).toPass();
+  }
+  await form(page).getByLabel("Your name").fill("Sam");
+  await form(page).getByLabel("Your email").fill("sam@gmial.com");
+  await form(page).getByLabel("Your email").press("Enter");
+  const keep = form(page).getByRole("button", { name: "Keep mine" });
+  await expect(async () => expect(await bottom(keep)).toBeLessThanOrEqual(await top())).toPass();
+});
+
+test("a quote link from another page moves the keyboard to the form", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("a[href='/services/#quote']:visible").first().click();
+  await page.waitForURL("**/services/#quote", { waitUntil: "load" });
+  await expect(page.getByRole("heading", { name: "Get a quote" })).toBeFocused();
 });

@@ -326,11 +326,15 @@ const podcastHours = [
     show();
   }
 
+  /** The address that the person told us is right. */
+  let kept = "";
+
   // Answers survive a reload, in this tab only.
   const draft = "abm-quote";
   const save = (given: Answers) => {
     try {
-      if (given.length) sessionStorage.setItem(draft, JSON.stringify(given));
+      const all = kept ? [...given, ["kept", kept]] : given;
+      if (given.length) sessionStorage.setItem(draft, JSON.stringify(all));
       else sessionStorage.removeItem(draft);
     } catch {}
   };
@@ -354,9 +358,8 @@ const podcastHours = [
     };
   }
 
-  // The address without a common typing mistake, and the one that the person told us is right.
+  /** The address without a common typing mistake. */
   let meant = "";
-  let kept = "";
   const checks: Record<string, () => string> = {
     need: () => (need() ? "" : "Choose one, so we know what to price."),
     date: () => {
@@ -428,6 +431,10 @@ const podcastHours = [
       email.focus();
     });
 
+  /** Scrolls the whole part clear of the Send bar. */
+  const reveal = (part?: Element | null) => part?.scrollIntoView({ block: "nearest" });
+  form.addEventListener("focusin", (event) => reveal((event.target as Element).closest(".field")));
+
   let sending = false;
   let cleared: Answers = [];
   clear.addEventListener("click", () => {
@@ -468,9 +475,9 @@ const podcastHours = [
     if (sending) return;
     const wrong = checkIds.filter((id) => !check(id));
     if (wrong.length) {
-      controls()
-        .find((control) => idOf(control) === wrong[0])!
-        .focus();
+      const first = controls().find((control) => idOf(control) === wrong[0])!;
+      first.focus();
+      reveal(first.closest(".field, fieldset"));
       return;
     }
     sending = true;
@@ -549,6 +556,7 @@ const podcastHours = [
   try {
     const saved: Answers = JSON.parse(sessionStorage.getItem(draft) ?? "[]");
     fill(saved);
+    kept = saved.find(([name]) => name === "kept")?.[1] ?? "";
     if (saved.some(([name]) => name === sentMark[0]) && !linked.searchParams.has("need")) confirm();
   } catch {
     show();
@@ -569,12 +577,21 @@ const podcastHours = [
     }
     arrive();
   });
+  const title = document.querySelector<HTMLElement>("#quote")!;
   function arrive() {
-    const title = document.querySelector<HTMLElement>("#quote h2")!;
     title.scrollIntoView();
     title.focus({ preventScroll: true });
+    reveal(form.querySelector("[name=Package]:checked:enabled")?.closest("label"));
   }
-  if (location.hash === "#quote") arrive();
+  if (location.hash === "#quote") {
+    arrive();
+    // The browser scrolls to the heading again as the page finishes loading. Repeat, unless people moved on.
+    const again = () => {
+      const { top } = title.getBoundingClientRect();
+      if (document.activeElement === title && top >= 0 && top < innerHeight) arrive();
+    };
+    addEventListener("load", () => setTimeout(again, 100));
+  }
 </script>
 
 <style>
@@ -727,6 +744,7 @@ const podcastHours = [
     font-size: clamp(1.2rem, 5vw, 1.5rem);
     font-weight: 700;
     line-height: 1.2;
+    text-wrap: balance;
   }
   .failed,
   .sent {
