@@ -35,9 +35,7 @@ test("an unknown address answers 404, stays out of search engines and offers a w
   );
 });
 
-test("Services shows every price and opens an email that asks for the details", async ({
-  page,
-}) => {
+test("Services shows every price", async ({ page }) => {
   await page.goto("/services/");
   const main = page.getByRole("main");
   for (const [section, prices] of Object.entries({
@@ -47,11 +45,4 @@ test("Services shows every price and opens an email that asks for the details", 
   }))
     for (const price of prices)
       await expect(main.locator(`#${section}`).getByText(price, { exact: true })).toBeVisible();
-  const quote = await main
-    .getByRole("link", { name: "Ask about an event" })
-    .getAttribute("href")
-    .then((href) => new URL(href!));
-  expect(quote.pathname).toBe("contact@alphabravomedia.co");
-  expect(quote.searchParams.get("subject")).toBe("Event photo quote");
-  expect(quote.searchParams.get("body")).toContain("Date and time:\r\n");
 });

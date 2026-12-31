@@ -2,52 +2,89 @@
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import film from "../assets/work/aya-academy-film.webp";
-import workshop from "../assets/work/chamber-workshop.webp";
+import group from "../assets/work/chamber-group.webp";
+import portrait1 from "../assets/work/chamber-portrait-1.webp";
+import portrait2 from "../assets/work/chamber-portrait-2.webp";
 import website from "../assets/work/ya-hala-website.webp";
+import QuoteForm from "../components/rack/QuoteForm.astro";
+import Video from "../components/rack/Video.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import { callPrices, eventPrices, podcastPackages, quoteEmail, usd } from "../data/services";
+import { callPrices, eventPrices, podcastPackages, quoteLink, usd } from "../data/services";
 import { siteConfig } from "../site-config";
 
-const jumps = [
-  { icon: "mdi:microphone", name: "Podcasts", id: "podcast" },
-  { icon: "mdi:camera", name: "Event photos", id: "event" },
-  { icon: "mdi:video", name: "Videos", id: "video" },
-  { icon: "mdi:hammer-wrench", name: "Websites and tools", id: "tool" },
-  { icon: "mdi:video-account", name: "Video calls", id: "call" },
+const from = (price: number) => `from ${usd(price)}`;
+const board = [
+  {
+    icon: "mdi:microphone",
+    name: "Podcasts",
+    id: "podcast",
+    price: from(podcastPackages[0].price),
+  },
+  { icon: "mdi:camera", name: "Event photos", id: "event", price: from(eventPrices[0].price) },
+  { icon: "mdi:video", name: "Videos", id: "video", price: "by quote" },
+  { icon: "mdi:hammer-wrench", name: "Websites and apps", id: "tool", price: "by quote" },
+  { icon: "mdi:lifebuoy", name: "Setup help", id: "call", price: from(callPrices[0].price) },
 ];
 const topics = [
   {
     icon: "mdi:movie-open-edit",
-    name: "DaVinci Resolve",
-    text: "Proxies, render settings, color management, archiving",
+    name: "Video editing",
+    text: "Smooth playback, good color and the right export settings in DaVinci Resolve",
   },
   {
     icon: "mdi:microphone-message",
     name: "Podcast sound",
-    text: "Microphone bleed, levels, a setup that fits your room",
+    text: "Clear voices, with each microphone hearing only its own speaker",
   },
-  {
-    icon: "mdi:sync",
-    name: "Footage backup",
-    text: "Phone, computer and NAS kept in sync with Syncthing",
-  },
+  { icon: "mdi:sync", name: "Backups", text: "Your files copy themselves to a second place" },
   {
     icon: "mdi:account-voice",
-    name: "Free dictation",
-    text: "Speech to text that runs on your own computer",
+    name: "Dictation",
+    text: "You talk and your computer types, with free software",
   },
   {
     icon: "mdi:robot-outline",
-    name: "AI agents",
-    text: "Agents that do real work on your computer or in your office",
+    name: "AI helpers",
+    text: "An assistant that does real jobs on your computer, such as sorting files",
   },
 ];
 const steps = [
-  { icon: "mdi:email-outline", name: "You ask", text: "Tell us what you need, where and when." },
+  { icon: "mdi:email-outline", name: "You ask", text: "Fill in the form below. It's free." },
   { icon: "mdi:file-document-outline", name: "We quote", text: "You get a price in writing." },
-  { icon: "mdi:calendar-check", name: "You book", text: "Half of the price holds your date." },
-  { icon: "mdi:video", name: "We make it", text: "We bring the gear, film and edit." },
-  { icon: "mdi:send-check", name: "You get it", text: "The other half is due at delivery." },
+  { icon: "mdi:calendar-check", name: "You book", text: "Pay half to hold your date." },
+  { icon: "mdi:video", name: "We make it", text: "We bring the gear and do the work." },
+  { icon: "mdi:send-check", name: "You get it", text: "Pay the other half at delivery." },
+];
+const questions = [
+  {
+    ask: "How do I pay?",
+    answer:
+      "Half holds your date, and the other half is due at delivery. Video calls are paid in full first. You can pay with Zelle, Cash App, Venmo, PayPal, a card or a check.",
+  },
+  {
+    ask: "What if I need to move the date or cancel?",
+    answer:
+      "Tell us at least 14 days before, and your deposit moves to a new date. If you cancel, we keep the deposit and you owe nothing more.",
+  },
+  {
+    ask: "When do I get my work?",
+    answer:
+      "Podcasts take 3 days. Most event photos are online within minutes. Event films and other videos take 3 to 8 weeks. Websites and apps come on the date in your quote.",
+  },
+  {
+    ask: "Do you travel?",
+    answer:
+      "Yes. Travel within 30 miles of Tampa is included. From 30 to 60 miles costs $75. We quote longer trips.",
+  },
+  {
+    ask: "What do I prepare for a podcast?",
+    answer:
+      "Your topic and your guests. We bring, set up and pack the gear. If you have no place to record, we can suggest free ones.",
+  },
+  {
+    ask: "Can you film a women-only event?",
+    answer: "Not yet. We film general events, and the men's side when an event is separated.",
+  },
 ];
 ---
 
@@ -56,17 +93,22 @@ const steps = [
   description="Starting prices for podcast production, event photography, video, websites and setup calls from Alpha Bravo Media in Tampa, and how booking works."
 >
   <article data-pagefind-body>
-    <section class="unit dark-plate page-head">
-      <h1>Services and prices</h1>
-      <p>These are starting prices. Tell us about your project and we'll send you a quote.</p>
-      <p class="keys">
-        <a class="key main" href="#quote">Get a quote</a>
-      </p>
-      <nav aria-label="Services">
-        <ul class="slots jumps">
-          {jumps.map(({ icon, name, id }) => (
+    <section class="unit dark-plate page-head top">
+      <div>
+        <h1>Services and prices</h1>
+        <p>These are starting prices. Tell us about your project and we'll send you a quote.</p>
+        <p class="keys">
+          <a class="key main" href="#quote">Get a quote</a>
+        </p>
+      </div>
+      <nav aria-label="Services" id="prices">
+        <ul class="board">
+          {board.map(({ icon, name, id, price }) => (
             <li>
-              <a href={`#${id}`}><Icon name={icon} size={32} aria-hidden="true" />{name}</a>
+              <a href={`#${id}`}
+                ><Icon name={icon} size={28} aria-hidden="true" /><span>{name}</span
+                ><b>{price}</b></a
+              >
             </li>
           ))}
         </ul>
@@ -74,216 +116,180 @@ const steps = [
     </section>
 
     <section class="unit green" id="podcast">
-      <h2>Podcasts</h2>
-      <p class="intro">
-        We set up at your place, record the episode and take everything down. You plan the talk.
-      </p>
+      <div class="side">
+        <div class="screen"><Video id="v3oAaRP0hnY" title="No Losses, Just Lessons" /></div>
+        <div>
+          <h2>Podcasts</h2>
+          <p class="intro">
+            We bring the cameras, microphones and lights, record the episode and pack up. You plan
+            the talk.
+          </p>
+          <p class="note">
+            Shown: No Losses, Just Lessons. We have produced Mike Trigg's podcast since June 2024.
+          </p>
+        </div>
+      </div>
       <ul class="packages">
-        {podcastPackages.map(({ name, price, includes, popular }) => (
+        {podcastPackages.map(({ name, tagline, price, includes, popular }) => (
           <li>
             <h3>{name}</h3>
             <p class="price"><b>{usd(price)}</b> an episode</p>
+            <p class="tagline">{tagline}</p>
             <ul>
               {includes.map((item) => (
                 <li><Icon name="mdi:check" size={22} aria-hidden="true" />{item}</li>
               ))}
             </ul>
             {popular && <p class="lamp">Our pick for a growing show</p>}
+            <p class="keys">
+              <a class="key" href={quoteLink("podcast", name)}>Ask about {name}</a>
+            </p>
           </li>
         ))}
       </ul>
       <p class="intro">
-        Travel within 30 miles of Tampa is included. Ask about several cameras, a livestream or two
-        episodes in one visit.
-      </p>
-      <p class="keys">
-        <a
-          class="key"
-          href={quoteEmail("Podcast quote", [
-            "Name of the show",
-            "City where we record",
-            "How many people are on camera",
-            "Episodes a month",
-            "First date you want",
-            "Package",
-          ])}
-          >Ask about a podcast</a
-        ><a class="key" href="https://ayoubabed.xyz/services/podcast-production/"
-          >Extras and price calculator</a
-        >
+        You can add a livestream, next-day delivery and more.
+        <a href={quoteLink("podcast")}>Choose the extras and see your price</a>. We quote extra
+        cameras.
       </p>
     </section>
 
-    <section class="unit side" id="event">
-      <div class="screen">
-        <Image
-          src={workshop}
-          alt="A speaker with a microphone at a business workshop"
-          width={960}
-        />
-      </div>
-      <div>
-        <h2>Event photos</h2>
+    <div>
+      <section class="unit side" id="event">
+        <div class="screen photos">
+          <Image src={group} alt="Six smiling men in a row at a business workshop" width={960} />
+          <Image src={portrait1} alt="Portrait of a guest in a blue suit" width={480} />
+          <Image src={portrait2} alt="Portrait of a smiling guest with glasses" width={480} />
+        </div>
+        <div>
+          <h2>Event photos</h2>
+          <p class="intro">
+            Photos reach your online gallery within minutes. Portraits are included, and your guests
+            get their photos free. We use the light in the room, without flash or a backdrop.
+          </p>
+          <dl>
+            {eventPrices.map(({ name, price }) => (
+              <div>
+                <dt>{name}</dt>
+                <dd>{usd(price)}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="keys">
+            <a class="key" href={quoteLink("event")}>Ask about an event</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="unit red side" id="video">
+        <div class="screen">
+          <Video id="79pB2SPVQBM" title="American Youth Academy, class of 2026">
+            <Image src={film} alt="" width={960} />
+          </Video>
+        </div>
+        <div>
+          <h2>Videos</h2>
+          <p class="intro">
+            Interviews, talks, school and fundraising films, and videos for your business. We take
+            care of light, sound and camera, and edit the result.
+          </p>
+          <p class="note">
+            We quote each video. The price depends on the filming, the place and the editing. Shown:
+            our film for the class of 2026 at American Youth Academy.
+          </p>
+          <p class="keys">
+            <a class="key" href={quoteLink("video")}>Ask about a video</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="unit blue side" id="tool">
+        <div class="screen">
+          <Image src={website} alt="The home page we built for Ya Hala USA" width={960} />
+        </div>
+        <div>
+          <h2>Websites and apps</h2>
+          <p class="intro">
+            A website for your business, or software for a job you repeat: sorting files, a report
+            from a spreadsheet, a small web app for your team.
+          </p>
+          <p class="note">
+            We quote each project. You get a fixed price and a delivery date before any work starts.
+          </p>
+          <p class="keys">
+            <a class="key" href={quoteLink("tool")}>Describe your project</a
+            ><a class="key" href="/tools/">See our free tools</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="unit" id="call">
+        <h2>Setup help by video call</h2>
         <p class="intro">
-          Each photo reaches your online gallery within minutes. Portraits are included, and your
-          guests get their photos free.
+          You share your screen. We fix the problem or set it up while you watch, so you can do it
+          yourself next time.
         </p>
         <dl>
-          {eventPrices.map(({ name, price }) => (
+          {callPrices.map(({ name, price }) => (
             <div>
               <dt>{name}</dt>
               <dd>{usd(price)}</dd>
             </div>
           ))}
         </dl>
+        <ul class="topics">
+          {topics.map(({ icon, name, text }) => (
+            <li>
+              <Icon name={icon} size={28} aria-hidden="true" />
+              <p><strong>{name}</strong>{text}</p>
+            </li>
+          ))}
+        </ul>
         <p class="keys">
-          <a
-            class="key"
-            href={quoteEmail("Event photo quote", [
-              "Kind of event",
-              "Date and time",
-              "Venue and city",
-              "Number of guests",
-              "Hours you need",
-            ])}
-            >Ask about an event</a
-          >
+          <a class="key" href={quoteLink("call")}>Ask for a call</a>
         </p>
-      </div>
-    </section>
+      </section>
 
-    <section class="unit red side" id="video">
-      <div class="screen">
-        <Image
-          src={film}
-          alt="A student talking into a microphone in a graduation film"
-          width={960}
-        />
-      </div>
-      <div>
-        <h2>Videos</h2>
-        <p class="intro">
-          Interviews, talks, school films, fundraisers and videos for your business. We take care of
-          light, sound and camera, and edit the result.
-        </p>
-        <p class="price"><b>Custom quote</b></p>
-        <p class="keys">
-          <a
-            class="key"
-            href={quoteEmail("Video quote", [
-              "What the video is for",
-              "Date and place",
-              "How long the finished video should be",
-              "When you need it",
-            ])}
-            >Ask about a video</a
-          >
-        </p>
-      </div>
-    </section>
+      <section class="unit dark-plate">
+        <h2>How it works</h2>
+        <ol class="steps">
+          {steps.map(({ icon, name, text }) => (
+            <li>
+              <Icon name={icon} size={36} aria-hidden="true" />
+              <h3>{name}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+        <h2 class="ask">Common questions</h2>
+        <div class="questions">
+          {questions.map(({ ask, answer }) => (
+            <details name="questions">
+              <summary>{ask}</summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+        <p class="intro">The full <a href="/terms/">booking terms</a> have the details.</p>
+      </section>
 
-    <section class="unit blue side" id="tool">
-      <div class="screen">
-        <Image src={website} alt="The home page we built for Ya Hala USA" width={960} />
-      </div>
-      <div>
-        <h2>Websites and tools</h2>
-        <p class="intro">
-          A website for your business, or software for a job you repeat: sorting files, a report
-          from a spreadsheet, a small web app for your team.
-        </p>
-        <p class="price"><b>Custom quote</b></p>
-        <p class="note">You get a fixed price and a delivery date before any work starts.</p>
-        <p class="keys">
-          <a
-            class="key"
-            href={quoteEmail("Website or tool quote", [
-              "What it should do",
-              "Who will use it",
-              "A site or tool you like",
-              "When you need it",
-            ])}
-            >Describe your project</a
-          ><a class="key" href="/tools/">See tools we made</a>
-        </p>
-      </div>
-    </section>
-
-    <section class="unit" id="call">
-      <h2>Video calls</h2>
-      <p class="intro">
-        You share your screen. We fix the problem or set it up while you watch, so you can do it
-        yourself next time.
+      <p class="keys float">
+        <a class="key" href="#prices">All prices</a
+        ><a class="key main" href="#quote">Get a quote</a>
       </p>
-      <dl>
-        {callPrices.map(({ name, price }) => (
-          <div>
-            <dt>{name}</dt>
-            <dd>{usd(price)}</dd>
-          </div>
-        ))}
-      </dl>
-      <ul class="topics">
-        {topics.map(({ icon, name, text }) => (
-          <li>
-            <Icon name={icon} size={28} aria-hidden="true" />
-            <p><strong>{name}</strong>{text}</p>
-          </li>
-        ))}
-      </ul>
-      <p class="keys">
-        <a
-          class="key"
-          href={quoteEmail("Video call", [
-            "What you need help with",
-            "30 or 60 minutes",
-            "Times that suit you",
-          ])}
-          >Ask for a call</a
-        >
-      </p>
-    </section>
+    </div>
 
-    <section class="unit dark-plate">
-      <h2>How it works</h2>
-      <ol class="steps">
-        {steps.map(({ icon, name, text }) => (
-          <li>
-            <Icon name={icon} size={36} aria-hidden="true" />
-            <h3>{name}</h3>
-            <p>{text}</p>
-          </li>
-        ))}
-      </ol>
-      <p class="intro">
-        We can also post the finished videos for you, on your own YouTube, Facebook and Instagram.
-        <a href="/publisher/">See how posting works</a>.
-      </p>
-    </section>
-
-    <section class="unit blue quote" id="quote">
+    <section class="unit blue quote">
       <div>
-        <h2>Tell us about your project</h2>
+        <h2 id="quote" tabindex="-1">Get a quote</h2>
         <p class="intro">
-          Send the kind of job, the date and the place. Nothing is booked until you say yes to the
-          quote.
+          Asking is free. Nothing is booked until you accept the price and pay the deposit.
+        </p>
+        <p class="note">
+          You can also write to <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.
         </p>
       </div>
-      <div>
-        <p class="keys">
-          <a
-            class="key main"
-            href={quoteEmail("Quote for a project", [
-              "What you need",
-              "Date",
-              "Place",
-              "Anything else we should know",
-            ])}
-            >Email us your project</a
-          ><a class="key" href="https://ayoubabed.xyz/contact/">Use a form instead</a>
-        </p>
-        <p class="note">Or write to {siteConfig.email}</p>
-      </div>
+      <QuoteForm />
     </section>
   </article>
 </SiteLayout>
@@ -295,24 +301,43 @@ const steps = [
   .page-head .keys {
     margin-top: 1.6rem;
   }
-  .jumps {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
-    margin-top: 2.4rem;
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 2.4rem clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
   }
-  .jumps a {
-    padding: 1rem;
+  .board {
+    display: grid;
+    gap: 3px;
+  }
+  .board a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 3.6rem;
+    padding: 0.5rem 1.2rem;
     background: var(--recess);
+    border-radius: 3px;
+    font-size: 1.25rem;
     font-weight: 600;
+    text-decoration: none;
   }
-  .jumps a:hover {
+  .board a:hover {
     background: var(--lip);
   }
-  .jumps svg {
+  .board svg {
+    flex: none;
     color: var(--amber);
+  }
+  .board b {
+    margin-left: auto;
+    white-space: nowrap;
+    font-weight: 600;
   }
   .intro {
     margin-top: 1.1rem;
-    max-width: 44rem;
+    max-width: 38rem;
     font-size: var(--text-large);
   }
   .keys {
@@ -333,8 +358,21 @@ const steps = [
     line-height: 1.1;
     color: var(--ink);
   }
-  .side .price {
-    margin-top: 1.1rem;
+  .tagline {
+    margin-top: 0.4rem;
+    font-weight: 600;
+  }
+  .photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .photos :global(img:first-child) {
+    grid-column: span 2;
+  }
+  .side :global(.video svg) {
+    inset: auto 0.6rem 0.6rem auto;
+    width: 3rem;
   }
   .packages {
     display: grid;
@@ -364,8 +402,43 @@ const steps = [
     color: var(--amber);
   }
   .packages .lamp {
+    margin-top: 1.1rem;
+  }
+  .packages .keys {
     margin-top: auto;
-    padding-top: 1.1rem;
+    padding-top: 1.3rem;
+  }
+  .packages .key {
+    width: 100%;
+  }
+  .ask {
+    margin-top: 2.2rem;
+    font-size: var(--text-h3);
+  }
+  .questions {
+    display: grid;
+    gap: 3px;
+    max-width: 48rem;
+    margin-top: 0.9rem;
+  }
+  details {
+    padding: 0 1.2rem;
+    background: var(--recess);
+    border-radius: 3px;
+  }
+  /* The mark stays outside, so a long question lines up with itself. */
+  summary {
+    margin-left: 1.1rem;
+    list-style-position: outside;
+    min-height: 3.2rem;
+    align-content: center;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  details p {
+    padding-bottom: 1.1rem;
+    max-width: 38rem;
+    color: var(--soft);
   }
   dl {
     display: grid;
@@ -386,8 +459,8 @@ const steps = [
   }
   .topics {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-    gap: 1.1rem 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+    gap: 1.1rem 1.6rem;
     margin-top: 1.8rem;
   }
   .topics li {
@@ -437,12 +510,14 @@ const steps = [
   }
   .quote {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-    gap: 1rem 3rem;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 1.8rem clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
   }
   @media (max-width: 900px) {
-    .side {
+    .top,
+    .side,
+    .quote {
       grid-template-columns: minmax(0, 1fr);
     }
     .steps {

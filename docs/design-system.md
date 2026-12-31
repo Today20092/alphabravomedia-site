@@ -30,6 +30,7 @@ Shared parts are classes in [`src/styles/rack/rack.css`](../src/styles/rack/rack
 | `page-head`                          | The title faceplate at the top of a page                                                                     |
 | `key`                                | A button or a link that acts like one. Add `main` for the single most important action on the page           |
 | `keys`                               | A row of keys                                                                                                |
+| `float`                              | With `keys`, last in a long section: stays at the bottom of a phone screen until that section ends           |
 | `screen`                             | A picture in a monitor frame                                                                                 |
 | `slots`                              | A grid of linked cards                                                                                       |
 | `panel`                              | A recessed area for a small demo, with its note in `<small>`                                                 |
@@ -41,6 +42,8 @@ Shared parts are classes in [`src/styles/rack/rack.css`](../src/styles/rack/rack
 | `visually-hidden`                    | Text only for screen readers                                                                                 |
 
 `<ExposureDemo>` is the false color demo: a whole faceplate, with a slot for the text and one for the action.
+
+`<QuoteForm />` is the quote form on the services page. `quoteLink("podcast", "Growth")` from `src/data/services.ts` opens it with those choices made. `src/worker.ts` emails the answers to us; its sender is on `hub.alphabravomedia.co`, because Cloudflare Email Sending on the main domain would break our Fastmail mail. `astro preview` has no Worker: run `pnpm wrangler dev` after a build to try the form.
 
 `<GearCard item />` is a piece of gear that links to its page.
 

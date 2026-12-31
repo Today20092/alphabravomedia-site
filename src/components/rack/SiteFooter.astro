@@ -1,15 +1,18 @@
 ---
 import { siteConfig } from "../../site-config";
+
+const youtube = siteConfig.socialLinks.find((link) => link.platform === "youtube")!.href;
 ---
 
 <footer class="unit">
   <p class="name">{siteConfig.siteName}</p>
-  <p>Podcasts, video and event photos in Tampa.</p>
+  <p>Podcasts, videos, event photos and websites in Tampa.</p>
   <nav aria-label="Footer">
     <a href="/services/">Services</a>
     <a href="/contact/">Contact</a>
     <a href="/gear/">Gear</a>
     <a href="/downloads/">Downloads</a>
+    <a href={youtube}>YouTube channel</a>
     <a href="https://github.com/Today20092">GitHub</a>
     <a href="/privacy/">Privacy</a>
     <a href="/terms/">Terms</a>
@@ -33,7 +36,7 @@ import { siteConfig } from "../../site-config";
     margin-left: auto;
   }
   nav a {
-    padding: 0.5rem 0;
+    padding: 0.6rem 0;
   }
   @media (max-width: 900px) {
     nav {

@@ -2,7 +2,7 @@
 order: 3
 name: "ArchiveBench"
 job: "Shrink finished projects"
-summary: "Finds the smallest archive files you can live with, tested on your own footage."
+summary: "Finds how small you can save old footage before it looks worse, tested on your own clips."
 level: "headline"
 plate: "red"
 runs: "Windows. macOS and Linux are experimental"

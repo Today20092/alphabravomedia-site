@@ -1,0 +1,778 @@
+---
+// The quote form. src/worker.ts emails it to us. Each field's name is the label that we read in that email.
+import {
+  callPrices,
+  eventEstimate,
+  needs,
+  podcastExtras,
+  podcastHour,
+  podcastPackages,
+  usd,
+} from "../../data/services";
+
+const eventHours = [1, 2, 3, 4, 5, 6, 7, 8];
+const podcastHours = [
+  { hours: 1, name: "Up to 1 hour" },
+  { hours: 2, name: "Up to 2 hours" },
+  { hours: 3, name: `3 hours, ${usd(podcastHour)} more` },
+  { hours: 4, name: `4 hours, ${usd(2 * podcastHour)} more` },
+];
+---
+
+<div class="quote-form" data-hour={podcastHour} data-pagefind-ignore>
+  <noscript>
+    <p class="problem">This form needs JavaScript. Email us instead.</p>
+    <style is:inline>
+      .quote-form form {
+        display: none !important;
+      }
+    </style>
+  </noscript>
+  <form novalidate>
+    <fieldset>
+      <legend>What do you need?</legend>
+      <div class="picks needs" id="need">
+        {needs.map(({ id, name }) => (
+          <label
+            ><input
+              type="radio"
+              name="What you need"
+              value={name}
+              data-need={id}
+              aria-describedby="need-problem"
+            /><span>{name}</span></label
+          >
+        ))}
+      </div>
+      <p class="problem" id="need-problem" hidden></p>
+    </fieldset>
+
+    <fieldset data-for="podcast" hidden disabled>
+      <legend>Which package?</legend>
+      <div class="picks">
+        <label
+          ><input
+            type="radio"
+            name="Package"
+            value="Help me choose"
+            data-price={podcastPackages[0].price}
+            checked
+          /><span>Help me choose</span></label
+        >
+        {podcastPackages.map(({ name, tagline, price }) => (
+          <label
+            ><input
+              type="radio"
+              name="Package"
+              value={name}
+              data-price={price}
+              aria-describedby={`about-${price}`}
+            /><span>{name}<small id={`about-${price}`}>{tagline}</small></span
+            ><b>{usd(price)}</b></label
+          >
+        ))}
+      </div>
+      <label class="field"
+        >How long is the recording?
+        <select name="Recording">
+          {podcastHours.map(({ hours, name }) => (
+            <option value={name} data-hours={hours} selected={hours === 2}>
+              {name}
+            </option>
+          ))}
+        </select>
+      </label>
+      <fieldset>
+        <legend>Add extras <small>optional</small></legend>
+        <div class="picks">
+          {podcastExtras.map(({ name, price, hourly, about }, i) => (
+            <label
+              ><input
+                type="checkbox"
+                name="Extra"
+                value={name}
+                data-price={price}
+                data-hourly={hourly}
+                aria-describedby={`extra-${i}`}
+              /><span>{name}<small id={`extra-${i}`}>{about}</small></span
+              ><b>+{usd(price)}{hourly && " a recorded hour"}</b></label
+            >
+          ))}
+        </div>
+      </fieldset>
+    </fieldset>
+
+    <fieldset data-for="event" hidden disabled>
+      <label class="field"
+        >How many hours?
+        <select name="Hours">
+          {eventHours.map((hours) => (
+            <option value={hours} data-price={eventEstimate(hours)}>
+              {hours} {hours === 1 ? "hour" : "hours"}, {usd(eventEstimate(hours))}
+            </option>
+          ))}
+        </select>
+      </label>
+    </fieldset>
+
+    <fieldset data-for="call" hidden disabled>
+      <legend>How long a call?</legend>
+      <div class="picks">
+        {callPrices.map(({ name, price }, i) => (
+          <label
+            ><input
+              type="radio"
+              name="Call"
+              value={name}
+              data-price={price}
+              checked={i === 0}
+            /><span>{name}</span><b>{usd(price)}</b></label
+          >
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="pair">
+      <div class="field">
+        <label
+          ><span>Date <small>if you know it</small></span>
+          <input type="date" name="Date" aria-describedby="date-problem" />
+        </label>
+        <p class="problem" id="date-problem" hidden></p>
+      </div>
+      <fieldset data-for="podcast event video" hidden disabled>
+        <label class="field"
+          ><span>City or venue <small>if you know it</small></span>
+          <input type="text" name="Place" maxlength="200" />
+        </label>
+      </fieldset>
+    </div>
+
+    <label class="field"
+      ><span>Tell us about it <small>optional</small></span>
+      <textarea
+        name="About it"
+        rows="4"
+        maxlength="4000"
+        aria-describedby="hint"
+        data-hints={JSON.stringify(Object.fromEntries(needs.map(({ id, hint }) => [id, hint])))}
+      ></textarea>
+      <small id="hint">What it is for, and anything we should know.</small>
+    </label>
+
+    <div class="pair">
+      <div class="field">
+        <label
+          >Your name
+          <input
+            type="text"
+            name="Name"
+            autocomplete="name"
+            maxlength="100"
+            required
+            aria-describedby="name-problem"
+          />
+        </label>
+        <p class="problem" id="name-problem" hidden></p>
+      </div>
+      <div class="field">
+        <label
+          >Your email
+          <input
+            type="email"
+            name="Email"
+            autocomplete="email"
+            maxlength="254"
+            required
+            aria-describedby="email-problem"
+          />
+        </label>
+        <p class="problem" id="email-problem" hidden></p>
+        <p class="keys" data-meant hidden>
+          <button type="button" class="key" data-use>Use it</button>
+          <button type="button" class="key" data-keep>Keep mine</button>
+        </p>
+      </div>
+    </div>
+    <label class="trap" aria-hidden="true"
+      >Leave this empty <input name="website" tabindex="-1" autocomplete="off"
+    /></label>
+
+    <div class="failed" role="alert" tabindex="-1" hidden>
+      <p></p>
+      <p class="keys">
+        <a class="key" data-mail>Send from your email app</a>
+        <button type="button" class="key" data-copy>Copy my request</button>
+      </p>
+    </div>
+    <p class="parts"></p>
+    <div class="send">
+      <p class="total" role="status"></p>
+      <button class="key main">Send my request</button>
+    </div>
+    <div class="after">
+      <button type="button" class="key" data-clear>Clear</button>
+      <p>We use your answers only to reply to you. <a href="/privacy/">Privacy</a></p>
+    </div>
+  </form>
+
+  <div class="sent" hidden>
+    <h3 tabindex="-1">We have your request</h3>
+    <p>We'll reply to <b data-to></b> with a price in writing. Nothing is booked or charged yet.</p>
+    <details>
+      <summary>What you sent</summary>
+      <pre></pre>
+    </details>
+    <p class="keys">
+      <button type="button" class="key" data-again>Change it and send again</button>
+      <button type="button" class="key" data-new>Ask about something else</button>
+    </p>
+  </div>
+</div>
+
+<script>
+  import { siteConfig } from "../../site-config";
+
+  const root = document.querySelector<HTMLElement>(".quote-form")!;
+  const find = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
+  const form = find<HTMLFormElement>("form");
+  const sent = find(".sent");
+  const failed = find(".failed");
+  const total = find(".total");
+  const parts = find(".parts");
+  const clear = find<HTMLButtonElement>("[data-clear]");
+  const send = find<HTMLButtonElement>(".send .main");
+  const date = find<HTMLInputElement>("[name=Date]");
+  const about = find<HTMLTextAreaElement>("textarea");
+  const hints: Record<string, string> = JSON.parse(about.dataset.hints!);
+  const usd = (amount: number) => `$${amount.toLocaleString("en-US")}`;
+  type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+  type Answers = [name: string, value: string][];
+
+  const day = (years: number) => {
+    const at = new Date();
+    at.setFullYear(at.getFullYear() + years);
+    return new Date(at.getTime() - at.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
+  };
+  date.min = day(0);
+  date.max = day(2);
+
+  const controls = () => [...form.querySelectorAll<Control>("input, select, textarea")];
+  const isTick = (control: Control): control is HTMLInputElement =>
+    control.type === "radio" || control.type === "checkbox";
+  const need = () => form.querySelector<HTMLInputElement>("[data-need]:checked")?.dataset.need;
+  const value = (name: string) => String(new FormData(form).get(name) ?? "").trim();
+
+  /** What the starting price is made of: [name, dollars] */
+  function sums(): [string, number][] {
+    const kind = need();
+    const chosen = (name: string) =>
+      form.querySelector<HTMLInputElement>(`[name=${name}]:checked`)!;
+    const option = (name: string) =>
+      form.querySelector<HTMLSelectElement>(`select[name=${name}]`)!.selectedOptions[0];
+    const line = (name: string, el: HTMLElement): [string, number] => [
+      name,
+      Number(el.dataset.price),
+    ];
+    if (kind === "event") return [line("Event photos", option("Hours"))];
+    if (kind === "call") return [line("Setup help", chosen("Call"))];
+    if (kind !== "podcast") return [];
+    const hours = Number(option("Recording").dataset.hours);
+    const pack = chosen("Package");
+    const lines = [line(pack.value === "Help me choose" ? "Package" : pack.value, pack)];
+    if (hours > 2) lines.push(["Longer recording", (hours - 2) * Number(root.dataset.hour)]);
+    for (const extra of form.querySelectorAll<HTMLInputElement>("[name=Extra]:checked"))
+      lines.push([
+        extra.value,
+        Number(extra.dataset.price) * (extra.dataset.hourly === undefined ? 1 : hours),
+      ]);
+    return lines;
+  }
+  const price = () => sums().reduce((sum, [, dollars]) => sum + dollars, 0);
+
+  /** Shows the questions and the price that belong to the chosen service. */
+  function show() {
+    const kind = need();
+    for (const set of form.querySelectorAll<HTMLFieldSetElement>("[data-for]"))
+      set.hidden = set.disabled = !kind || !set.dataset.for!.split(" ").includes(kind);
+    find("#hint").textContent = hints[kind ?? ""] ?? "What it is for, and anything we should know.";
+    const sum = price();
+    const text = !kind
+      ? ""
+      : sum
+        ? `From ${usd(sum)}${kind === "podcast" ? " an episode" : ""}`
+        : "Price by quote";
+    // Set only on a real change, so a screen reader says the price once.
+    if (total.textContent !== text) total.textContent = text;
+    const lines = sums();
+    parts.textContent =
+      lines.length > 1 ? lines.map(([name, dollars]) => `${name} ${usd(dollars)}`).join(" + ") : "";
+  }
+
+  function answers(): Answers {
+    return [...new FormData(form)].flatMap(([name, given]) =>
+      typeof given === "string" && given.trim() && name !== "website" ? [[name, given.trim()]] : [],
+    );
+  }
+  function fill(given: Answers) {
+    form.reset();
+    for (const control of controls()) {
+      const values = given.filter(([name]) => name === control.name).map(([, text]) => text);
+      if (isTick(control)) {
+        if (values.length || control.type === "checkbox")
+          control.checked = values.includes(control.value);
+      } else if (values.length) control.value = values[0];
+    }
+    show();
+  }
+
+  /** The address that the person told us is right. */
+  let kept = "";
+
+  // Answers survive a reload, in this tab only.
+  const draft = "abm-quote";
+  const save = (given: Answers) => {
+    try {
+      const all = kept ? [...given, ["kept", kept]] : given;
+      if (given.length) sessionStorage.setItem(draft, JSON.stringify(all));
+      else sessionStorage.removeItem(draft);
+    } catch {}
+  };
+
+  /** Saved with the answers once they are sent, so a reload still says so. */
+  const sentMark: Answers[number] = ["sent", "yes"];
+  function confirm() {
+    find("[data-to]").textContent = value("Email");
+    find("pre").textContent = letter().message;
+    form.hidden = true;
+    sent.hidden = false;
+  }
+
+  function letter() {
+    const sum = price();
+    return {
+      subject: `Quote: ${[value("What you need"), value("Package")].filter(Boolean).join(", ")}`,
+      message: [...answers(), ...(sum ? [["Starting price shown", usd(sum)]] : [])]
+        .map(([name, text]) => `${name}: ${text}`)
+        .join("\n"),
+    };
+  }
+
+  /** The address without a common typing mistake. */
+  let meant = "";
+  const checks: Record<string, () => string> = {
+    need: () => (need() ? "" : "Choose one, so we know what to price."),
+    date: () => {
+      if (date.validity.badInput) return "Finish the date, or clear it.";
+      if (!date.value) return "";
+      if (date.value < date.min) return "That day has passed. Pick a later one.";
+      return date.value > date.max ? "That is more than 2 years away. Check the year." : "";
+    },
+    name: () => (value("Name") ? "" : "Write your name."),
+    email: () => {
+      const email = value("Email");
+      if (!email) return "Write your email, so we can send the price.";
+      if (!email.includes("@")) return "The @ is missing. Write it like name@example.com.";
+      if (!/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(email))
+        return "Check the part after the @. Write it like name@example.com.";
+      meant = email
+        .replace(/\.(con|cmo|ocm|vom|comm)$/i, ".com")
+        .replace(/@(gmial|gmai|gamil|gmal|gnail|gmaill)\./i, "@gmail.")
+        .replace(/@(yaho|yahho|yahooo)\./i, "@yahoo.")
+        .replace(/@(hotmial|hotmal|hotmai)\./i, "@hotmail.")
+        .replace(/@(outlok|outloo|outllook)\./i, "@outlook.");
+      return meant === email || email === kept ? "" : `Did you mean ${meant}?`;
+    },
+  };
+  function check(id: string) {
+    const problem = checks[id]();
+    const note = find(`#${id}-problem`);
+    note.textContent = problem;
+    note.hidden = !problem;
+    if (id === "email") find("[data-meant]").hidden = !problem.startsWith("Did you mean");
+    for (const control of controls())
+      if (control.getAttribute("aria-describedby") === note.id)
+        control.setAttribute("aria-invalid", String(Boolean(problem)));
+    return !problem;
+  }
+  const checkIds = Object.keys(checks);
+  const idOf = (control: Element) =>
+    checkIds.find((id) => control.getAttribute("aria-describedby") === `${id}-problem`);
+
+  form.addEventListener("input", (event) => {
+    failed.hidden = true;
+    show();
+    save(answers());
+    clear.textContent = "Clear";
+    // A message goes away as soon as the answer is right.
+    const id = idOf(event.target as Element);
+    if (id && !find(`#${id}-problem`).hidden) check(id);
+  });
+  // A new message would move a button away while it is being pressed, so wait: Send checks everything.
+  let pressing = false;
+  form.addEventListener("pointerdown", (event) => {
+    pressing = Boolean((event.target as Element).closest("button"));
+  });
+  form.addEventListener("change", (event) => {
+    const id = idOf(event.target as Element);
+    if (id && !pressing) check(id);
+  });
+
+  const email = find<HTMLInputElement>("[name=Email]");
+  for (const [choice, use] of [
+    ["[data-use]", true],
+    ["[data-keep]", false],
+  ] as const)
+    find(choice).addEventListener("click", () => {
+      if (use) email.value = meant;
+      else kept = value("Email");
+      check("email");
+      save(answers());
+      email.focus();
+    });
+
+  /** Scrolls the whole part clear of the Send bar. */
+  const reveal = (part?: Element | null) => part?.scrollIntoView({ block: "nearest" });
+  form.addEventListener("focusin", (event) => reveal((event.target as Element).closest(".field")));
+
+  let sending = false;
+  let cleared: Answers = [];
+  clear.addEventListener("click", () => {
+    if (sending) return;
+    const undo = clear.textContent === "Undo";
+    if (!undo) cleared = answers();
+    fill(undo ? cleared : []);
+    save(answers());
+    failed.hidden = true;
+    for (const id of checkIds) find(`#${id}-problem`).hidden = true;
+    find("[data-meant]").hidden = true;
+    for (const control of controls()) control.removeAttribute("aria-invalid");
+    clear.textContent = undo ? "Clear" : "Undo";
+    if (!undo) parts.textContent = "The form is empty.";
+  });
+
+  function fail(reason: string) {
+    const { subject, message } = letter();
+    failed.querySelector("p")!.textContent = `${reason} Your answers are still here.`;
+    find<HTMLAnchorElement>("[data-mail]").href =
+      `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message.replaceAll("\n", "\r\n"))}`;
+    failed.hidden = false;
+    failed.focus({ preventScroll: true });
+    failed.scrollIntoView({ block: "center" });
+  }
+  find("[data-copy]").addEventListener("click", async (event) => {
+    const button = event.currentTarget as HTMLButtonElement;
+    try {
+      await navigator.clipboard.writeText(letter().message);
+      button.textContent = `Copied. Send it to ${siteConfig.email}`;
+    } catch {
+      button.textContent = "Copying is blocked here";
+    }
+  });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (sending) return;
+    const wrong = checkIds.filter((id) => !check(id));
+    if (wrong.length) {
+      const first = controls().find((control) => idOf(control) === wrong[0])!;
+      first.focus();
+      reveal(first.closest(".field, fieldset"));
+      return;
+    }
+    sending = true;
+    failed.hidden = true;
+    send.textContent = "Sending…";
+    const { subject, message } = letter();
+    try {
+      const reply = await fetch("/api/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: value("Name"),
+          email: value("Email"),
+          subject,
+          message,
+          website: value("website"),
+        }),
+        signal: AbortSignal.timeout(20_000),
+      });
+      if (reply.ok) {
+        confirm();
+        sent.querySelector("h3")!.focus();
+        save([...answers(), sentMark]);
+      } else if (reply.status === 429)
+        fail("You sent several requests in a row. Wait one minute, then send again.");
+      else fail("Our form isn't working right now, so your request wasn't sent.");
+    } catch {
+      fail(
+        navigator.onLine
+          ? "We couldn't confirm that your request arrived. Send it again."
+          : "You're offline. Connect to the internet, then send again.",
+      );
+    } finally {
+      sending = false;
+      send.textContent = "Send my request";
+    }
+  });
+
+  function reopen() {
+    save(answers());
+    sent.hidden = true;
+    form.hidden = false;
+    (
+      form.querySelector<HTMLInputElement>("[data-need]:checked") ??
+      form.querySelector<HTMLInputElement>("[data-need]")!
+    ).focus();
+  }
+  find("[data-again]").addEventListener("click", reopen);
+  find("[data-new]").addEventListener("click", () => {
+    fill(answers().filter(([name]) => name === "Name" || name === "Email"));
+    reopen();
+  });
+
+  /** Picks the service and package that a "Get a quote" link names: ?need=podcast&pick=Growth */
+  function pick(url: URL) {
+    const kind = url.searchParams.get("need");
+    const choice = controls().find((control) => control.dataset.need === kind);
+    if (!kind || !choice) return;
+    (choice as HTMLInputElement).checked = true;
+    const name = url.searchParams.get("pick");
+    const set = [...form.querySelectorAll<HTMLElement>("[data-for]")].find(
+      ({ dataset }) => dataset.for === kind,
+    );
+    const option = [...(set?.querySelectorAll<HTMLInputElement>("[type=radio]") ?? [])].find(
+      (radio) => radio.value === name,
+    );
+    if (option) option.checked = true;
+    if (!find("#need-problem").hidden) check("need");
+    show();
+    save(answers());
+  }
+
+  // The choice moves from the address into the draft, so a reload can't undo what people change later.
+  const plain = `${location.pathname}#quote`;
+  const linked = new URL(location.href);
+  try {
+    const saved: Answers = JSON.parse(sessionStorage.getItem(draft) ?? "[]");
+    fill(saved);
+    kept = saved.find(([name]) => name === "kept")?.[1] ?? "";
+    if (saved.some(([name]) => name === sentMark[0]) && !linked.searchParams.has("need")) confirm();
+  } catch {
+    show();
+  }
+  pick(linked);
+  if (linked.searchParams.has("need")) history.replaceState(null, "", plain);
+
+  document.addEventListener("click", (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>("a[href$='#quote']");
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.button) return;
+    event.preventDefault();
+    if (location.hash !== "#quote") history.pushState(null, "", plain);
+    const url = new URL(link.href);
+    if (url.searchParams.has("need")) {
+      sent.hidden = true;
+      form.hidden = false;
+      pick(url);
+    }
+    arrive();
+  });
+  const title = document.querySelector<HTMLElement>("#quote")!;
+  function arrive() {
+    title.scrollIntoView();
+    title.focus({ preventScroll: true });
+    reveal(form.querySelector("[name=Package]:checked:enabled")?.closest("label"));
+  }
+  if (location.hash === "#quote") {
+    arrive();
+    // The browser scrolls to the heading again as the page finishes loading. Repeat, unless people moved on.
+    const again = () => {
+      const { top } = title.getBoundingClientRect();
+      if (document.activeElement === title && top >= 0 && top < innerHeight) arrive();
+    };
+    addEventListener("load", () => setTimeout(again, 100));
+  }
+</script>
+
+<style>
+  form {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .quote-form [hidden] {
+    display: none;
+  }
+  fieldset {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  legend,
+  .field {
+    font-weight: 600;
+  }
+  legend {
+    padding: 0;
+    margin-bottom: 0.5rem;
+  }
+  .field,
+  .field label {
+    display: grid;
+    align-content: start;
+    gap: 0.4rem;
+  }
+  small {
+    font-size: var(--text-small);
+    font-weight: 400;
+    color: var(--soft);
+  }
+  .field :is(input, select, textarea) {
+    width: 100%;
+    min-height: 2.9rem;
+    padding: 0.6rem 0.8rem;
+    border: 2px solid var(--key-edge);
+    border-radius: var(--radius);
+    background: var(--key-hover);
+    color: var(--key-ink);
+    color-scheme: light;
+    font: inherit;
+    font-weight: 400;
+  }
+  textarea {
+    resize: vertical;
+  }
+  [aria-invalid="true"] {
+    outline: 3px solid var(--amber);
+  }
+  :is(input, select, textarea):focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1.2rem;
+  }
+  .picks {
+    display: grid;
+    gap: 3px;
+  }
+  .picks label {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 2.9rem;
+    padding: 0.5rem 1rem;
+    border-radius: 3px;
+    background: var(--recess);
+    cursor: pointer;
+  }
+  .picks label:hover {
+    background: var(--lip);
+  }
+  .picks label:has(:checked) {
+    background: var(--key-hover);
+    color: var(--key-ink);
+    font-weight: 600;
+  }
+  .picks input {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    accent-color: var(--key-ink);
+  }
+  .picks b {
+    margin-left: auto;
+    text-align: right;
+    font-weight: 600;
+  }
+  .needs {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .needs label {
+    flex: 1 1 13rem;
+  }
+  .picks small {
+    display: block;
+    color: inherit;
+  }
+  .problem {
+    justify-self: start;
+    padding: 0.25rem 0.7rem;
+    border-radius: 3px;
+    background: var(--key-hover);
+    color: var(--plate-red);
+    font-weight: 600;
+  }
+  .trap {
+    position: absolute;
+    left: -100vw;
+  }
+  /* The price and the Send key stay in view while people choose. */
+  :global(html) {
+    scroll-padding-bottom: 7rem;
+  }
+  .send {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0 0.9rem;
+    background: var(--metal);
+    border-top: 2px solid var(--lip);
+  }
+  .send .key {
+    flex: none;
+    padding-inline: clamp(0.9rem, 4vw, 1.6rem);
+  }
+  .parts {
+    color: var(--soft);
+  }
+  .parts:empty {
+    display: none;
+  }
+  .total {
+    font-family: var(--font-head);
+    font-size: clamp(1.2rem, 5vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .failed,
+  .sent {
+    display: grid;
+    gap: 1rem;
+    padding: 1.3rem;
+    border-radius: var(--radius);
+    background: var(--recess);
+  }
+  .sent {
+    font-size: var(--text-large);
+  }
+  .after {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.2rem;
+    color: var(--soft);
+  }
+  summary {
+    min-height: 2.75rem;
+    align-content: center;
+    cursor: pointer;
+  }
+  pre {
+    margin: 0;
+    font-family: inherit;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+</style>
