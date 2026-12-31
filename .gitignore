@@ -45,3 +45,6 @@ CLAUDE.original.md
 test-results/
 playwright-report/
 .scratch/gear-shop-*.png
+
+# local Worker runs
+.wrangler/

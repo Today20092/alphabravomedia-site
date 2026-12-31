@@ -4,7 +4,7 @@ import { Image } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import Video from "../components/rack/Video.astro";
 import film from "../assets/work/aya-academy-film.webp";
-import workshop from "../assets/work/chamber-workshop.webp";
+import group from "../assets/work/chamber-group.webp";
 import guest from "../assets/work/ya-hala-joe-show-guest.webp";
 import interview from "../assets/work/ya-hala-joe-show-wide.webp";
 import website from "../assets/work/ya-hala-website.webp";
@@ -25,25 +25,25 @@ const services = [
     text: "Photos reach your online gallery within minutes. Your guests get them free.",
     price: `From ${usd(eventPrices[0].price)} for one hour`,
     href: "/services/#event",
-    image: workshop,
+    image: group,
   },
   {
     name: "Videos",
     text: "Interviews, talks, and school and fundraising films.",
-    price: "Custom quote",
+    price: "Price by quote",
     href: "/services/#video",
     image: film,
   },
   {
-    name: "Websites and tools",
+    name: "Websites and apps",
     text: "A site for your business, or software for a job you repeat.",
-    price: "Custom quote",
+    price: "Price by quote",
     href: "/services/#tool",
     image: website,
   },
 ];
 
-// Client videos play here. The written stories are still on Ayoub's own site.
+// Client videos play here.
 const work = [
   {
     id: "HU7C4bSoaG4",
@@ -51,9 +51,10 @@ const work = [
     text: "Livestreamed, recorded in 4K and cut into about 40 clips an episode.",
   },
   {
-    id: "v3oAaRP0hnY",
-    name: "No Losses, Just Lessons",
-    text: "Mike Trigg's podcast. We have produced it since June 2024.",
+    id: "79pB2SPVQBM",
+    name: "American Youth Academy",
+    text: "A film about the class of 2026, shown at their graduation.",
+    image: film,
   },
   {
     id: "MieVD2qjMIc",
@@ -111,90 +112,103 @@ const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice
     </figure>
   </section>
 
-  <section class="unit">
-    <h2>What do you need?</h2>
-    <ul class="slots pictures services">
-      {services.map(({ name, text, price, href, image }) => (
-        <li>
-          <a {href}>
-            <Image src={image} alt="" widths={[400, 800]} sizes="(max-width: 600px) 90vw, 22rem" />
+  <div>
+    <section class="unit">
+      <h2>What do you need?</h2>
+      <ul class="slots pictures services">
+        {services.map(({ name, text, price, href, image }) => (
+          <li>
+            <a {href}>
+              <Image
+                src={image}
+                alt=""
+                widths={[400, 800]}
+                sizes="(max-width: 600px) 90vw, 22rem"
+              />
+              <h3>{name}</h3>
+              <p>{text}</p>
+              <b>{price}</b>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="call">
+        Want to do it yourself? <a href="/services/#call">Get setup help by video call</a> from
+        {usd(callPrices[0].price)}.
+      </p>
+    </section>
+
+    <section class="unit green" id="work">
+      <h2>Our work</h2>
+      <ul class="work">
+        {work.map(({ id, name, text, image }) => (
+          <li>
+            <div class="screen">
+              {image ? (
+                <Video {id} title={name}>
+                  <Image src={image} alt="" width={800} />
+                </Video>
+              ) : (
+                <Video {id} title={name} />
+              )}
+            </div>
             <h3>{name}</h3>
             <p>{text}</p>
-            <b>{price}</b>
-          </a>
-        </li>
-      ))}
-    </ul>
-    <p class="call">
-      Want to do it yourself? <a href="/services/#call">Get setup help by video call</a> from
-      {usd(callPrices[0].price)}.
-    </p>
-  </section>
+          </li>
+        ))}
+      </ul>
+    </section>
 
-  <section class="unit green" id="work">
-    <div class="head">
-      <h2>Our work</h2>
-      <a class="key" href="https://ayoubabed.xyz/portfolio/">More work on Ayoub's site</a>
-    </div>
-    <ul class="work">
-      {work.map(({ id, name, text }) => (
-        <li>
-          <div class="screen"><Video {id} title={name} /></div>
-          <h3>{name}</h3>
-          <p>{text}</p>
-        </li>
-      ))}
-    </ul>
-  </section>
+    <section class="unit blue">
+      <h2>What you can count on</h2>
+      <ul class="promises">
+        {promises.map(({ name, text }) => (
+          <li>
+            <h3>{name}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
 
-  <section class="unit blue">
-    <h2>What you can count on</h2>
-    <ul class="promises">
-      {promises.map(({ name, text }) => (
-        <li>
-          <h3>{name}</h3>
-          <p>{text}</p>
-        </li>
-      ))}
-    </ul>
-  </section>
+    <section class="unit dark-plate">
+      <div class="head">
+        <h2>Learn with us on YouTube</h2>
+        <p class="keys">
+          <a class="key" href="/videos/">All videos</a
+          ><a class="key" href={`${youtube}?sub_confirmation=1`}>Subscribe</a>
+        </p>
+      </div>
+      <ul class="videos video-rows">
+        {watch.map(({ id, title, published }) => (
+          <li>
+            <Video {id} {title} />
+            <h3>{title}</h3>
+            <p><time datetime={published}>{videoDate(published)}</time></p>
+          </li>
+        ))}
+      </ul>
+    </section>
 
-  <section class="unit dark-plate">
-    <div class="head">
-      <h2>Learn with us on YouTube</h2>
-      <p class="keys">
-        <a class="key" href="/videos/">All videos</a
-        ><a class="key" href={`${youtube}?sub_confirmation=1`}>Subscribe</a>
-      </p>
-    </div>
-    <ul class="videos video-rows">
-      {watch.map(({ id, title, published }, i) => (
-        <li class:list={{ lead: i === 0 }}>
-          <Video {id} {title} />
-          <h3>{title}</h3>
-          <p><time datetime={published}>{videoDate(published)}</time></p>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="unit">
-    <div class="head">
-      <h2>Our tools, free and open source</h2>
-      <a class="key" href="/tools/">All free tools</a>
-    </div>
-    <ul class="slots">
-      {tools.map(({ id, data }) => (
-        <li>
-          <a href={`/tools/${id}/`}>
-            <h3>{data.name}</h3>
-            <p>{data.summary}</p>
-            <span class="lamp">{data.runs}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
+    <section class="unit">
+      <div class="head">
+        <h2>Our tools, free and open source</h2>
+        <a class="key" href="/tools/">All free tools</a>
+      </div>
+      <p class="for">For people who film and edit. Anyone can read the code and change it.</p>
+      <ul class="slots">
+        {tools.map(({ id, data }) => (
+          <li>
+            <a href={`/tools/${id}/`}>
+              <h3>{data.name}</h3>
+              <p>{data.summary}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <p class="keys float"><a class="key main" href="/services/#quote">Get a quote</a></p>
+  </div>
 </SiteLayout>
 
 <style>
@@ -246,20 +260,19 @@ const watch = [featured, ...videos.filter(({ id }) => id !== featured.id)].slice
     inset: auto 0.6rem 0.6rem auto;
     width: 3rem;
   }
-  .blue h2 {
-    font-size: var(--text-h3);
-    color: var(--soft);
-  }
   :is(.work, .promises) p {
     margin-top: 0.4rem;
     max-width: 26rem;
     color: var(--soft);
   }
   .promises h3 {
-    font-size: clamp(2rem, 3.4vw, 3.2rem);
+    font-size: 1.7rem;
   }
   .promises p {
     font-size: var(--text-large);
+  }
+  .for {
+    color: var(--soft);
   }
   .call {
     margin-top: 1.4rem;

@@ -8,6 +8,12 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 1.5rem;
 }
+/* The header stays in view on wide screens, so a jump must stop below it. */
+@media (min-width: 901px) {
+  html {
+    scroll-padding-top: 6rem;
+  }
+}
 html:has(dialog[open]) {
   overflow: hidden;
 }
@@ -100,7 +106,7 @@ body {
   position: absolute;
   left: 1rem;
   top: -5rem;
-  z-index: 2;
+  z-index: 4;
 }
 .skip:focus {
   top: 1rem;
@@ -211,6 +217,30 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 0.9rem;
+}
+
+/* Keys that stay at the bottom of a phone screen, for a long page with one goal.
+   They rest at the end of their container, so put them last in it. */
+.float {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  flex-wrap: nowrap;
+  padding: 0.7rem 0.8rem 0.9rem;
+  background: var(--metal);
+  border-radius: var(--radius);
+  box-shadow: 0 -2px 6px var(--shade);
+}
+.float .key {
+  flex: 1;
+}
+html:has(.float) {
+  scroll-padding-bottom: 7rem;
+}
+@media (min-width: 901px) {
+  .float {
+    display: none;
+  }
 }
 
 /* Row of radio buttons that look like joined keys: <div class="modes"><label><input type="radio"><span>Name</span></label></div>
