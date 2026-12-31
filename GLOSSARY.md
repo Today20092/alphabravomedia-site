@@ -1,8 +1,18 @@
 # Alpha Bravo Media
 
-The home for Ayoub's free video tools and the know-how behind them. The gear guide helps visitors understand the creator's equipment and choose items through affiliate links.
+The front door of Alpha Bravo Media for customers: services, prices and work. It is also the home of the free video tools and the know-how behind them. The private hub (`Today20092/abm-hub`) is where the team runs the work. The gear guide helps visitors understand the creator's equipment and choose items through affiliate links.
 
 ## Language
+
+**Service**:
+Work we sell: podcasts, event photos, videos, websites and tools, video calls. Prices live in `src/data/services.ts`.
+_Avoid_: Package, when naming the service itself
+
+**Package**:
+One of the three priced levels of podcast production.
+
+**Quote**:
+The price we send before a customer books. The site shows starting prices only.
 
 **Tool**:
 Free software Ayoub made for video or audio work. Each tool has its own page.

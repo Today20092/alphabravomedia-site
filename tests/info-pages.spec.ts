@@ -13,7 +13,7 @@ test("Contact gives the email first and keeps every way to reach Ayoub", async (
       "https://instagram.com/alphabravomedia",
       "https://matrix.to/#/@ayoubab:matrix.org",
       "https://github.com/Today20092",
-      "/work-with-me/",
+      "/services/#quote",
     ]),
   );
 });
@@ -35,24 +35,23 @@ test("an unknown address answers 404, stays out of search engines and offers a w
   );
 });
 
-test("Work with me sends every offer to ayoubabed.xyz and shows no prices", async ({ page }) => {
-  await page.goto("/work-with-me/");
+test("Services shows every price and opens an email that asks for the details", async ({
+  page,
+}) => {
+  await page.goto("/services/");
   const main = page.getByRole("main");
-  await expect(main.getByRole("link", { name: "See prices and book a call" })).toHaveAttribute(
-    "href",
-    "https://ayoubabed.xyz/services/consulting-calls/",
-  );
-  await expect(main.getByRole("link", { name: "Describe your tool" })).toHaveAttribute(
-    "href",
-    "https://ayoubabed.xyz/services/web-development/#inquiry",
-  );
-  await expect(main).not.toContainText("$");
-  await expect(main.locator('a[href^="mailto:"]')).toHaveCount(0);
-  await expect(main.getByRole("link", { name: "See podcast packages and prices" })).toHaveAttribute(
-    "href",
-    "https://ayoubabed.xyz/services/podcast-production/",
-  );
-  await expect(
-    page.getByRole("contentinfo").getByRole("link", { name: "Work with me" }),
-  ).toHaveAttribute("href", "/work-with-me/");
+  for (const [section, prices] of Object.entries({
+    podcast: ["$450", "$750", "$1,000"],
+    event: ["$400", "$550", "$700", "$850", "$150"],
+    call: ["$50", "$90"],
+  }))
+    for (const price of prices)
+      await expect(main.locator(`#${section}`).getByText(price, { exact: true })).toBeVisible();
+  const quote = await main
+    .getByRole("link", { name: "Ask about an event" })
+    .getAttribute("href")
+    .then((href) => new URL(href!));
+  expect(quote.pathname).toBe("contact@alphabravomedia.co");
+  expect(quote.searchParams.get("subject")).toBe("Event photo quote");
+  expect(quote.searchParams.get("body")).toContain("Date and time:\r\n");
 });
