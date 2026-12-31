@@ -1,0 +1,500 @@
+---
+import { Icon } from "astro-icon/components";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { siteConfig } from "../site-config";
+
+// Percentages only, no dollar amounts. The rules come from the team playbook: change both together.
+const ways = [
+  {
+    icon: "mdi:video",
+    name: "Job pay",
+    amount: "Fixed",
+    when: "From your first job",
+    text: "We agree on the amount before each job. You are paid within 24 hours after it, even if the client pays late.",
+  },
+  {
+    icon: "mdi:handshake",
+    name: "Sales bonus",
+    amount: "10%",
+    when: "From your first job",
+    text: "Bring a client, extra work or an idea that sells. You get 10% of those sales for a year, then 5% while the client stays and you work with us.",
+  },
+  {
+    icon: "mdi:account-group",
+    name: "Team bonus",
+    amount: "2.5%",
+    when: "Every 3 months",
+    text: "When we reach our sales target, the team shares 2.5% of all sales, by good jobs done. When our savings are full too, it is 5%.",
+  },
+  {
+    icon: "mdi:key-variant",
+    name: "Your share",
+    amount: "Ownership",
+    when: "After about a year",
+    text: "If we both want it, you can become an owner. Owners share the profit, the losses and the big decisions.",
+  },
+];
+const stages = [
+  {
+    name: "Paid helpers",
+    text: "I find the work and lead it. Helpers are paid for each job.",
+    next: "sales are steady and one or two helpers have proven reliable",
+  },
+  {
+    name: "Core team",
+    text: "The same people get regular work, and each one leads an area.",
+    next: "we have worked together for a year, made a profit and saved 3 months of costs",
+  },
+  {
+    name: "Partners",
+    text: "The first helpers buy a share, and each partner has a vote.",
+    next: "three partners work in the business and it has had two profitable years",
+  },
+  {
+    name: "Equal votes",
+    text: "One partner, one vote. The partners choose who leads.",
+  },
+];
+const seats = [
+  { icon: "mdi:movie-open", name: "Filming", text: "On time, no lost recordings", first: true },
+  { icon: "mdi:content-cut", name: "Editing", text: "Finished within 3 days" },
+  { icon: "mdi:bullhorn", name: "Sales", text: "New clients this month" },
+  { icon: "mdi:bank", name: "Money", text: "Everyone paid on time" },
+  { icon: "mdi:compass", name: "Leading", text: "Goals finished" },
+];
+const questions = [
+  {
+    ask: "Do I have to become a partner?",
+    answer: "No. You can stay paid for each job, and you can say no to any job.",
+  },
+  {
+    ask: "Why does the founder own more at the start?",
+    answer:
+      "I paid for the equipment, found the clients and carry the risk. We write down what that is worth. New owners buy from my part over time, so it gets smaller.",
+  },
+  {
+    ask: "What if I stop working?",
+    answer:
+      "You keep what you earned and the share you own. The extra profit for owners who work stops. If you want to sell, the business gets the first chance to buy, at the price that day. The same rule is meant for everyone, me too.",
+  },
+  {
+    ask: "Can I take other work, or leave and start my own business?",
+    answer:
+      "Yes. Clients you brought are yours. We ask one thing: for 6 months after you leave, do not take clients you met through us.",
+  },
+  {
+    ask: "What if we have a bad 3 months?",
+    answer:
+      "Job pay stays the same, and there is no team bonus. Only owners can lose money they put in.",
+  },
+  {
+    ask: "What counts as a good job?",
+    answer:
+      "You were on time, no recording was lost, any client problem was fixed, and the work kept our values.",
+  },
+];
+const refused = [
+  { icon: "mdi:cancel", text: "Ads that use women's looks to sell" },
+  { icon: "mdi:glass-cocktail-off", text: "Promotion of alcohol, drugs or gambling" },
+  { icon: "mdi:percent", text: "Ads for loans with interest" },
+  { icon: "mdi:message-alert", text: "False claims or fake reviews" },
+];
+const feedback = [
+  "Does this look fair to you?",
+  "What would you change?",
+  "What would you like to do: film, edit, sell or something else?",
+];
+const mail = `mailto:${siteConfig.email}?subject=${encodeURIComponent("Building it together")}&body=${encodeURIComponent(
+  feedback.map((line, i) => `${i + 1}. ${line}\r\n\r\n`).join("\r\n"),
+)}`;
+const steps = [
+  { lines: ["Job pay"], x: 6, top: 198 },
+  { lines: ["Sales", "bonus"], x: 93, top: 154 },
+  { lines: ["Team", "bonus"], x: 180, top: 110 },
+  { lines: ["Your", "share"], x: 267, top: 66 },
+];
+---
+
+<SiteLayout
+  title="Help build it and share in it | Alpha Bravo Media"
+  description="How a Tampa video business is growing into a team that shares in it: job pay, a sales bonus, a team bonus and a path to ownership."
+>
+  <article data-pagefind-body>
+    <section class="unit dark-plate page-head hero">
+      <div>
+        <h1>If you help build it, you share in it.</h1>
+        <p>
+          I film and edit podcasts and videos in Tampa. I want to grow that into a team where
+          everyone who does the work gains when the business grows.
+        </p>
+        <p class="keys">
+          <a class="key" href="#gain">See how it works</a>
+        </p>
+      </div>
+      <svg
+        viewBox="0 0 356 252"
+        role="img"
+        aria-label="Four people on four rising steps: job pay, sales bonus, team bonus, your share. The person on the highest step holds a key."
+      >
+        {steps.map(({ lines, x, top }, i) => (
+          <g class:list={["step", { last: i === steps.length - 1 }]}>
+            <rect class="edge" x={x} y={top} width="83" height={250 - top} rx="4" />
+            <rect class="face" x={x} y={top} width="83" height={245 - top} rx="4" />
+            {lines.map((line, n) => (
+              <text x={x + 10} y={top + 24 + n * 17}>
+                {line}
+              </text>
+            ))}
+            <g class="person">
+              <circle cx={x + 41} cy={top - 49} r="9" />
+              <path d={`M${x + 28} ${top - 14}v-10a13 13 0 0 1 26 0v10z`} />
+              <rect x={x + 31} y={top - 18} width="8" height="16" rx="3" />
+              <rect x={x + 43} y={top - 18} width="8" height="16" rx="3" />
+            </g>
+          </g>
+        ))}
+        <g class="held">
+          <circle cx="331" cy="16" r="6" />
+          <path d="M331 22v20m0 -4h6m-6 -7h5" />
+        </g>
+      </svg>
+    </section>
+
+    <section class="unit" id="gain">
+      <h2>Four ways you gain</h2>
+      <ul class="ways">
+        {ways.map(({ icon, name, amount, when, text }) => (
+          <li>
+            <Icon name={icon} size={40} aria-hidden="true" />
+            <h3>{name}</h3>
+            <p class="amount">{amount}</p>
+            <p class="when">{when}</p>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="unit blue">
+      <h2>Where we are, and where we want to go</h2>
+      <p class="intro">We move up when the work is ready, not on a date.</p>
+      <ol class="path">
+        {stages.map(({ name, text, next }, i) => (
+          <li class:list={{ now: i === 0 }}>
+            <span class="stop" aria-hidden="true">
+              {i + 1}
+            </span>
+            <div>
+              <h3>{name}</h3>
+              {i === 0 && <p class="here">We are here</p>}
+              <p>{text}</p>
+              {next && <p class="next"><strong>Next step when</strong> {next}.</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="unit">
+      <h2>Where you could fit</h2>
+      <p class="intro">
+        Today I do almost all of this myself. Each seat has one person and one thing to get right.
+        Filming is the first one I am handing over.
+      </p>
+      <ul class="seats">
+        {seats.map(({ icon, name, text, first }) => (
+          <li>
+            <Icon name={icon} size={36} aria-hidden="true" />
+            <div>
+              <h3>{name}</h3>
+              <p>{text}</p>
+              {first && <p class="lamp">First to hand over</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="unit dark-plate values">
+      <div>
+        <h2>The work stays honest</h2>
+        <p class="intro">
+          Anyone can hire us, and anyone can join. We choose people by skill, by reliability and by
+          how they keep these values. If a job is in a gray area, we ask before we say yes.
+        </p>
+      </div>
+      <div class="panel">
+        <h3>We do not make</h3>
+        <ul>
+          {refused.map(({ icon, text }) => (
+            <li>
+              <Icon name={icon} size={26} aria-hidden="true" />
+              {text}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="unit">
+      <h2>Fair questions</h2>
+      <div class="questions">
+        {questions.map(({ ask, answer }) => (
+          <details>
+            <summary>{ask}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="unit green tell">
+      <div>
+        <h2>Tell me what you think</h2>
+        <ol>
+          {feedback.map((line) => (
+            <li>{line}</li>
+          ))}
+        </ol>
+        <p class="keys">
+          <a class="key main" href={mail}>Email me your answers</a>
+        </p>
+        <p class="address">{siteConfig.email}</p>
+      </div>
+      <div class="panel">
+        <h3>This is a plan, not an offer</h3>
+        <p>
+          The percentages can still change. Everyone is paid for their work today, and nobody is a
+          partner yet. No shares are for sale.
+        </p>
+        <p>
+          Before anyone becomes an owner, an attorney, an accountant and a scholar check the
+          agreement.
+        </p>
+      </div>
+    </section>
+  </article>
+</SiteLayout>
+
+<style>
+  .intro {
+    margin-top: 1.1rem;
+    max-width: 46rem;
+    font-size: var(--text-large);
+    color: var(--soft);
+  }
+  h3 + p {
+    margin-top: 0.2rem;
+  }
+
+  .hero,
+  .values,
+  .tell {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 2rem clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+  .hero .keys {
+    margin-top: 1.8rem;
+  }
+  .hero > svg {
+    width: 100%;
+    height: auto;
+  }
+  .edge {
+    fill: var(--key-edge);
+  }
+  .face {
+    fill: var(--key-bottom);
+  }
+  .last .edge {
+    fill: var(--amber-edge);
+  }
+  .last .face {
+    fill: var(--amber);
+  }
+  .step text {
+    fill: var(--key-ink);
+    font: 700 16px var(--font-head);
+  }
+  .person {
+    fill: var(--plate-ink);
+  }
+  .held {
+    fill: none;
+    stroke: var(--amber);
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+
+  .ways {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--gap-rack);
+    margin-top: 1.6rem;
+  }
+  .ways li {
+    padding: 1.5rem;
+    background: var(--metal-low);
+    border-radius: var(--radius);
+  }
+  .ways h3 {
+    margin-top: 0.9rem;
+  }
+  .amount {
+    font: 700 var(--text-h2) / 1.1 var(--font-head);
+  }
+  .when {
+    margin-block: 0.3rem 0.7rem;
+    font-weight: 600;
+    color: var(--soft);
+  }
+
+  .path {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 2rem;
+  }
+  .path li {
+    position: relative;
+    padding-right: 1.6rem;
+  }
+  .path li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 1.35rem;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--plate-soft);
+  }
+  .stop {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    margin-bottom: 1rem;
+    border: 4px solid var(--plate-soft);
+    border-radius: 50%;
+    background: var(--metal);
+    font: 700 1.3rem var(--font-head);
+  }
+  .now .stop {
+    border-color: var(--amber);
+    background: var(--amber);
+    color: var(--key-ink);
+  }
+  .here {
+    width: fit-content;
+    padding: 0.1rem 0.6rem;
+    border-radius: var(--radius);
+    background: var(--amber);
+    color: var(--key-ink);
+    font-weight: 600;
+  }
+  .path p + p {
+    margin-top: 0.6rem;
+  }
+  .next {
+    color: var(--soft);
+  }
+
+  .seats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: 1.6rem 2rem;
+    margin-top: 1.8rem;
+  }
+  .seats li,
+  .values li {
+    display: flex;
+    gap: 0.9rem;
+  }
+  .seats svg,
+  .values svg {
+    flex: none;
+  }
+  .seats p:not(.lamp) {
+    color: var(--soft);
+  }
+  .seats .lamp {
+    margin-top: 0.4rem;
+  }
+
+  .values .panel,
+  .tell .panel {
+    display: grid;
+    gap: 0.9rem;
+  }
+  .values ul {
+    display: grid;
+    gap: 0.8rem;
+  }
+  .values svg {
+    color: var(--amber);
+  }
+
+  .questions {
+    display: grid;
+    gap: var(--gap-rack);
+    max-width: 52rem;
+    margin-top: 1.6rem;
+  }
+  details {
+    background: var(--metal-low);
+    border-radius: var(--radius);
+  }
+  summary {
+    padding: 0.9rem 1.2rem;
+    font-weight: 600;
+    font-size: var(--text-large);
+    cursor: pointer;
+  }
+  details p {
+    padding: 0 1.2rem 1.1rem;
+    max-width: var(--width-prose);
+  }
+
+  .tell ol {
+    margin-top: 1.1rem;
+    padding-left: 1.4em;
+    list-style: decimal;
+    font-size: var(--text-large);
+  }
+  .tell .keys {
+    margin-top: 1.6rem;
+  }
+  .address {
+    margin-top: 0.9rem;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 900px) {
+    .hero,
+    .values,
+    .tell {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    /* The path runs down the page, with the line beside the text. */
+    .path {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .path li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 1.1rem;
+      padding: 0 0 1.8rem;
+    }
+    .path li:not(:last-child)::before {
+      top: 0;
+      left: 1.35rem;
+      width: 4px;
+      height: 100%;
+    }
+    .path h3 {
+      padding-top: 0.6rem;
+    }
+  }
+</style>
