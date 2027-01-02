@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
+import { Icon } from "astro-icon/components";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import ExposureDemo from "../../components/rack/ExposureDemo.astro";
 import Video from "../../components/rack/Video.astro";
@@ -32,6 +33,9 @@ const video = toolVideo(tool.id);
           only a demo of the idea.
         </p>
         <p>Free and open source, {license} license. No account, nothing to install.</p>
+        <p>
+          <a class="star" href={source}><Icon name="mdi:star-outline" size={20} />Star on GitHub</a>
+        </p>
         <p class="keys" slot="action">
           <a class="key main" href={action.href}>{action.label}</a
           ><a class="key" href={source}>Source code</a>
@@ -53,6 +57,11 @@ const video = toolVideo(tool.id);
           </p>
           <p class="license">
             {license ? `Free and open source, ${license} license.` : "Free to use."}
+            {license && (
+              <a class="star" href={source}
+                ><Icon name="mdi:star-outline" size={20} />Star on GitHub</a
+              >
+            )}
           </p>
         </div>
         {video && (
@@ -121,8 +130,19 @@ const video = toolVideo(tool.id);
     margin-block: 1.6rem;
   }
   .license {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.6rem;
     margin-top: 0.3rem;
     color: var(--soft);
+  }
+  .star {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.75rem;
+    color: inherit;
   }
   figcaption {
     margin-top: 0.6rem;
